@@ -431,9 +431,9 @@ html:not(.js) .leyenda__pausa { display: none; }
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
 .cifras { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.cifras li { padding: 14px 14px 12px; border-radius: 14px; background: var(--tarjeta); border: 1px solid var(--linea); }
+.cifras li { display: flex; flex-direction: column; padding: 14px 14px 12px; border-radius: 14px; background: var(--tarjeta); border: 1px solid var(--linea); }
 .cifras strong { display: block; font: 700 1.6rem/1 var(--fuente-titulo); letter-spacing: -.02em; }
-.cifras span { display: block; margin-top: 6px; color: var(--suave); font-size: .84rem; line-height: 1.35; }
+.cifras span { display: block; margin-top: auto; padding-top: 6px; color: var(--suave); font-size: .84rem; line-height: 1.35; }
 
 .sobre-mi__texto { min-width: 0; }
 .sobre-mi__texto > div > p:not(.sobre) { color: var(--suave); font-size: 1.04rem; max-width: 62ch; margin: 0 0 14px; }
@@ -515,7 +515,7 @@ html:not(.js) .leyenda__pausa { display: none; }
 }
 
 /* ── Comunidad ───────────────────────────────────────────── */
-.comunidad { display: grid; grid-template-columns: 1fr; gap: clamp(28px, 4vw, 52px); align-items: start; }
+.comunidad { display: block; }
 .subtitulo { margin: 0 0 14px; font: 600 .82rem/1.2 var(--fuente-titulo); letter-spacing: .14em; text-transform: uppercase; color: var(--suave); }
 .articulos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .articulos a {
@@ -528,35 +528,13 @@ html:not(.js) .leyenda__pausa { display: none; }
 .articulos strong { font: 600 1rem/1.38 var(--fuente-titulo); }
 .articulo__pie { font-size: .82rem; color: var(--tenue); }
 
-.charlas { list-style: none; margin: 0; padding: 0; }
-.charlas li {
-  display: grid; grid-template-columns: 50px 1fr auto; gap: 12px; align-items: baseline;
-  padding: 12px 0; border-bottom: 1px solid var(--linea);
-}
 .charlas__anio { font: 600 .86rem/1.5 var(--fuente-titulo); color: var(--violeta-claro); }
-.charlas strong { display: block; font-weight: 600; font-size: .97rem; line-height: 1.4; }
-.charlas div span { display: block; margin-top: 2px; color: var(--suave); font-size: .86rem; }
-.charlas a {
-  display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 2px;
-  color: var(--lima); font-size: .86rem; font-weight: 600; text-decoration: none; white-space: nowrap;
-}
-.charlas a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.charlas__mas summary {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 6px;
-  color: var(--tinta); font-weight: 600; cursor: pointer; list-style: none;
-}
-.charlas__mas summary::-webkit-details-marker { display: none; }
-.charlas__mas summary::after {
-  content: ""; width: 8px; height: 8px; border-right: 2px solid var(--lima); border-bottom: 2px solid var(--lima);
-  rotate: 45deg; translate: 0 -2px; transition: rotate .2s, translate .2s;
-}
-.charlas__mas[open] summary::after { rotate: -135deg; translate: 0 2px; }
-
-@media (max-width: 900px) { .comunidad { grid-template-columns: 1fr; } }
-@media (max-width: 480px) {
-  .charlas li { grid-template-columns: 44px 1fr; }
-  .charlas li > a { grid-column: 2; justify-self: start; min-height: 32px; }
-}
+.charlas-otras { width: 100%; max-width: 940px; margin-top: clamp(34px, 4.5vw, 52px); }
+.charlas-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+.charlas-lista li { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--linea); }
+.charlas-lista strong { display: block; font-weight: 600; font-size: .95rem; line-height: 1.4; }
+.charlas-lista div span { display: block; margin-top: 2px; color: var(--suave); font-size: .85rem; }
+@media (max-width: 760px) { .charlas-lista { grid-template-columns: 1fr; } }
 
 /* ── Escritos ────────────────────────────────────────────── */
 .publicaciones { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -632,19 +610,98 @@ html:not(.js) .leyenda__pausa { display: none; }
   .boton:hover, .producto:hover, .articulos a:hover, .publicaciones a:hover, .red:hover { translate: none; }
 }
 
+/* ── Marco 16:9: el banner entero sobre una copia difuminada de sí mismo ── */
+.marco16 { --desenfoque: 22px; position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0d0f1f; isolation: isolate; }
+.marco16 picture, .marco16__capa, .marco16__fondo { position: absolute; inset: 0; }
+.marco16 img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.marco16__img { z-index: 1; object-fit: contain; }
+.marco16__fondo { z-index: 0; overflow: hidden; }
+.marco16__fondo img { object-fit: cover; filter: blur(var(--desenfoque)) brightness(.45) saturate(1.15); transform: scale(1.25); }
+.marco16__capa { opacity: 0; transition: opacity .7s ease; }
+.marco16__capa.activa { opacity: 1; }
+
+/* ── Charlas: el carrusel ────────────────────────────────── */
+.carrusel { position: relative; width: 100%; max-width: 940px; }
+.carrusel__escenario { position: relative; }
+.carrusel__ventana { border-radius: calc(var(--radio) + 2px); }
+.diapo__marco { border-radius: var(--radio); border: 1px solid var(--linea); box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .8); }
+.diapo__pie { padding: 16px 2px 0; }
+.diapo__meta { margin: 0 0 6px; color: var(--suave); font-size: .9rem; line-height: 1.45; }
+.diapo__meta time { white-space: nowrap; }
+.diapo__titulo { margin: 0; font: 600 clamp(1.08rem, 1.6vw + .6rem, 1.42rem)/1.32 var(--fuente-titulo); letter-spacing: -.01em; text-wrap: pretty; }
+.diapo__nota { margin: 6px 0 0; color: var(--tenue); font-size: .86rem; }
+
+/* Sin JS (o antes de que arranque): una fila que se desliza con el dedo. */
+.carrusel__ventana { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+.carrusel__pista { display: flex; gap: 16px; }
+.diapo { flex: 0 0 88%; scroll-snap-align: start; min-width: 0; }
+.carrusel__flechas, .carrusel__controles { display: none; }
+
+/* Con JS: todas las diapositivas en la misma celda, así el alto es siempre el de la más alta. */
+.carrusel.listo .carrusel__ventana { overflow: hidden; touch-action: pan-y; scroll-snap-type: none; }
+.carrusel.listo .carrusel__pista { display: grid; gap: 0; }
+.carrusel.listo .diapo { grid-area: 1 / 1; visibility: hidden; transform: translate3d(calc(100% + 24px), 0, 0); }
+.carrusel.listo .diapo.actual { visibility: visible; transform: none; }
+.carrusel.listo .diapo.en-juego { visibility: visible; }
+.carrusel.listo .diapo.mueve { transition: transform .52s cubic-bezier(.22, .61, .36, 1); }
+.carrusel.listo .carrusel__flechas { display: flex; }
+.carrusel.listo .carrusel__controles { display: flex; }
+
+.carrusel__flechas {
+  position: absolute; z-index: 2; top: 0; left: 0; right: 0; aspect-ratio: 16 / 9;
+  align-items: center; justify-content: space-between; padding: 0 12px; pointer-events: none;
+}
+.carrusel__flecha {
+  pointer-events: auto; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+  border-radius: 50%; border: 1px solid rgba(255, 255, 255, .18); background: rgba(9, 10, 18, .6); color: var(--tinta); cursor: pointer;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: background-color .2s, border-color .2s;
+}
+.carrusel__flecha:hover { background: rgba(122, 92, 255, .42); border-color: var(--violeta); }
+.carrusel__flecha svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.carrusel__flecha:focus-visible { outline-offset: 2px; border-radius: 50%; }
+
+.carrusel__controles { align-items: center; gap: 12px; margin-top: 16px; }
+.carrusel__pausa {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+  border: 1px solid var(--linea-2); border-radius: 12px; background: transparent; color: var(--suave); cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.carrusel__pausa:hover { color: var(--tinta); border-color: var(--violeta); }
+.carrusel__pausa svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.carrusel__pausa .i-play { display: none; }
+.carrusel__pausa[data-pausado="true"] .i-pausa { display: none; }
+.carrusel__pausa[data-pausado="true"] .i-play { display: inline; }
+.carrusel__puntos { display: flex; flex-wrap: wrap; align-items: center; }
+.carrusel__punto { width: 26px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.carrusel__punto::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--linea-2); transition: width .25s, background-color .25s; }
+.carrusel__punto:hover::before { background: var(--suave); }
+.carrusel__punto[aria-current="true"]::before { width: 20px; background: var(--lima); }
+.carrusel__punto:focus-visible { outline-offset: -2px; }
+
+@media (max-width: 560px) {
+  .carrusel__flechas { padding: 0 8px; }
+  .carrusel__flecha { width: 40px; height: 40px; }
+  .diapo__pie { padding-top: 14px; }
+  .diapo__meta { font-size: .86rem; }
+}
+
+/* ── «Sobre mí»: la cifra de charlas, con los mismos banners en pequeño ── */
+.cifras li.cifra-charlas { padding: 0; transition: border-color .25s; }
+.cifra-charlas:hover { border-color: #3d3a78; }
+.cifra-charlas a { flex: 1; display: flex; flex-direction: column; padding: 14px 14px 12px; border-radius: 13px; color: inherit; text-decoration: none; }
+.cifras .cifra-charlas__ir { display: inline-block; margin: 0; padding: 0; color: var(--lima); font-size: inherit; transition: translate .2s; }
+.cifra-charlas a:hover .cifra-charlas__ir { translate: 3px 0; }
+.cifras .cifra-charlas__marco { --desenfoque: 9px; display: block; flex: none; margin: 10px 0 0; padding: 0; border-radius: 8px; border: 1px solid var(--linea); }
+.cifras .marco16 span { margin: 0; padding: 0; }
+html:not(.js) .cifra-charlas__marco { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .carrusel.listo .diapo.mueve, .marco16__capa, .carrusel__punto::before, .cifra-charlas__ir { transition: none; }
+}
+
 .solo-lector { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 480px) { .leyenda__sep { display: none; } .leyenda__texto { flex-direction: column; align-items: flex-start; } }
 
-/* Charlas con su banner */
-.charlas-destacadas { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: start; }
-.charla { border: 1px solid var(--linea); border-radius: var(--radio); background: var(--tarjeta); overflow: hidden; }
-.charla img { display: block; width: 100%; height: auto; background: #0d0f1f; }
-.charla__texto { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 3px; }
-.charla__texto strong { font: 600 .98rem/1.38 var(--fuente-titulo); }
-.charla__texto > span:not(.charlas__anio) { color: var(--suave); font-size: .86rem; }
-.charla__codigo { align-self: flex-start; margin-top: 6px; min-height: 32px; display: inline-flex; align-items: center; gap: 6px; color: var(--lima); font-weight: 600; font-size: .86rem; text-decoration: none; }
-.charla__codigo:hover { text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 1000px) { .charlas-destacadas { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .charlas-destacadas { grid-template-columns: 1fr; } }
 .etiqueta { align-self: flex-start; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--linea-2); font-size: .7rem; font-weight: 600; color: var(--suave); }
 .etiqueta--aws { border-color: rgba(200, 241, 80, .35); color: var(--lima); }

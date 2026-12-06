@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="css/sitio.css?v=20261206e">
+<link rel="stylesheet" href="css/sitio.css?v=20261206f">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -161,7 +161,7 @@
         </div>
         <ul class="cifras">
           <li><strong>+5</strong><span>años construyendo software</span></li>
-          <li><strong>16</strong><span>charlas y talleres</span></li>
+          <li class="cifra-charlas"><a href="#comunidad" id="cifra-charlas"><strong>16</strong><span class="marco16 cifra-charlas__marco" aria-hidden="true"></span><span>charlas y talleres <span class="cifra-charlas__ir" aria-hidden="true">→</span></span></a></li>
           <li><strong>8</strong><span>artículos publicados</span></li>
           <li><strong>2</strong><span>certificaciones de AWS</span></li>
         </ul>
@@ -170,9 +170,9 @@
       <div class="sobre-mi__texto">
         <div class="revela">
           <p class="sobre"><span class="lambda" aria-hidden="true"></span>Sobre mí</p>
-          <h2>Del código al aula.</h2>
-          <p>Soy ingeniero de sistemas. Trabajo en DevOps e infraestructura en la nube, enseño programación, bases de datos y arquitectura en la universidad, y curso una maestría en computación para aplicaciones inteligentes.</p>
-          <p>Me gusta llevar una idea hasta algo que se pueda usar. Por eso construyo mis propios productos con IA.</p>
+          <h2>De la idea al producto, con IA.</h2>
+          <p>Soy ingeniero de sistemas y arquitecto de soluciones en la nube. Ayudo a empresas y equipos a llevar sus ideas a producción con IA: diseño la arquitectura, construyo el software y lo dejo funcionando.</p>
+          <p>En la universidad formo a quienes van a construir la tecnología que viene, y curso una maestría en IA. Lo que aprendo lo pruebo en mis propios productos con IA.</p>
         </div>
 
         <h3 class="recorrido__titulo revela">Mi recorrido</h3>
@@ -183,7 +183,7 @@
           <li><span class="recorrido__anio">2024</span><div><h4>Ingeniero, y al otro lado del tablero</h4><p>Me gradué de ingeniero de sistemas y empecé a enseñar.</p></div></li>
           <li><span class="recorrido__anio">2025</span><div><h4>Tres países, una nube</h4><p>Software en la nube para equipos de Colombia, Chile y Estados Unidos.</p></div></li>
           <li><span class="recorrido__anio">2026</span><div><h4>Arquitecto en AWS</h4><p>Certificado como arquitecto de soluciones. Hoy hago infraestructura como código y despliegues en la nube.</p></div></li>
-          <li class="recorrido__hoy"><span class="recorrido__anio">Hoy</span><div><h4>Maestría y productos propios</h4><p>Estudio computación para aplicaciones inteligentes y construyo mis productos con IA.</p></div></li>
+          <li class="recorrido__hoy"><span class="recorrido__anio">Hoy</span><div><h4>Maestría y productos propios</h4><p>Estudio una maestría en IA y construyo mis propios productos.</p></div></li>
         </ol>
       </div>
     </div>
@@ -301,64 +301,120 @@
       <header class="seccion__cabeza revela">
         <p class="sobre"><span class="lambda" aria-hidden="true"></span>Charlas</p>
         <h2>Charlas y talleres.</h2>
-        <p class="bajada">Comparto lo que aprendo, con su código.</p>
+        <p class="bajada">Comparto lo que aprendo en comunidades y universidades.</p>
       </header>
 
       <div class="comunidad">
+        <div class="carrusel revela" id="carrusel" role="region" aria-roledescription="carrusel" aria-label="Charlas con su afiche">
+          <div class="carrusel__escenario">
+            <div class="carrusel__ventana" tabindex="0">
+              <div class="carrusel__pista" id="carrusel-pista" aria-live="polite">
+                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="1 de 9">
+                  <div class="marco16 diapo__marco">
+                    <picture><source type="image/webp" srcset="img/charlas/cun-encuentro-ingenieria-2026.webp 1x, img/charlas/cun-encuentro-ingenieria-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/cun-encuentro-ingenieria-2026.jpg" alt="Pieza gráfica del V Encuentro de Ingeniería de la Semana de la Investigación CUN 2026" width="480" height="600" loading="lazy" decoding="async"></picture>
+                  </div>
+                  <div class="diapo__pie">
+                    <p class="diapo__meta">V Encuentro de Ingeniería, Semana de la Investigación CUN <span aria-hidden="true">·</span> En línea <span aria-hidden="true">·</span> <time datetime="2026-11-20">20 de noviembre de 2026</time></p>
+                    <h3 class="diapo__titulo">ExamLab: una plataforma de evaluación universitaria con calificación asistida por inteligencia artificial y decisión final del docente</h3>
+                  </div>
+                </div>
+                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="2 de 9">
+                  <div class="marco16 diapo__marco">
+                    <picture><source type="image/webp" srcset="img/charlas/juventudes-neiva-2026.webp 1x, img/charlas/juventudes-neiva-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/juventudes-neiva-2026.jpg" alt="Portada de la ponencia en el II Encuentro Internacional de Juventudes, Neiva" width="960" height="540" loading="lazy" decoding="async"></picture>
+                  </div>
+                  <div class="diapo__pie">
+                    <p class="diapo__meta">II Encuentro Internacional de Juventudes <span aria-hidden="true">·</span> Neiva <span aria-hidden="true">·</span> <time datetime="2026-11-12">12 de noviembre de 2026</time></p>
+                    <h3 class="diapo__titulo">Participar por elección o por requisito</h3>
+                  </div>
+                </div>
+                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="3 de 9">
+                  <div class="marco16 diapo__marco">
+                    <picture><source type="image/webp" srcset="img/charlas/usb-cali-2026.webp 1x, img/charlas/usb-cali-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/usb-cali-2026.jpg" alt="Afiche del evento El software está en la Sanbue, Universidad de San Buenaventura" width="480" height="727" loading="lazy" decoding="async"></picture>
+                  </div>
+                  <div class="diapo__pie">
+                    <p class="diapo__meta">El software está en la Sanbue, Universidad de San Buenaventura <span aria-hidden="true">·</span> Cali <span aria-hidden="true">·</span> <time datetime="2026-11-05">5 de noviembre de 2026</time></p>
+                    <h3 class="diapo__titulo">¿Qué rol tech eres? Demo en vivo con Amazon Bedrock</h3>
+                  </div>
+                </div>
+                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="4 de 9">
+                  <div class="marco16 diapo__marco">
+                    <picture><source type="image/webp" srcset="img/charlas/devfest-cali-2026.webp 1x, img/charlas/devfest-cali-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/devfest-cali-2026.jpg" alt="Afiche de la previa del DevFest Cali 2026 con la charla Gemini 4 y la carrera de los agentes" width="480" height="600" loading="lazy" decoding="async"></picture>
+                  </div>
+                  <div class="diapo__pie">
+                    <p class="diapo__meta">Previa del DevFest Cali, charla de apertura <span aria-hidden="true">·</span> En línea <span aria-hidden="true">·</span> <time datetime="2026-10-29">29 de octubre de 2026</time></p>
+                    <h3 class="diapo__titulo">Gemini 4 y la carrera de los agentes</h3>
+                  </div>
+                </div>
+                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="5 de 9">
+                  <div class="marco16 diapo__marco">
+                    <picture><source type="image/webp" srcset="img/charlas/ucc-pasto-2026.webp 1x, img/charlas/ucc-pasto-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/ucc-pasto-2026.jpg" alt="Afiche del IV Seminario de Ingeniería de Software de la Universidad Cooperativa de Colombia, campus Pasto" width="480" height="600" loading="lazy" decoding="async"></picture>
+                  </div>
+                  <div class="diapo__pie">
+                    <p class="diapo__meta">IV Seminario de Ingeniería de Software, Universidad Cooperativa de Colombia <span aria-hidden="true">·</span> Pasto <span aria-hidden="true">·</span> <time datetime="2026-10-27">27 de octubre de 2026</time></p>
+                    <h3 class="diapo__titulo">Gemini 4 y la carrera de los agentes</h3>
+                  </div>
+                </div>
+                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="6 de 9">
+                  <div class="marco16 diapo__marco">
+                    <picture><source type="image/webp" srcset="img/charlas/aws-argentina-2026.webp 1x, img/charlas/aws-argentina-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/aws-argentina-2026.jpg" alt="Banner de speaker del AWS Community Day Argentina 2026" width="480" height="480" loading="lazy" decoding="async"></picture>
+                  </div>
+                  <div class="diapo__pie">
+                    <p class="diapo__meta">AWS Community Day Argentina <span aria-hidden="true">·</span> Buenos Aires <span aria-hidden="true">·</span> <time datetime="2026-09-12">12 de septiembre de 2026</time></p>
+                    <h3 class="diapo__titulo">Auto-remediación de seguridad con Amazon Bedrock</h3>
+                  </div>
+                </div>
+                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="7 de 9">
+                  <div class="marco16 diapo__marco">
+                    <picture><source type="image/webp" srcset="img/charlas/aws-data-mosquera-2026.webp 1x, img/charlas/aws-data-mosquera-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/aws-data-mosquera-2026.jpg" alt="Banner de speaker del AWS Community Day Data e IA" width="480" height="547" loading="lazy" decoding="async"></picture>
+                  </div>
+                  <div class="diapo__pie">
+                    <p class="diapo__meta">AWS Community Day Data e IA <span aria-hidden="true">·</span> Mosquera <span aria-hidden="true">·</span> <time datetime="2026-09-05">5 de septiembre de 2026</time></p>
+                    <h3 class="diapo__titulo">Data Mesh en la práctica: cómo dejar de construir pantanos de datos</h3>
+                  </div>
+                </div>
+                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="8 de 9">
+                  <div class="marco16 diapo__marco">
+                    <picture><source type="image/webp" srcset="img/charlas/aws-bolivia-2026.webp 1x, img/charlas/aws-bolivia-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/aws-bolivia-2026.jpg" alt="Banner de speaker del AWS Community Day Bolivia 2026" width="480" height="480" loading="lazy" decoding="async"></picture>
+                  </div>
+                  <div class="diapo__pie">
+                    <p class="diapo__meta">AWS Community Day Bolivia <span aria-hidden="true">·</span> Santa Cruz de la Sierra <span aria-hidden="true">·</span> <time datetime="2026-08-29">29 de agosto de 2026</time></p>
+                    <h3 class="diapo__titulo">Auto-remediación de seguridad con Amazon Bedrock</h3>
+                  </div>
+                </div>
+                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="9 de 9">
+                  <div class="marco16 diapo__marco">
+                    <picture><source type="image/webp" srcset="img/charlas/aws-student-bogota-2026.webp 1x, img/charlas/aws-student-bogota-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/aws-student-bogota-2026.jpg" alt="Banner de speaker del AWS Student Community Day Colombia 2026" width="480" height="480" loading="lazy" decoding="async"></picture>
+                  </div>
+                  <div class="diapo__pie">
+                    <p class="diapo__meta">AWS Student Community Day Colombia <span aria-hidden="true">·</span> Bogotá <span aria-hidden="true">·</span> <time datetime="2026-06-26">26 de junio de 2026</time></p>
+                    <h3 class="diapo__titulo">Más allá del chatbot: agentes autónomos con Bedrock</h3>
+                    <p class="diapo__nota">También en el AWS Community Day Colombia.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="carrusel__flechas">
+              <button class="carrusel__flecha carrusel__flecha--prev" type="button" aria-label="Charla anterior" aria-controls="carrusel-pista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="carrusel__flecha carrusel__flecha--next" type="button" aria-label="Charla siguiente" aria-controls="carrusel-pista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <div class="carrusel__controles">
+            <button class="carrusel__pausa" type="button" aria-label="Pausar el carrusel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
+            <div class="carrusel__puntos" role="group" aria-label="Elegir una charla"></div>
+          </div>
+        </div>
 
-        <div class="revela">
-          <ul class="charlas-destacadas">
-            <li class="charla revela">
-              <picture><source type="image/webp" srcset="img/charlas/cun-encuentro-ingenieria-2026.webp 1x, img/charlas/cun-encuentro-ingenieria-2026@2x.webp 2x"><img src="img/charlas/cun-encuentro-ingenieria-2026.jpg" alt="Pieza gráfica del V Encuentro de Ingeniería de la Semana de la Investigación CUN 2026" width="480" height="600" loading="lazy" decoding="async"></picture>
-              <div class="charla__texto"><span class="charlas__anio">2026</span><strong>ExamLab: una plataforma de evaluación universitaria con calificación asistida por inteligencia artificial y decisión final del docente</strong><span>V Encuentro de Ingeniería · Semana de la Investigación CUN · en línea</span></div>
-            </li>
-            <li class="charla revela">
-              <picture><source type="image/webp" srcset="img/charlas/juventudes-neiva-2026.webp 1x, img/charlas/juventudes-neiva-2026@2x.webp 2x"><img src="img/charlas/juventudes-neiva-2026.jpg" alt="Portada de la ponencia en el II Encuentro Internacional de Juventudes, Neiva" width="480" height="270" loading="lazy" decoding="async"></picture>
-              <div class="charla__texto"><span class="charlas__anio">2026</span><strong>Participar por elección o por requisito</strong><span>II Encuentro Internacional de Juventudes · Neiva, 12 de noviembre</span></div>
-            </li>
-            <li class="charla revela">
-              <picture><source type="image/webp" srcset="img/charlas/usb-cali-2026.webp 1x, img/charlas/usb-cali-2026@2x.webp 2x"><img src="img/charlas/usb-cali-2026.jpg" alt="Afiche del evento El software está en la Sanbue, Universidad de San Buenaventura" width="480" height="727" loading="lazy" decoding="async"></picture>
-              <div class="charla__texto"><span class="charlas__anio">2026</span><strong>¿Qué rol tech eres? Demo en vivo con Amazon Bedrock</strong><span>Universidad de San Buenaventura · Cali</span><a class="charla__codigo" href="https://github.com/AndresDFX/rol-tech-bedrock" target="_blank" rel="noopener" aria-label="Código de la demo ¿Qué rol tech eres?">Código <span aria-hidden="true">↗</span></a></div>
-            </li>
-            <li class="charla revela">
-              <picture><source type="image/webp" srcset="img/charlas/devfest-cali-2026.webp 1x, img/charlas/devfest-cali-2026@2x.webp 2x"><img src="img/charlas/devfest-cali-2026.jpg" alt="Afiche de la previa del DevFest Cali 2026 con la charla Gemini 4 y la carrera de los agentes" width="480" height="600" loading="lazy" decoding="async"></picture>
-              <div class="charla__texto"><span class="charlas__anio">2026</span><strong>Gemini 4 y la carrera de los agentes</strong><span>DevFest Cali · charla de apertura</span></div>
-            </li>
-            <li class="charla revela">
-              <picture><source type="image/webp" srcset="img/charlas/ucc-pasto-2026.webp 1x, img/charlas/ucc-pasto-2026@2x.webp 2x"><img src="img/charlas/ucc-pasto-2026.jpg" alt="Afiche del IV Seminario de Ingeniería de Software de la Universidad Cooperativa de Colombia, campus Pasto" width="480" height="600" loading="lazy" decoding="async"></picture>
-              <div class="charla__texto"><span class="charlas__anio">2026</span><strong>Gemini 4 y la carrera de los agentes</strong><span>IV Seminario de Ingeniería de Software · UCC Pasto</span></div>
-            </li>
-            <li class="charla revela">
-              <picture><source type="image/webp" srcset="img/charlas/aws-argentina-2026.webp 1x, img/charlas/aws-argentina-2026@2x.webp 2x"><img src="img/charlas/aws-argentina-2026.jpg" alt="Banner de speaker del AWS Community Day Argentina 2026" width="480" height="480" loading="lazy" decoding="async"></picture>
-              <div class="charla__texto"><span class="charlas__anio">2026</span><strong>Auto-remediación de seguridad con Amazon Bedrock</strong><span>AWS Community Day Argentina · Buenos Aires</span></div>
-            </li>
-            <li class="charla revela">
-              <picture><source type="image/webp" srcset="img/charlas/aws-data-mosquera-2026.webp 1x, img/charlas/aws-data-mosquera-2026@2x.webp 2x"><img src="img/charlas/aws-data-mosquera-2026.jpg" alt="Banner de speaker del AWS Community Day Data e IA" width="480" height="547" loading="lazy" decoding="async"></picture>
-              <div class="charla__texto"><span class="charlas__anio">2026</span><strong>Data Mesh en la práctica: cómo dejar de construir pantanos de datos</strong><span>AWS Community Day Data e IA · Mosquera</span></div>
-            </li>
-            <li class="charla revela">
-              <picture><source type="image/webp" srcset="img/charlas/aws-bolivia-2026.webp 1x, img/charlas/aws-bolivia-2026@2x.webp 2x"><img src="img/charlas/aws-bolivia-2026.jpg" alt="Banner de speaker del AWS Community Day Bolivia 2026" width="480" height="480" loading="lazy" decoding="async"></picture>
-              <div class="charla__texto"><span class="charlas__anio">2026</span><strong>Auto-remediación de seguridad con Amazon Bedrock</strong><span>AWS Community Day Bolivia · Santa Cruz de la Sierra</span><a class="charla__codigo" href="https://github.com/AndresDFX/centinela-auto-remediacion" target="_blank" rel="noopener" aria-label="Código del taller de auto-remediación">Código <span aria-hidden="true">↗</span></a></div>
-            </li>
-            <li class="charla revela">
-              <picture><source type="image/webp" srcset="img/charlas/aws-student-bogota-2026.webp 1x, img/charlas/aws-student-bogota-2026@2x.webp 2x"><img src="img/charlas/aws-student-bogota-2026.jpg" alt="Banner de speaker del AWS Student Community Day Colombia 2026" width="480" height="480" loading="lazy" decoding="async"></picture>
-              <div class="charla__texto"><span class="charlas__anio">2026</span><strong>Más allá del chatbot: agentes autónomos con Bedrock</strong><span>AWS Community Day Colombia y AWS Student Community Day · Bogotá</span><a class="charla__codigo" href="https://github.com/AndresDFX/bedrock-agents-workshop" target="_blank" rel="noopener" aria-label="Código del taller de agentes autónomos">Código <span aria-hidden="true">↗</span></a></div>
-            </li>
+        <div class="charlas-otras revela">
+          <h3 class="subtitulo">Otras charlas y talleres</h3>
+          <ul class="charlas-lista">
+            <li><span class="charlas__anio">2026</span><div><strong>AIOps en la práctica: tu propio ingeniero DevOps con Bedrock y Terraform</strong><span>DevOpsDays Bogotá</span></div></li>
+            <li><span class="charlas__anio">2026</span><div><strong>Construye tu API de GenAI con Amazon Bedrock y Terraform</strong><span>AWS User Group Valle del Cauca</span></div></li>
+            <li><span class="charlas__anio">2026</span><div><strong>Observabilidad full-stack con Grafana</strong><span>Cloud Native Cali</span></div></li>
+            <li><span class="charlas__anio">2025</span><div><strong>Tu entorno AWS local con Terraform y LocalStack</strong><span>AWS User Group Valle del Cauca</span></div></li>
+            <li><span class="charlas__anio">2025</span><div><strong>Coach del taller de programación web</strong><span>Rails Girls Cali y Django Girls Cali</span></div></li>
+            <li><span class="charlas__anio">2024</span><div><strong>Python para el monitoreo ambiental con imágenes satelitales</strong><span>PyDay Cali</span></div></li>
+            <li><span class="charlas__anio">2023</span><div><strong>El patrón de diseño Unit of Work</strong><span>DevFest Cali</span></div></li>
           </ul>
-          <ol class="charlas">
-            <li><span class="charlas__anio">2026</span><div><strong>AIOps en la práctica: tu propio ingeniero DevOps con Bedrock y Terraform</strong><span>DevOpsDays Bogotá</span></div><a href="https://github.com/AndresDFX/aiops-guardia-bedrock" target="_blank" rel="noopener" aria-label="Código del taller AIOps en la práctica">Código <span aria-hidden="true">↗</span></a></li>
-          </ol>
-          <details class="charlas__mas">
-            <summary>Ver las otras seis</summary>
-            <ol class="charlas">
-              <li><span class="charlas__anio">2026</span><div><strong>Construye tu API de GenAI con Amazon Bedrock y Terraform</strong><span>AWS User Group Valle del Cauca</span></div><a href="https://github.com/AndresDFX/bedrock-qa-workshop" target="_blank" rel="noopener" aria-label="Código del taller de la API de GenAI">Código <span aria-hidden="true">↗</span></a></li>
-              <li><span class="charlas__anio">2026</span><div><strong>Observabilidad full-stack con Grafana</strong><span>Cloud Native Cali</span></div><a href="https://github.com/AndresDFX/observabilidad-fullstack-grafana" target="_blank" rel="noopener" aria-label="Código del taller de observabilidad">Código <span aria-hidden="true">↗</span></a></li>
-              <li><span class="charlas__anio">2025</span><div><strong>Tu entorno AWS local con Terraform y LocalStack</strong><span>AWS User Group Valle del Cauca</span></div></li>
-              <li><span class="charlas__anio">2025</span><div><strong>Coach del taller de programación web</strong><span>Rails Girls Cali y Django Girls Cali</span></div></li>
-              <li><span class="charlas__anio">2024</span><div><strong>Python para el monitoreo ambiental con imágenes satelitales</strong><span>PyDay Cali</span></div></li>
-              <li><span class="charlas__anio">2023</span><div><strong>El patrón de diseño Unit of Work</strong><span>DevFest Cali</span></div></li>
-            </ol>
-          </details>
         </div>
       </div>
     </div>
@@ -419,6 +475,6 @@
   </div>
 </footer>
 
-<script src="js/sitio.js?v=20261206e"></script>
+<script src="js/sitio.js?v=20261206f"></script>
 </body>
 </html>
