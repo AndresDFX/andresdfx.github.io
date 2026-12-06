@@ -1,6 +1,9 @@
 // Julian Castaño — página personal. Sin dependencias.
 (() => {
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Textos en el idioma actual (ver js/ajustes.js). Sin ese archivo, se queda el español.
+  const T = (window.i18n && window.i18n.T) || ((t, d) => (d ? t.replace(/\{(\w+)\}/g, (_, k) => d[k]) : t));
+  const idiomaActual = () => (window.i18n && window.i18n.idioma) || "es";
 
   // Año del pie.
   const anio = document.getElementById("anio");
@@ -18,14 +21,14 @@
   const cerrarMenu = () => {
     if (!boton || !menu) return;
     boton.setAttribute("aria-expanded", "false");
-    boton.setAttribute("aria-label", "Abrir el menú");
+    boton.setAttribute("aria-label", T("Abrir el menú"));
     menu.classList.remove("abierto");
   };
   if (boton && menu) {
     boton.addEventListener("click", () => {
       const abrir = boton.getAttribute("aria-expanded") !== "true";
       boton.setAttribute("aria-expanded", String(abrir));
-      boton.setAttribute("aria-label", abrir ? "Cerrar el menú" : "Abrir el menú");
+      boton.setAttribute("aria-label", T(abrir ? "Cerrar el menú" : "Abrir el menú"));
       menu.classList.toggle("abierto", abrir);
     });
     menu.addEventListener("click", (e) => { if (e.target.closest("a")) cerrarMenu(); });
@@ -232,7 +235,7 @@
     const ponerPausa = (valor) => {
       pausado = valor;
       pausa.setAttribute("aria-pressed", String(pausado));
-      pausa.setAttribute("aria-label", pausado ? "Reanudar la animación" : "Pausar la animación");
+      pausa.setAttribute("aria-label", T(pausado ? "Reanudar la animación" : "Pausar la animación"));
       animaciones();
     };
     pausa.addEventListener("click", () => ponerPausa(!pausado));
@@ -335,11 +338,16 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "carrusel__punto";
-      b.setAttribute("aria-label", `Charla ${k + 1} de ${N}`);
       b.addEventListener("click", () => ir(k));
       cajaPuntos.append(b);
       return b;
     });
+    const rotular = () => {
+      puntos.forEach((b, k) => b.setAttribute("aria-label", T("Charla {n} de {N}", { n: k + 1, N })));
+      diapos.forEach((d, k) => d.setAttribute("aria-label", T("{n} de {N}", { n: k + 1, N })));
+      botonPausa.setAttribute("aria-label", T(pausado ? "Reproducir el carrusel" : "Pausar el carrusel"));
+    };
+    document.addEventListener("idioma", rotular);
 
     const limpiar = () => {
       clearTimeout(relojAnim);
@@ -400,10 +408,11 @@
     const ponerPausa = (valor) => {
       pausado = valor;
       botonPausa.dataset.pausado = String(pausado);
-      botonPausa.setAttribute("aria-label", pausado ? "Reproducir el carrusel" : "Pausar el carrusel");
+      botonPausa.setAttribute("aria-label", T(pausado ? "Reproducir el carrusel" : "Pausar el carrusel"));
       programar();
     };
     botonPausa.addEventListener("click", () => ponerPausa(!pausado));
+    rotular();
     carrusel.querySelector(".carrusel__flecha--prev").addEventListener("click", () => ir(actual - 1, { dir: -1 }));
     carrusel.querySelector(".carrusel__flecha--next").addEventListener("click", () => ir(actual + 1, { dir: 1 }));
 
@@ -586,9 +595,12 @@
       academico: { chip: "Académico · DOI", largo: "Artículo académico", sello: "DOI" },
       aws: { chip: "AWS Builder Center", largo: "Guía técnica", sello: "AWS" },
     };
-    const tipoDe = (d) => TIPO[d.tipo] || { chip: d.tipo, largo: d.tipo, sello: "" };
-    const mes = new Intl.DateTimeFormat("es", { month: "long", year: "numeric" });
-    const fechaDe = (d) => { const [a, m] = d.fecha.split("-").map(Number); return mes.format(new Date(a, m - 1, 1)); };
+    const tipoBase = (d) => TIPO[d.tipo] || { chip: d.tipo, largo: d.tipo, sello: "" };
+    const tipoDe = (d) => { const t = tipoBase(d); return { chip: T(t.chip), largo: T(t.largo), sello: t.sello }; };
+    const fechaDe = (d) => {
+      const [a, m] = d.fecha.split("-").map(Number);
+      return new Intl.DateTimeFormat(idiomaActual() === "en" ? "en-US" : "es", { month: "long", year: "numeric" }).format(new Date(a, m - 1, 1));
+    };
     const mayus = (t) => t.charAt(0).toUpperCase() + t.slice(1);
     // Un número estable a partir del id: el mismo libro mide lo mismo en cada visita.
     const semilla = (t) => { let h = 2166136261; for (const c of t) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -598,15 +610,16 @@
     const barra = el("div", "estante__barra");
     const filtros = el("div", "estante__filtros");
     filtros.setAttribute("role", "group");
-    filtros.setAttribute("aria-label", "Filtrar los artículos");
+    filtros.setAttribute("aria-label", T("Filtrar los artículos"));
     const cuenta = el("p", "estante__cuenta");
     cuenta.setAttribute("aria-live", "polite");
     const tipos = [...new Set(lista.map((d) => d.tipo))];
     const anios = [...new Set(lista.map((d) => d.fecha.slice(0, 4)))].sort().reverse();
     const estado = { tipo: "", anio: "" };
     const chips = [];
-    const chip = (texto, grupo, valor) => {
-      const b = el("button", "filtro", texto);
+    const chip = (texto, grupo, valor, traducir = true) => {
+      const b = el("button", "filtro", traducir ? T(texto) : texto);
+      if (traducir) b.dataset.es = texto;
       b.type = "button";
       b.dataset.grupo = grupo;
       b.dataset.valor = valor;
@@ -615,17 +628,17 @@
       chips.push(b);
       return b;
     };
-    filtros.append(chip("Todos", "tipo", ""), ...tipos.map((t) => chip(tipoDe({ tipo: t }).chip, "tipo", t)));
+    filtros.append(chip("Todos", "tipo", ""), ...tipos.map((t) => chip(tipoBase({ tipo: t }).chip, "tipo", t)));
     if (anios.length > 1) {
       const sep = el("span", "filtros__sep");
       sep.setAttribute("aria-hidden", "true");
-      filtros.append(sep, chip("Todos los años", "anio", ""), ...anios.map((a) => chip(a, "anio", a)));
+      filtros.append(sep, chip("Todos los años", "anio", ""), ...anios.map((a) => chip(a, "anio", a, false)));
     }
     barra.append(filtros, cuenta);
 
     // Los libros.
     const ol = el("ol", "estante__libros");
-    ol.setAttribute("aria-label", "Artículos publicados");
+    ol.setAttribute("aria-label", T("Artículos publicados"));
     const libros = lista.map((d, i) => {
       const s = semilla(d.id);
       const t = tipoDe(d);
@@ -638,7 +651,6 @@
       b.style.setProperty("--i", String(i));
       b.dataset.tono = String((s >>> 20) % 3);
       b.tabIndex = i === 0 ? 0 : -1;
-      b.setAttribute("aria-label", `${d.titulo} — ${t.largo}, ${d.medio}, ${fechaDe(d)}`);
       b.setAttribute("aria-expanded", "false");
       b.setAttribute("aria-controls", "ficha");
       const titulo = el("span", "libro__titulo", d.tituloCorto || d.titulo);
@@ -651,6 +663,9 @@
       ol.append(li);
       return { d, li, b, visible: true };
     });
+
+    const rotularLibros = () => libros.forEach(({ d, b }) => b.setAttribute("aria-label", `${d.titulo} — ${tipoDe(d).largo}, ${d.medio}, ${fechaDe(d)}`));
+    rotularLibros();
 
     // La ficha flotante.
     const ficha = el("div", "ficha oculta");
@@ -733,11 +748,12 @@
         fTemas.hidden = !(d.temas || []).length;
         fEnlace.href = d.url;
         fEnlace.innerHTML = "";
-        fEnlace.append(d.doi ? `DOI ${d.doi} ` : d.tipo === "aws" ? "Leer en AWS Builder Center " : "Leer el artículo ");
+        const leer = d.doi ? `DOI ${d.doi}` : T(d.tipo === "aws" ? "Leer en AWS Builder Center" : "Leer el artículo");
+        fEnlace.append(`${leer} `);
         const flecha = el("span", "", "↗");
         flecha.setAttribute("aria-hidden", "true");
         fEnlace.append(flecha);
-        fEnlace.setAttribute("aria-label", `${d.doi ? `DOI ${d.doi}` : d.tipo === "aws" ? "Leer en AWS Builder Center" : "Leer el artículo"} (se abre en otra pestaña)`);
+        fEnlace.setAttribute("aria-label", `${leer} ${T("(se abre en otra pestaña)")}`);
         ficha.classList.remove("oculta");
         if (!quieto) { ficha.classList.remove("entra"); void ficha.offsetWidth; ficha.classList.add("entra"); }
         acomodar();
@@ -818,7 +834,7 @@
     // Filtrar: los que salen se deslizan fuera y los demás se reacomodan (FLIP).
     const pintarCuenta = () => {
       const n = visibles().length;
-      cuenta.textContent = n === libros.length ? `${n} publicados` : `${n} de ${libros.length} publicados`;
+      cuenta.textContent = n === libros.length ? T("{n} publicados", { n }) : T("{n} de {N} publicados", { n, N: libros.length });
     };
     const filtrar = () => {
       chips.forEach((b) => b.setAttribute("aria-pressed", String(estado[b.dataset.grupo] === b.dataset.valor)));
@@ -872,6 +888,14 @@
       pintarCuenta();
     };
     pintarCuenta();
+    document.addEventListener("idioma", () => {
+      cerrar();
+      chips.forEach((b) => { if (b.dataset.es) b.textContent = T(b.dataset.es); });
+      filtros.setAttribute("aria-label", T("Filtrar los artículos"));
+      ol.setAttribute("aria-label", T("Artículos publicados"));
+      rotularLibros();
+      pintarCuenta();
+    });
 
     // La entrada: la primera vez que se ve, los libros caen al estante uno tras otro (una vez por visita).
     let cayo = quieto;
