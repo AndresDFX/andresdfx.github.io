@@ -1,83 +1,140 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-
-	<!-- Title -->
-	<title>Andres Castaño</title>
-
-	<!-- Styles -->
-	<link rel="stylesheet" href="css/styles.css">
-
-	<!-- Google Fonts -->
-	<link href='https://fonts.googleapis.com/css?family=Raleway:300,700' rel='stylesheet' type='text/css'>
-
-	<!-- Font Awesome -->
-	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
-	
-	<!-- Animate -->
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.4.0/animate.min.css">
-
-	<!-- Metas -->
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Julián Castaño — software a la medida para negocios</title>
+<meta name="description" content="Desarrollador en Colombia. Hago software a la medida para negocios y estos son mis productos: Doble, Maqueta, Réplica, Postula, ExamLab, Arrienda y TransAI.">
+<meta property="og:title" content="Julián Castaño — software a la medida">
+<meta property="og:description" content="Mis productos y cómo puedo ayudarte con el tuyo.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="css/sitio.css">
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
-	<!-- Container -->
-	<section class="container">
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="#inicio" aria-label="Julián Castaño, inicio">
+      <img src="img/logo.svg" alt="" width="32" height="32">
+      <span>julián<span class="acento">.</span></span>
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#productos">Productos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a class="boton boton--acento boton--chico" href="#contacto">Hablemos</a>
+    </nav>
+  </div>
+</header>
 
-		<!-- Information -->
-		<div class="info">
-			
-			<!-- Avatar and Name -->
-			<figure class="infoAvatar ">
-				<img class="img animated bounceInUp" src="img/avatar.jpg" alt="">
-				<figcaption class="name animated bounceInDown">
-					<h1>Andres Castaño</h1>
-					
-				</figcaption>
-			</figure>
-			
-			<!-- Social icons -->
-			<ul class="infoSocial animated zoomIn">
+<main id="contenido">
+  <section id="inicio" class="heroe">
+    <div class="heroe__rejilla" aria-hidden="true"></div>
+    <div class="heroe__luz" aria-hidden="true"></div>
+    <div class="contenedor heroe__fila">
+      <div class="heroe__texto sube">
+        <p class="etiqueta"><span class="punto"></span> Desarrollador · Colombia</p>
+        <h1>Hago software que <span class="acento">trabaja por tu negocio</span>.</h1>
+        <p class="heroe__bajada">Soy Julián Castaño. Construyo productos propios —de WhatsApp a la universidad— y desarrollo a la medida para negocios que quieren dejar de hacer a mano lo que una herramienta puede hacer por ellos.</p>
+        <div class="heroe__acciones">
+          <a class="boton boton--acento" href="#productos">Ver mis productos</a>
+          <a class="boton boton--vidrio" href="#contacto">Escríbeme</a>
+        </div>
+        <ul class="heroe__datos" id="datos-heroe"></ul>
+      </div>
+      <div class="heroe__vitrina sube" style="animation-delay:.12s" aria-hidden="true">
+        <div class="vitrina" id="vitrina"></div>
+      </div>
+    </div>
+  </section>
 
-				</li>
-				<!-- Facebook -->
-				<li class="infoSocialItem">
-					<a class="fa fa-facebook icon" href="https://www.facebook.com/andres.dfx"></a>
-				</li>
+  <section id="productos" class="seccion">
+    <div class="contenedor">
+      <p class="sobretitulo">Productos propios</p>
+      <h2>Lo que he construido</h2>
+      <p class="bajada">Cada uno nació de un problema real. Toca uno para ver qué hace y cómo probarlo.</p>
+      <div class="filtros" role="tablist" aria-label="Filtrar productos" id="filtros"></div>
+      <div class="rejilla-productos" id="rejilla"></div>
+    </div>
+  </section>
 
-				</li>
-				<!-- Instagram -->
-				<li class="infoSocialItem">
-					<a class="fa fa-instagram icon" href="https://www.instagram.com/andresdfx/"></a>
-				</li>
-				<!-- Linkedin -->
-				<li class="infoSocialItem">
-					<a class="fa fa-linkedin icon" href="https://www.linkedin.com/in/andres-casta%C3%B1o-7a7a34106/"></a>
-				</li>
-				<!-- Github -->
-				<li class="infoSocialItem">
-					<a class="fa fa-github icon" href="https://github.com/AndresDFX"></a>
-				</li>
+  <section id="servicios" class="seccion seccion--clara">
+    <div class="contenedor">
+      <p class="sobretitulo">Servicios</p>
+      <h2>Cómo te puedo ayudar</h2>
+      <div class="rejilla-servicios">
+        <article class="servicio">
+          <div class="servicio__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 3-4"/></svg></div>
+          <h3>Desarrollo a la medida</h3>
+          <p>Una herramienta hecha para cómo trabaja tu negocio: citas, pedidos, inventario, reportes o atención por WhatsApp.</p>
+        </article>
+        <article class="servicio">
+          <div class="servicio__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></div>
+          <h3>Mentoría</h3>
+          <p>Te acompaño a construir tu propio proyecto: arquitectura, buenas prácticas, nube e inteligencia artificial aplicada.</p>
+        </article>
+        <article class="servicio">
+          <div class="servicio__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="5" rx="2"/><rect x="4" y="11" width="7" height="9" rx="2"/><rect x="13" y="11" width="7" height="4" rx="2"/></svg></div>
+          <h3>Prototipo gratis</h3>
+          <p>¿Tienes una idea? Mírala hecha en un minuto en <a href="https://maqueta-lab.pages.dev" target="_blank" rel="noopener">Maqueta</a> y después la hacemos de verdad.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-			</ul>
+  <section id="sobre-mi" class="seccion">
+    <div class="contenedor sobre-mi">
+      <div>
+        <p class="sobretitulo">Sobre mí</p>
+        <h2>Julián Castaño</h2>
+        <p>Ingeniero y desarrollador en Colombia. Trabajo con equipos de software en DevSecOps y nube, enseño en la universidad y doy charlas en comunidades de tecnología. Lo que más disfruto es convertir un problema concreto de alguien en una herramienta que lo resuelve todos los días.</p>
+        <p>Mis productos los hago con la misma regla con la que trabajo para otros: primero que funcione en la vida real, después que sea bonito, y siempre que se pueda probar.</p>
+      </div>
+      <ul class="valores">
+        <li><strong>Primero lo real.</strong> Cada producto lo uso o lo usa alguien todos los días.</li>
+        <li><strong>Sin letra pequeña.</strong> Te digo qué hace, qué no y cuánto cuesta.</li>
+        <li><strong>Tuyo.</strong> Lo que hacemos juntos es de tu negocio.</li>
+      </ul>
+    </div>
+  </section>
 
-		</div>
+  <section id="contacto" class="seccion">
+    <div class="contenedor">
+      <div class="llamado">
+        <div class="llamado__luz" aria-hidden="true"></div>
+        <h2>¿Tienes algo que hoy haces a mano?</h2>
+        <p>Cuéntamelo por WhatsApp y te digo cómo lo resolvería, sin compromiso.</p>
+        <div class="llamado__acciones">
+          <a class="boton boton--acento" href="https://wa.me/573146541619?text=Hola%20Juli%C3%A1n%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20hablar%20de%20una%20idea." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="boton boton--vidrio" href="https://github.com/AndresDFX" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="llamado__numero">WhatsApp: <span>+57 314 654 1619</span></p>
+      </div>
+    </div>
+  </section>
+</main>
 
-	</section>
+<footer class="pie">
+  <div class="contenedor pie__fila">
+    <span>© <span id="anio"></span> Julián Castaño</span>
+    <span>Hecho a mano, sin plantillas.</span>
+  </div>
+</footer>
 
-	<script>
-	  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-titulo">
+  <div class="ficha__caja">
+    <button class="ficha__cerrar" type="button" aria-label="Cerrar" data-cerrar><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+    <div id="ficha-contenido"></div>
+  </div>
+</dialog>
 
-	  ga('create', 'UA-59139943-6', 'auto');
-	  ga('send', 'pageview');
-
-	</script>
-
+<script src="js/productos.js"></script>
+<script src="js/sitio.js"></script>
 </body>
 </html>
