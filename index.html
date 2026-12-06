@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="css/sitio.css?v=20261206">
+<link rel="stylesheet" href="css/sitio.css?v=20261206b">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -32,11 +32,11 @@
       <span>Julian Castaño</span>
     </a>
     <nav class="menu" id="menu" aria-label="Secciones">
-      <a href="#productos">Productos</a>
       <a href="#sobre-mi">Sobre mí</a>
+      <a href="#productos">Productos</a>
       <a href="#tecnologias">Tecnologías</a>
       <a href="#comunidad">Comunidad</a>
-      <a href="#escritos">Escritos</a>
+      <a href="#articulos">Artículos</a>
       <a class="menu__hablemos" href="#contacto">Hablemos</a>
     </nav>
     <a class="boton boton--lima boton--chico cabecera__hablemos" href="#contacto">Hablemos</a>
@@ -149,12 +149,52 @@
   </section>
 
   <!-- PRODUCTOS -->
+  <section class="seccion seccion--alterna" id="sobre-mi">
+    <div class="contenedor sobre-mi">
+      <div class="retrato revela">
+        <div class="retrato__marco">
+          <picture>
+            <source type="image/webp" srcset="img/foto.webp 1x, img/foto@2x.webp 2x">
+            <img class="retrato__foto" src="img/foto.jpg" srcset="img/foto.jpg 1x, img/foto@2x.jpg 2x" alt="Julian Castaño" width="400" height="500" loading="lazy" decoding="async">
+          </picture>
+          <span class="retrato__lugar">Cali, Colombia</span>
+        </div>
+        <ul class="cifras">
+          <li><strong>+5</strong><span>años construyendo software</span></li>
+          <li><strong>11</strong><span>charlas y talleres</span></li>
+          <li><strong>8</strong><span>artículos publicados</span></li>
+          <li><strong>2</strong><span>certificaciones de AWS</span></li>
+        </ul>
+      </div>
+
+      <div class="sobre-mi__texto">
+        <div class="revela">
+          <p class="sobre"><span class="lambda" aria-hidden="true"></span>Sobre mí</p>
+          <h2>Del código al aula.</h2>
+          <p>Soy ingeniero de sistemas. Trabajo en DevOps e infraestructura en la nube, enseño programación, bases de datos y arquitectura en la universidad, y curso una maestría en computación para aplicaciones inteligentes.</p>
+          <p>Me gusta llevar una idea hasta algo que se pueda usar. Por eso construyo mis propios productos con IA.</p>
+        </div>
+
+        <h3 class="recorrido__titulo revela">Mi recorrido</h3>
+        <ol class="recorrido" id="recorrido">
+          <li><span class="recorrido__anio">2019</span><div><h4>Los cimientos</h4><p>Tecnólogo en análisis y desarrollo de sistemas de información.</p></div></li>
+          <li><span class="recorrido__anio">2020</span><div><h4>De los datos a las aplicaciones</h4><p>Pipelines de analítica, servicios back end y front end, y pruebas automatizadas.</p></div></li>
+          <li><span class="recorrido__anio">2023</span><div><h4>La primera charla</h4><p>Desde entonces, once charlas y talleres en comunidades de tecnología.</p></div></li>
+          <li><span class="recorrido__anio">2024</span><div><h4>Ingeniero, y al otro lado del tablero</h4><p>Me gradué de ingeniero de sistemas y empecé a enseñar.</p></div></li>
+          <li><span class="recorrido__anio">2025</span><div><h4>Tres países, una nube</h4><p>Software en la nube para equipos de Colombia, Chile y Estados Unidos.</p></div></li>
+          <li><span class="recorrido__anio">2026</span><div><h4>Arquitecto en AWS</h4><p>Certificado como arquitecto de soluciones. Hoy hago infraestructura como código y despliegues en la nube.</p></div></li>
+          <li class="recorrido__hoy"><span class="recorrido__anio">Hoy</span><div><h4>Maestría y productos propios</h4><p>Estudio computación para aplicaciones inteligentes y construyo mis productos con IA.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section class="seccion" id="productos">
     <div class="contenedor">
       <header class="seccion__cabeza revela">
         <p class="sobre"><span class="lambda" aria-hidden="true"></span>Productos propios</p>
-        <h2>Lo que construyo por mi cuenta.</h2>
-        <p class="bajada">Cada uno resuelve un problema concreto de alguien concreto. Si te sirve alguno, te lo muestro funcionando.</p>
+        <h2>Lo que construyo.</h2>
+        <p class="bajada">Cada uno resuelve un problema concreto.</p>
       </header>
 
       <div class="destacados">
@@ -222,53 +262,13 @@
   </section>
 
   <!-- SOBRE MÍ -->
-  <section class="seccion seccion--alterna" id="sobre-mi">
-    <div class="contenedor sobre-mi">
-      <div class="retrato revela">
-        <div class="retrato__marco">
-          <!-- FOTO: guarda la foto en img/foto.jpg (vertical 4:5, mínimo 800 × 1000) y quita los
-               signos de comentario de la línea de abajo. Mientras no esté, se ve la marca. -->
-          <!-- <img class="retrato__foto" src="img/foto.jpg" alt="Julian Castaño" width="800" height="1000" loading="lazy"> -->
-          <img class="retrato__marca" src="img/logo-trazo.svg" alt="" width="120" height="120">
-          <span class="retrato__lugar">Cali, Colombia</span>
-        </div>
-        <ul class="cifras">
-          <li><strong>+5</strong><span>años construyendo software</span></li>
-          <li><strong>11</strong><span>charlas y talleres</span></li>
-          <li><strong>8</strong><span>artículos publicados</span></li>
-          <li><strong>2</strong><span>certificaciones de AWS</span></li>
-        </ul>
-      </div>
-
-      <div class="sobre-mi__texto">
-        <div class="revela">
-          <p class="sobre"><span class="lambda" aria-hidden="true"></span>Sobre mí</p>
-          <h2>Del código a la nube, y de la nube al aula.</h2>
-          <p>Soy ingeniero de sistemas. Trabajo en DevOps e infraestructura en la nube, enseño programación, bases de datos y arquitectura en la universidad, y curso una maestría en computación para aplicaciones inteligentes.</p>
-          <p>Me gusta llevar una idea hasta algo que se pueda usar. Por eso construyo mis propios productos con IA.</p>
-        </div>
-
-        <h3 class="recorrido__titulo revela">Mi recorrido</h3>
-        <ol class="recorrido" id="recorrido">
-          <li><span class="recorrido__anio">2019</span><div><h4>Los cimientos</h4><p>Tecnólogo en análisis y desarrollo de sistemas de información.</p></div></li>
-          <li><span class="recorrido__anio">2020</span><div><h4>De los datos a las aplicaciones</h4><p>Pipelines de analítica, servicios back end y front end, y pruebas automatizadas.</p></div></li>
-          <li><span class="recorrido__anio">2023</span><div><h4>La primera charla</h4><p>Desde entonces, once charlas y talleres en comunidades de tecnología.</p></div></li>
-          <li><span class="recorrido__anio">2024</span><div><h4>Ingeniero, y al otro lado del tablero</h4><p>Me gradué de ingeniero de sistemas y empecé a enseñar.</p></div></li>
-          <li><span class="recorrido__anio">2025</span><div><h4>Tres países, una nube</h4><p>Software en la nube para equipos de Colombia, Chile y Estados Unidos.</p></div></li>
-          <li><span class="recorrido__anio">2026</span><div><h4>Arquitecto en AWS</h4><p>Certificado como arquitecto de soluciones. Hoy hago infraestructura como código y despliegues en la nube.</p></div></li>
-          <li class="recorrido__hoy"><span class="recorrido__anio">Hoy</span><div><h4>Maestría y productos propios</h4><p>Estudio computación para aplicaciones inteligentes y construyo mis productos con IA.</p></div></li>
-        </ol>
-      </div>
-    </div>
-  </section>
 
   <!-- TECNOLOGÍAS -->
-  <section class="seccion" id="tecnologias">
+  <section class="seccion seccion--alterna" id="tecnologias">
     <div class="contenedor">
       <header class="seccion__cabeza revela">
         <p class="sobre"><span class="lambda" aria-hidden="true"></span>Tecnologías</p>
         <h2>Con qué construyo.</h2>
-        <p class="bajada">Lo que uso en el trabajo, en clase y en mis productos.</p>
       </header>
       <div class="tecnologias">
         <section class="grupo revela" aria-labelledby="g-nube">
@@ -296,12 +296,12 @@
   </section>
 
   <!-- COMUNIDAD -->
-  <section class="seccion seccion--alterna" id="comunidad">
+  <section class="seccion" id="comunidad">
     <div class="contenedor">
       <header class="seccion__cabeza revela">
         <p class="sobre"><span class="lambda" aria-hidden="true"></span>Comunidad</p>
         <h2>Comparto lo que aprendo.</h2>
-        <p class="bajada">Charlas y talleres en comunidades de AWS, Google, Python y Cloud Native, y artículos con el código de cada taller.</p>
+        <p class="bajada">Charlas y talleres, con su código.</p>
       </header>
 
       <div class="comunidad">
@@ -341,12 +341,12 @@
   </section>
 
   <!-- ESCRITOS -->
-  <section class="seccion" id="escritos">
+  <section class="seccion seccion--alterna" id="articulos"><span id="escritos" aria-hidden="true"></span>
     <div class="contenedor">
       <header class="seccion__cabeza revela">
-        <p class="sobre"><span class="lambda" aria-hidden="true"></span>Lo he escrito</p>
-        <h2>Investigación publicada, con su DOI.</h2>
-        <p class="bajada">Artículos sobre docencia universitaria con tecnología: Moodle, analítica de aprendizaje y privacidad. En acceso abierto, para leer y citar.</p>
+        <p class="sobre"><span class="lambda" aria-hidden="true"></span>Artículos</p>
+        <h2>Investigación publicada.</h2>
+        <p class="bajada">Docencia con tecnología, en acceso abierto.</p>
       </header>
       <ul class="publicaciones">
         <li class="revela"><a href="https://doi.org/10.32388/z2uxxt" target="_blank" rel="noopener"><span class="articulo__tema">Qeios · Agosto de 2026</span><strong lang="en">An Ungraded Survey Can Gate a 32.8% Assignment: Template Dates, Completion Restrictions and Audit Blind Spots in Seven Moodle Course Instances</strong><span class="publicacion__doi">DOI 10.32388/z2uxxt <span aria-hidden="true">↗</span></span></a></li>
@@ -362,7 +362,7 @@
     <div class="contenedor">
       <div class="contacto__caja revela">
         <p class="sobre"><span class="lambda" aria-hidden="true"></span>Hablemos</p>
-        <h2>¿Tienes un proyecto, una idea o un taller en mente?</h2>
+        <h2>¿Tienes un proyecto en mente?</h2>
         <p>Hago desarrollo a la medida, formación y mentoría para equipos. Y si tienes una idea, mírala hecha en un minuto en <a href="https://maqueta-lab.pages.dev" target="_blank" rel="noopener">Maqueta</a>.</p>
         <div class="contacto__acciones">
           <a class="boton boton--lima" href="https://wa.me/573146541619?text=Hola%20Julian%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20hablar%20contigo." target="_blank" rel="noopener">Escribir por WhatsApp <span aria-hidden="true">→</span></a>
@@ -391,6 +391,6 @@
   </div>
 </footer>
 
-<script src="js/sitio.js?v=20261206"></script>
+<script src="js/sitio.js?v=20261206b"></script>
 </body>
 </html>
