@@ -3,84 +3,366 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Julián Castaño — software a la medida para negocios</title>
-<meta name="description" content="Desarrollador en Colombia. Hago software a la medida para negocios y estos son mis productos: Doble, Maqueta, Réplica, Postula, ExamLab, Arrienda y TransAI.">
-<meta property="og:title" content="Julián Castaño — software a la medida">
-<meta property="og:description" content="Mis productos y cómo puedo ayudarte con el tuyo.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0b1220">
+<title>Julian Castaño — Ingeniero de software, cloud e IA</title>
+<meta name="description" content="Ingeniero de sistemas en Cali, Colombia. DevOps, nube e IA aplicada, docente universitario, speaker en comunidades de AWS y creador de Doble, Maqueta, Réplica, Postula, ExamLab, Arrienda+ y TransAI.">
+<meta property="og:title" content="Julian Castaño — Ingeniero de software, cloud e IA">
+<meta property="og:description" content="Mi experiencia, mis productos y lo que comparto en comunidad.">
+<meta property="og:type" content="profile">
+<meta name="theme-color" content="#062a30">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/sitio.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="progreso" aria-hidden="true"><span id="progreso"></span></div>
 
-<header class="cabecera">
+<header class="cabecera" id="cabecera">
   <div class="contenedor cabecera__fila">
-    <a class="marca" href="#inicio" aria-label="Julián Castaño, inicio">
-      <img src="img/logo.svg" alt="" width="32" height="32">
-      <span>julián<span class="acento">.</span></span>
+    <a class="marca" href="#inicio" aria-label="Julian Castaño, inicio">
+      <img src="img/logo.svg" alt="" width="34" height="34">
+      <span>Julian Castaño</span>
     </a>
-    <nav class="menu" aria-label="Secciones">
-      <a href="#productos">Productos</a>
-      <a href="#servicios">Servicios</a>
+    <nav class="menu" id="menu" aria-label="Secciones">
       <a href="#sobre-mi">Sobre mí</a>
-      <a class="boton boton--acento boton--chico" href="#contacto">Hablemos</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#productos">Productos</a>
+      <a href="#comunidad">Comunidad</a>
     </nav>
+    <a class="boton boton--tinta boton--chico cabecera__hablemos" href="#contacto">Hablemos <span aria-hidden="true">→</span></a>
+    <button class="cabecera__menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir el menú" id="abrir-menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </header>
 
 <main id="contenido">
+  <!-- INICIO -->
   <section id="inicio" class="heroe">
-    <div class="heroe__rejilla" aria-hidden="true"></div>
-    <div class="heroe__luz" aria-hidden="true"></div>
+    <div class="heroe__puntos" aria-hidden="true"></div>
     <div class="contenedor heroe__fila">
-      <div class="heroe__texto sube">
-        <p class="etiqueta"><span class="punto"></span> Desarrollador · Colombia</p>
-        <h1>Hago software que <span class="acento">trabaja por tu negocio</span>.</h1>
-        <p class="heroe__bajada">Soy Julián Castaño. Construyo productos propios —de WhatsApp a la universidad— y desarrollo a la medida para negocios que quieren dejar de hacer a mano lo que una herramienta puede hacer por ellos.</p>
+      <div class="heroe__texto">
+        <p class="etiqueta"><span class="punto"></span> Ingeniero de software · Cali, Colombia</p>
+        <h1>Hola, soy <span class="menta">Julian Castaño</span>.</h1>
+        <p class="heroe__areas">Cloud y DevOps · IA aplicada · Docencia · Productos propios</p>
+        <p class="heroe__bajada">Ingeniero de sistemas con más de cinco años construyendo software en la nube. Hoy soy DevOps Senior en SIESA, enseño en la universidad, comparto en comunidades de AWS y construyo mis propios productos con IA.</p>
         <div class="heroe__acciones">
-          <a class="boton boton--acento" href="#productos">Ver mis productos</a>
-          <a class="boton boton--vidrio" href="#contacto">Escríbeme</a>
+          <a class="boton boton--ambar" href="#experiencia">Ver mi experiencia <span aria-hidden="true">→</span></a>
+          <a class="boton boton--contorno" href="#productos">Mis productos <span aria-hidden="true">→</span></a>
         </div>
-        <ul class="heroe__datos" id="datos-heroe"></ul>
+        <p class="heroe__productos"><span>Productos</span>
+          <a href="#productos">Doble</a> · <a href="#productos">Maqueta</a> · <a href="#productos">Réplica</a> · <a href="#productos">Postula</a> · <a href="#productos">ExamLab</a> · <a href="#productos">Arrienda+</a> · <a href="#productos">TransAI</a>
+        </p>
       </div>
-      <div class="heroe__vitrina sube" style="animation-delay:.12s" aria-hidden="true">
-        <div class="vitrina" id="vitrina"></div>
+
+      <div class="heroe__visual">
+        <div class="orbita" id="orbita">
+          <svg class="orbita__lineas" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="17"/>
+            <line x1="50" y1="50" x2="50" y2="22"/><line x1="50" y1="50" x2="78" y2="50"/><line x1="50" y1="50" x2="50" y2="78"/><line x1="50" y1="50" x2="22" y2="50"/>
+          </svg>
+          <div class="nucleo">
+            <span class="nucleo__monograma" aria-hidden="true">JC</span>
+            <img class="nucleo__foto" src="img/foto.jpg" alt="Julian Castaño" onerror="this.remove()">
+          </div>
+          <ul class="rol" aria-label="Lo que hago">
+            <li style="--a:-90deg"><span class="rol__icono"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/></svg></span><span class="rol__nombre">Cloud</span></li>
+            <li style="--a:0deg"><span class="rol__icono"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-3 8.3-7 9.5C8 19.3 5 15.4 5 11V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="rol__nombre">DevOps</span></li>
+            <li style="--a:90deg"><span class="rol__icono"><svg viewBox="0 0 24 24"><path d="M4 6l8-3 8 3-8 3z"/><path d="M8 8v5c0 1.5 2 3 4 3s4-1.5 4-3V8"/></svg></span><span class="rol__nombre">Docencia</span></li>
+            <li style="--a:180deg"><span class="rol__icono"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 10h4v4h-4z"/></svg></span><span class="rol__nombre">IA</span></li>
+          </ul>
+          <div class="orbita__giro">
+            <a class="satelite" href="#productos" style="--a:-60deg" aria-label="Doble"><span><img src="img/productos/doble.png" alt=""></span></a>
+            <a class="satelite" href="#productos" style="--a:-8deg" aria-label="Maqueta"><span><img src="img/productos/maqueta.svg" alt=""></span></a>
+            <a class="satelite" href="#productos" style="--a:44deg" aria-label="Réplica"><span><img src="img/productos/replica.png" alt=""></span></a>
+            <a class="satelite" href="#productos" style="--a:96deg" aria-label="Postula"><span><img src="img/productos/postula.png" alt=""></span></a>
+            <a class="satelite" href="#productos" style="--a:148deg" aria-label="ExamLab"><span><img src="img/productos/examlab.svg" alt=""></span></a>
+            <a class="satelite" href="#productos" style="--a:200deg" aria-label="Arrienda+"><span><img src="img/productos/arrienda.svg" alt=""></span></a>
+            <a class="satelite" href="#productos" style="--a:252deg" aria-label="TransAI"><span><img src="img/productos/transai.png" alt=""></span></a>
+          </div>
+          <button class="orbita__pausa" type="button" id="pausa" aria-pressed="false" aria-label="Pausar la animación">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="productos" class="seccion">
+  <!-- CINTA -->
+  <div class="cinta" aria-label="Tecnologías con las que trabajo">
+    <div class="cinta__pista">
+      <ul class="cinta__lista">
+        <li>AWS</li><li>Google Cloud</li><li>Terraform</li><li>Amazon Bedrock</li><li>CI/CD</li><li>Docker</li><li>Kubernetes</li><li>Python</li><li>TypeScript</li><li>.NET</li><li>React</li><li>Vue</li><li>Node.js</li><li>PostgreSQL</li><li>Agentes de IA</li><li>RAG</li><li>Observabilidad</li>
+      </ul>
+      <ul class="cinta__lista" aria-hidden="true">
+        <li>AWS</li><li>Google Cloud</li><li>Terraform</li><li>Amazon Bedrock</li><li>CI/CD</li><li>Docker</li><li>Kubernetes</li><li>Python</li><li>TypeScript</li><li>.NET</li><li>React</li><li>Vue</li><li>Node.js</li><li>PostgreSQL</li><li>Agentes de IA</li><li>RAG</li><li>Observabilidad</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi" class="seccion seccion--gris">
     <div class="contenedor">
-      <p class="sobretitulo">Productos propios</p>
-      <h2>Lo que he construido</h2>
-      <p class="bajada">Cada uno nació de un problema real. Toca uno para ver qué hace y cómo probarlo.</p>
-      <div class="filtros" role="tablist" aria-label="Filtrar productos" id="filtros"></div>
-      <div class="rejilla-productos" id="rejilla"></div>
+      <div class="quien revela">
+        <div class="quien__cifra">
+          <p class="cifra">+5<span>años</span></p>
+          <p class="quien__nota">construyendo software, de los datos a la nube.</p>
+          <ul class="mini-datos">
+            <li><strong>11</strong><span>charlas y talleres en comunidades</span></li>
+            <li><strong>4</strong><span>artículos en AWS Builder Center</span></li>
+            <li><strong>2</strong><span>certificaciones de AWS</span></li>
+          </ul>
+        </div>
+        <div class="quien__texto">
+          <p class="sobretitulo">Quién soy</p>
+          <h2>Del código a la nube, y de la nube al aula.</h2>
+          <p>Soy ingeniero de sistemas y curso la Maestría en Computación para el Desarrollo de Aplicaciones Inteligentes en la Universidad del Valle. He diseñado arquitecturas en la nube, pipelines de CI/CD y servicios en Python, .NET, Node.js y Vue para empresas de Colombia, Chile y Estados Unidos.</p>
+          <p>Combino ese trabajo con la docencia universitaria y con las comunidades de tecnología. En mis ratos construyo productos propios con IA, y algunos ya los uso todos los días.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="servicios" class="seccion seccion--clara">
+  <!-- EXPERIENCIA -->
+  <section id="experiencia" class="seccion seccion--gris seccion--pegada">
     <div class="contenedor">
-      <p class="sobretitulo">Servicios</p>
-      <h2>Cómo te puedo ayudar</h2>
-      <div class="rejilla-servicios">
-        <article class="servicio">
-          <div class="servicio__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 3-4"/></svg></div>
+      <p class="sobretitulo revela">Experiencia</p>
+      <h2 class="revela">Entre la industria y el aula.</h2>
+      <p class="bajada revela">Lo que hago hoy y lo que he hecho antes, con las tecnologías de cada lugar.</p>
+
+      <div class="trayectoria">
+        <div class="columna revela">
+          <h3 class="columna__titulo"><span class="columna__icono"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span>Industria</h3>
+          <ol class="linea">
+            <li class="linea__hoy">
+              <p class="linea__fecha">2026 — hoy</p>
+              <h4>DevOps Senior</h4>
+              <p class="linea__lugar">SIESA · Cali</p>
+              <p>Infraestructura como código en Google Cloud con Terraform, CI/CD con Cloud Build, despliegues en Cloud Run y optimización de costos con los equipos de producto.</p>
+            </li>
+            <li>
+              <p class="linea__fecha">2025 — 2026</p>
+              <h4>Ingeniero de desarrollo de software</h4>
+              <p class="linea__lugar">GPS Chile · Santiago</p>
+              <p>Migración de la plataforma de rastreo a micro-frontends con Vue 3 y TypeScript, microservicios en Python con Docker y servicios REST en .NET.</p>
+            </li>
+            <li>
+              <p class="linea__fecha">2025 — 2026</p>
+              <h4>Líder técnico (medio tiempo)</h4>
+              <p class="linea__lugar">Unlimitech Cloud · Florida, EE. UU.</p>
+              <p>Diseño de arquitecturas modulares y estándares de ingeniería para la calidad, la seguridad y la mantenibilidad del código.</p>
+            </li>
+            <li>
+              <p class="linea__fecha">2023 — 2024</p>
+              <h4>Desarrollador de software</h4>
+              <p class="linea__lugar">Simetrik · Bogotá</p>
+              <p>Aplicaciones y APIs para la nube, pruebas y automatización de CI/CD, y refactorizaciones con SOLID y código limpio.</p>
+            </li>
+            <li>
+              <p class="linea__fecha">2021 — 2023</p>
+              <h4>Desarrollador de software</h4>
+              <p class="linea__lugar">MO Tecnologías · Bogotá</p>
+              <p>Servicios back end y front end integrados, pruebas automatizadas e integración continua para sistemas empresariales.</p>
+            </li>
+            <li>
+              <p class="linea__fecha">2020 — 2021</p>
+              <h4>Desarrollador de software</h4>
+              <p class="linea__lugar">Danalytics · Cali</p>
+              <p>Pipelines y tableros de analítica, pruebas de calidad de datos e integración de ETL.</p>
+            </li>
+          </ol>
+          <p class="columna__nota">También desarrollé proyectos para la Universidad del Rosario (experimentos de economía del comportamiento), el Instituto Cinara de la Universidad del Valle y Cluster Research.</p>
+        </div>
+
+        <div class="columna revela">
+          <h3 class="columna__titulo"><span class="columna__icono"><svg viewBox="0 0 24 24"><path d="M4 6l8-3 8 3-8 3z"/><path d="M8 8v5c0 1.5 2 3 4 3s4-1.5 4-3V8"/></svg></span>Docencia</h3>
+          <ol class="linea">
+            <li class="linea__hoy">
+              <p class="linea__fecha">2026 — hoy</p>
+              <h4>Docente de investigación</h4>
+              <p class="linea__lugar">Corporación Unificada Nacional (CUN) · Cali</p>
+              <p>Investigación aplicada, asesoría de proyectos tecnológicos y aprendizaje basado en problemas.</p>
+            </li>
+            <li class="linea__hoy">
+              <p class="linea__fecha">2026 — hoy</p>
+              <h4>Docente</h4>
+              <p class="linea__lugar">Institución Universitaria Antonio José Camacho · Cali</p>
+              <p>Programación II, Bases de Datos II y Arquitectura de Sistemas Computacionales.</p>
+            </li>
+            <li class="linea__hoy">
+              <p class="linea__fecha">2026 — hoy</p>
+              <h4>Formador en Google Cloud</h4>
+              <p class="linea__lugar">UGPP con la Universidad Militar Nueva Granada</p>
+              <p>Análisis y automatización de datos con BigQuery y Data Studio para 34 funcionarios.</p>
+            </li>
+            <li>
+              <p class="linea__fecha">2025 — 2026</p>
+              <h4>Docente</h4>
+              <p class="linea__lugar">Fundación de Educación Superior Nueva América (FESNA) · Bogotá</p>
+              <p>Módulos de desarrollo web y backend, con proyectos y mentoría en trabajos de grado.</p>
+            </li>
+            <li>
+              <p class="linea__fecha">2024 — 2025</p>
+              <h4>Docente del bootcamp FullStack</h4>
+              <p class="linea__lugar">ENYOI</p>
+              <p>Clases en vivo de JavaScript y Python, con laboratorios de evaluación automática.</p>
+            </li>
+            <li>
+              <p class="linea__fecha">2024 — 2025</p>
+              <h4>Docente</h4>
+              <p class="linea__lugar">ParqueSoft · Cali</p>
+              <p>Cursos prácticos de Python, Java, Node.js, Docker, React, Angular y Vue.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="formacion">
+        <div class="tarjeta revela">
+          <h3>Formación</h3>
+          <ul class="estudios">
+            <li><strong>Maestría en Computación para el Desarrollo de Aplicaciones Inteligentes</strong><span>Universidad del Valle · en curso</span></li>
+            <li><strong>Ingeniería de Sistemas</strong><span>Corporación Unificada Nacional (CUN) · 2024</span></li>
+            <li><strong>Tecnólogo en Análisis y Desarrollo de Sistemas de Información</strong><span>SENA · 2019</span></li>
+          </ul>
+        </div>
+        <div class="tarjeta revela">
+          <h3>Certificaciones</h3>
+          <ul class="sellos">
+            <li><strong>AWS Certified Solutions Architect</strong><span>2026</span></li>
+            <li><strong>AWS Certified Cloud Practitioner</strong><span>2025</span></li>
+            <li><strong>Microsoft Azure Developer Associate</strong><span>2023</span></li>
+            <li><strong>IBM Applied DevOps</strong><span>2023</span></li>
+            <li><strong>Google IT Automation with Python</strong><span>2023</span></li>
+            <li><strong>Google Data Analytics</strong><span>2023</span></li>
+            <li><strong>Scrum Foundation</strong><span>2024</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section id="productos" class="seccion seccion--oscura">
+    <div class="contenedor">
+      <p class="sobretitulo revela">Productos propios</p>
+      <h2 class="revela">Lo que construyo por mi cuenta.</h2>
+      <p class="bajada revela">Cada uno nació de un problema real. Si te interesa alguno, te lo muestro funcionando.</p>
+
+      <div class="productos">
+        <article class="producto revela">
+          <div class="producto__cabeza"><img src="img/productos/doble.png" alt="" width="56" height="56"><div><h3>Doble</h3><p class="pastilla">Agente de WhatsApp</p></div></div>
+          <p>Tu doble en WhatsApp. Responde con tu estilo y con la memoria de tus conversaciones, y nada sale sin tu aprobación.</p>
+          <div class="producto__pie"><span class="estado estado--vivo">En uso</span><a href="https://wa.me/573146541619?text=Hola%20Julian%2C%20quiero%20ver%20una%20demo%20de%20Doble." target="_blank" rel="noopener">Pídeme una demo <span aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="producto revela">
+          <div class="producto__cabeza"><img src="img/productos/maqueta.svg" alt="" width="56" height="56"><div><h3>Maqueta</h3><p class="pastilla">Prototipos con IA</p></div></div>
+          <p>Cuentas tu idea de negocio y en un minuto la ves hecha como página web. Gratis, para que decidas si vale la pena construirla.</p>
+          <div class="producto__pie"><span class="estado estado--vivo">En línea</span><a href="https://maqueta-lab.pages.dev" target="_blank" rel="noopener">Probar gratis <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="producto revela">
+          <div class="producto__cabeza"><img src="img/productos/replica.png" alt="" width="56" height="56"><div><h3>Réplica</h3><p class="pastilla">Difusión a clientes</p></div></div>
+          <p>La lista de precios de tu proveedor llega sola a tus clientes, con tu margen, por WhatsApp o Telegram.</p>
+          <div class="producto__pie"><span class="estado estado--piloto">Piloto</span><a href="https://wa.me/573146541619?text=Hola%20Julian%2C%20me%20interesa%20R%C3%A9plica." target="_blank" rel="noopener">Pídeme una demo <span aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="producto revela">
+          <div class="producto__cabeza"><img src="img/productos/postula.png" alt="" width="56" height="56"><div><h3>Postula</h3><p class="pastilla">Búsqueda de empleo</p></div></div>
+          <p>Del pantallazo de una vacante a tu hoja de vida ajustada y el correo de postulación listo para enviar.</p>
+          <div class="producto__pie"><span class="estado estado--vivo">En uso</span><a href="https://wa.me/573146541619?text=Hola%20Julian%2C%20me%20interesa%20Postula." target="_blank" rel="noopener">Pídeme una demo <span aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="producto revela">
+          <div class="producto__cabeza"><img src="img/productos/examlab.svg" alt="" width="56" height="56"><div><h3>ExamLab</h3><p class="pastilla">Educación</p></div></div>
+          <p>Exámenes y talleres creados con IA, presentación en línea con controles antifraude, y notas y asistencia en un solo lugar.</p>
+          <div class="producto__pie"><span class="estado estado--piloto">Piloto</span><a href="https://wa.me/573146541619?text=Hola%20Julian%2C%20quiero%20ver%20una%20demo%20de%20ExamLab." target="_blank" rel="noopener">Pídeme una demo <span aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="producto revela">
+          <div class="producto__cabeza"><img src="img/productos/arrienda.svg" alt="" width="56" height="56"><div><h3>Arrienda+</h3><p class="pastilla">Arriendos</p></div></div>
+          <p>El arriendo y los servicios públicos en un solo pago: los recibos llegan solos y el inquilino paga todo de una vez.</p>
+          <div class="producto__pie"><span class="estado estado--prototipo">Prototipo</span><a href="https://wa.me/573146541619?text=Hola%20Julian%2C%20me%20interesa%20Arrienda%2B." target="_blank" rel="noopener">Cuéntame más <span aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="producto revela">
+          <div class="producto__cabeza"><img src="img/productos/transai.png" alt="" width="56" height="56"><div><h3>TransAI</h3><p class="pastilla">Productividad</p></div></div>
+          <p>Copiloto para videollamadas: transcribe en tu computador, te dice qué te perdiste y al colgar deja el resumen y los pendientes.</p>
+          <div class="producto__pie"><span class="estado estado--prototipo">Prototipo</span><a href="https://wa.me/573146541619?text=Hola%20Julian%2C%20me%20interesa%20TransAI." target="_blank" rel="noopener">Cuéntame más <span aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="producto producto--idea revela">
+          <h3>¿Tienes una idea?</h3>
+          <p>Mírala hecha en Maqueta en un minuto, o cuéntamela y la construimos juntos.</p>
+          <div class="producto__pie"><a class="boton boton--ambar boton--chico" href="https://wa.me/573146541619?text=Hola%20Julian%2C%20tengo%20una%20idea%20y%20quiero%20cont%C3%A1rtela." target="_blank" rel="noopener">Escríbeme <span aria-hidden="true">→</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMUNIDAD -->
+  <section id="comunidad" class="seccion seccion--gris">
+    <div class="contenedor">
+      <p class="sobretitulo revela">Comunidad</p>
+      <h2 class="revela">Comparto lo que aprendo.</h2>
+      <p class="bajada revela">Charlas y talleres en comunidades de AWS, Google, Python y Cloud Native, y artículos técnicos con el código de cada taller.</p>
+
+      <h3 class="subtitulo revela">Artículos en AWS Builder Center</h3>
+      <div class="articulos">
+        <a class="articulo revela" href="https://builder.aws.com/content/3MXf8VwwtcjxqesCsI5Qk27grHV/un-ingeniero-devops-de-guardia-con-amazon-bedrock-que-propone-y-no-ejecuta" target="_blank" rel="noopener">
+          <span class="articulo__tema">AIOps · Bedrock · Terraform</span>
+          <strong>Un ingeniero DevOps de guardia con Amazon Bedrock que propone y no ejecuta</strong>
+          <span class="articulo__pie">Noviembre de 2026 <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="articulo revela" href="https://builder.aws.com/content/3MXgnURzK6Qu8qhDugtGb8vYR5b/mas-alla-del-chatbot-un-agente-de-soporte-con-amazon-bedrock-agents-rag-en-s3-vectors-y-cloudformation" target="_blank" rel="noopener">
+          <span class="articulo__tema">Agentes · RAG · CloudFormation</span>
+          <strong>Más allá del chatbot: un agente de soporte con Bedrock Agents y RAG en S3 Vectors</strong>
+          <span class="articulo__pie">Noviembre de 2026 <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="articulo revela" href="https://builder.aws.com/content/3MYk9BwBrVLifqvb80IMn0igxYx/una-cuota-de-10-por-minuto-para-todo-un-auditorio-claude-haiku-en-amazon-bedrock-con-respaldo-en-nova-lite" target="_blank" rel="noopener">
+          <span class="articulo__tema">Bedrock · Lambda · DynamoDB</span>
+          <strong>Una cuota de 10 por minuto para todo un auditorio: Claude Haiku con respaldo en Nova Lite</strong>
+          <span class="articulo__pie">Noviembre de 2026 <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="articulo revela" href="https://builder.aws.com/content/3Mu7QyQufHLoaDTr5x0iLpy6zqa/un-puerto-22-abierto-al-mundo-cerrado-en-segundos-con-amazon-bedrock" target="_blank" rel="noopener">
+          <span class="articulo__tema">Seguridad · EventBridge · CloudTrail</span>
+          <strong>Un puerto 22 abierto al mundo, cerrado en segundos con Amazon Bedrock</strong>
+          <span class="articulo__pie">Diciembre de 2026 <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+
+      <h3 class="subtitulo revela">Charlas y talleres</h3>
+      <ol class="charlas revela">
+        <li><span class="charlas__anio">2026</span><div><strong>Gemini 4 y la carrera de los agentes</strong><span>DevFest Cali · charla de apertura</span></div></li>
+        <li><span class="charlas__anio">2026</span><div><strong>AIOps en la práctica: tu propio ingeniero DevOps con Bedrock y Terraform</strong><span>DevOpsDays Bogotá</span></div><a href="https://github.com/AndresDFX/aiops-guardia-bedrock" target="_blank" rel="noopener">Código ↗</a></li>
+        <li><span class="charlas__anio">2026</span><div><strong>Auto-remediación de seguridad con Amazon Bedrock</strong><span>AWS Community Day Bolivia · Santa Cruz de la Sierra</span></div><a href="https://github.com/AndresDFX/centinela-auto-remediacion" target="_blank" rel="noopener">Código ↗</a></li>
+        <li><span class="charlas__anio">2026</span><div><strong>Más allá del chatbot: agentes autónomos con Bedrock</strong><span>AWS Community Day Colombia y AWS Student Community Day · Bogotá</span></div><a href="https://github.com/AndresDFX/bedrock-agents-workshop" target="_blank" rel="noopener">Código ↗</a></li>
+        <li><span class="charlas__anio">2026</span><div><strong>¿Qué rol tech eres? Demo en vivo con Amazon Bedrock</strong><span>Universidad de San Buenaventura · Cali</span></div><a href="https://github.com/AndresDFX/rol-tech-bedrock" target="_blank" rel="noopener">Código ↗</a></li>
+        <li><span class="charlas__anio">2026</span><div><strong>Construye tu API de GenAI con Amazon Bedrock y Terraform</strong><span>AWS User Group Valle del Cauca</span></div><a href="https://github.com/AndresDFX/bedrock-qa-workshop" target="_blank" rel="noopener">Código ↗</a></li>
+        <li><span class="charlas__anio">2026</span><div><strong>Observabilidad full-stack con Grafana</strong><span>Cloud Native Cali</span></div><a href="https://github.com/AndresDFX/observabilidad-fullstack-grafana" target="_blank" rel="noopener">Código ↗</a></li>
+        <li><span class="charlas__anio">2025</span><div><strong>Tu entorno AWS local con Terraform y LocalStack</strong><span>AWS User Group Valle del Cauca</span></div></li>
+        <li><span class="charlas__anio">2025</span><div><strong>Coach del taller de programación web</strong><span>Rails Girls Cali y Django Girls Cali</span></div></li>
+        <li><span class="charlas__anio">2024</span><div><strong>Python para el monitoreo ambiental con imágenes satelitales</strong><span>PyDay Cali</span></div></li>
+        <li><span class="charlas__anio">2023</span><div><strong>El patrón de diseño Unit of Work</strong><span>DevFest Cali</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="seccion">
+    <div class="contenedor">
+      <p class="sobretitulo revela">Cómo te puedo ayudar</p>
+      <h2 class="revela">Tres maneras de trabajar juntos.</h2>
+      <div class="servicios">
+        <article class="servicio revela">
+          <span class="servicio__num">01</span>
           <h3>Desarrollo a la medida</h3>
-          <p>Una herramienta hecha para cómo trabaja tu negocio: citas, pedidos, inventario, reportes o atención por WhatsApp.</p>
+          <p>Una herramienta hecha para cómo trabaja tu negocio: atención por WhatsApp, citas, pedidos, inventario o reportes, en la nube y con buenas prácticas.</p>
         </article>
-        <article class="servicio">
-          <div class="servicio__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></div>
-          <h3>Mentoría</h3>
-          <p>Te acompaño a construir tu propio proyecto: arquitectura, buenas prácticas, nube e inteligencia artificial aplicada.</p>
+        <article class="servicio revela">
+          <span class="servicio__num">02</span>
+          <h3>Formación y mentoría</h3>
+          <p>Talleres para equipos sobre nube, DevOps e IA aplicada, y acompañamiento para que construyas tu propio proyecto.</p>
         </article>
-        <article class="servicio">
-          <div class="servicio__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="5" rx="2"/><rect x="4" y="11" width="7" height="9" rx="2"/><rect x="13" y="11" width="7" height="4" rx="2"/></svg></div>
+        <article class="servicio revela">
+          <span class="servicio__num">03</span>
           <h3>Prototipo gratis</h3>
           <p>¿Tienes una idea? Mírala hecha en un minuto en <a href="https://maqueta-lab.pages.dev" target="_blank" rel="noopener">Maqueta</a> y después la hacemos de verdad.</p>
         </article>
@@ -88,53 +370,45 @@
     </div>
   </section>
 
-  <section id="sobre-mi" class="seccion">
-    <div class="contenedor sobre-mi">
-      <div>
-        <p class="sobretitulo">Sobre mí</p>
-        <h2>Julián Castaño</h2>
-        <p>Ingeniero y desarrollador en Colombia. Trabajo con equipos de software en DevSecOps y nube, enseño en la universidad y doy charlas en comunidades de tecnología. Lo que más disfruto es convertir un problema concreto de alguien en una herramienta que lo resuelve todos los días.</p>
-        <p>Mis productos los hago con la misma regla con la que trabajo para otros: primero que funcione en la vida real, después que sea bonito, y siempre que se pueda probar.</p>
+  <!-- CONTACTO -->
+  <section id="contacto" class="contacto">
+    <div class="contacto__luz" aria-hidden="true"></div>
+    <div class="contenedor contacto__caja revela">
+      <p class="sobretitulo">Hablemos</p>
+      <h2>¿Tienes un proyecto, una idea o un taller en mente?</h2>
+      <p>Escríbeme por WhatsApp y lo conversamos, sin compromiso.</p>
+      <div class="contacto__acciones">
+        <a class="boton boton--ambar" href="https://wa.me/573146541619?text=Hola%20Julian%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20hablar%20contigo." target="_blank" rel="noopener">Escribir por WhatsApp <span aria-hidden="true">→</span></a>
+        <a class="boton boton--contorno" href="https://builder.aws.com/community/@juliancastano" target="_blank" rel="noopener">AWS Builder Center <span aria-hidden="true">↗</span></a>
+        <a class="boton boton--contorno" href="https://github.com/AndresDFX" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
-      <ul class="valores">
-        <li><strong>Primero lo real.</strong> Cada producto lo uso o lo usa alguien todos los días.</li>
-        <li><strong>Sin letra pequeña.</strong> Te digo qué hace, qué no y cuánto cuesta.</li>
-        <li><strong>Tuyo.</strong> Lo que hacemos juntos es de tu negocio.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="contacto" class="seccion">
-    <div class="contenedor">
-      <div class="llamado">
-        <div class="llamado__luz" aria-hidden="true"></div>
-        <h2>¿Tienes algo que hoy haces a mano?</h2>
-        <p>Cuéntamelo por WhatsApp y te digo cómo lo resolvería, sin compromiso.</p>
-        <div class="llamado__acciones">
-          <a class="boton boton--acento" href="https://wa.me/573146541619?text=Hola%20Juli%C3%A1n%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20hablar%20de%20una%20idea." target="_blank" rel="noopener">Escribir por WhatsApp</a>
-          <a class="boton boton--vidrio" href="https://github.com/AndresDFX" target="_blank" rel="noopener">GitHub</a>
-        </div>
-        <p class="llamado__numero">WhatsApp: <span>+57 314 654 1619</span></p>
-      </div>
+      <p class="contacto__numero">WhatsApp: <span>+57 314 654 1619</span></p>
     </div>
   </section>
 </main>
 
 <footer class="pie">
-  <div class="contenedor pie__fila">
-    <span>© <span id="anio"></span> Julián Castaño</span>
-    <span>Hecho a mano, sin plantillas.</span>
+  <div class="contenedor pie__rejilla">
+    <div class="pie__marca">
+      <a class="marca" href="#inicio"><img src="img/logo.svg" alt="" width="34" height="34"><span>Julian Castaño</span></a>
+      <p>Ingeniero de software en Cali, Colombia. Cloud, DevOps, IA aplicada y docencia.</p>
+    </div>
+    <div>
+      <h3>Sitio</h3>
+      <ul><li><a href="#sobre-mi">Sobre mí</a></li><li><a href="#experiencia">Experiencia</a></li><li><a href="#productos">Productos</a></li><li><a href="#comunidad">Comunidad</a></li></ul>
+    </div>
+    <div>
+      <h3>Productos</h3>
+      <ul><li><a href="#productos">Doble</a></li><li><a href="https://maqueta-lab.pages.dev" target="_blank" rel="noopener">Maqueta</a></li><li><a href="#productos">Réplica</a></li><li><a href="#productos">Postula</a></li><li><a href="#productos">ExamLab</a></li></ul>
+    </div>
+    <div>
+      <h3>Perfiles</h3>
+      <ul><li><a href="https://builder.aws.com/community/@juliancastano" target="_blank" rel="noopener">AWS Builder Center</a></li><li><a href="https://github.com/AndresDFX" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://wa.me/573146541619" target="_blank" rel="noopener">WhatsApp</a></li></ul>
+    </div>
   </div>
+  <div class="contenedor pie__fondo"><span>© <span id="anio">2026</span> Julian Castaño</span><span>Hecha a mano, sin plantillas.</span></div>
 </footer>
 
-<dialog class="ficha" id="ficha" aria-labelledby="ficha-titulo">
-  <div class="ficha__caja">
-    <button class="ficha__cerrar" type="button" aria-label="Cerrar" data-cerrar><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
-    <div id="ficha-contenido"></div>
-  </div>
-</dialog>
-
-<script src="js/productos.js"></script>
 <script src="js/sitio.js"></script>
 </body>
 </html>
