@@ -191,7 +191,12 @@ h2 {
 .heroe__temas li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--lima); }
 
 /* La constelación: yo al centro, mis productos alrededor. */
-.constelacion { margin: 0; width: min(100%, 520px); justify-self: center; }
+/* Gráfica + invitación + leyenda caben enteras en la altura de la ventana. */
+.constelacion {
+  --alto-libre: calc(100vh - var(--cabecera) - clamp(28px, 5vw, 72px) - 128px);
+  margin: 0; width: min(100%, 520px, var(--alto-libre)); justify-self: center;
+}
+@supports (height: 100svh) { .constelacion { --alto-libre: calc(100svh - var(--cabecera) - clamp(28px, 5vw, 72px) - 128px); } }
 .constelacion__lienzo { position: relative; aspect-ratio: 1; }
 .constelacion__lineas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .estrellas circle { fill: #cfc9ff; opacity: .45; animation: titila 4.5s ease-in-out infinite; animation-delay: var(--d, 0s); }
@@ -312,9 +317,11 @@ html:not(.js) .tarjeta { display: none; }
 }
 
 /* Debajo de la gráfica: qué es cada órbita, y la pausa. */
-.leyenda { margin-top: 14px; display: flex; align-items: center; gap: 14px; }
+.leyenda { margin-top: 10px; display: flex; align-items: center; gap: 14px; }
 .leyenda__texto { margin: 0; flex: 1; min-width: 0; color: var(--suave); font-size: .86rem; line-height: 1.5; }
-.leyenda__clave { display: inline; }
+.leyenda__clave { display: inline-flex; align-items: center; white-space: nowrap; }
+.leyenda__sep { margin: 0 8px; color: var(--tenue); }
+.leyenda__texto { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; }
 .leyenda__punto {
   display: inline-block; width: 10px; height: 10px; margin-right: 7px; vertical-align: 0;
   border-radius: 50%; background: #13163a; border: 1.5px solid var(--lima);
@@ -346,7 +353,8 @@ html:not(.js) .leyenda__pausa { display: none; }
 
 @media (max-width: 900px) {
   .heroe__rejilla { grid-template-columns: 1fr; }
-  .constelacion { width: min(100%, 440px); }
+  .constelacion { width: min(100%, 440px, var(--alto-libre)); --alto-libre: calc(100vh - var(--cabecera) - 120px); }
+  @supports (height: 100svh) { .constelacion { --alto-libre: calc(100svh - var(--cabecera) - 120px); } }
 }
 
 /* ── Productos ───────────────────────────────────────────── */
@@ -375,7 +383,6 @@ html:not(.js) .leyenda__pausa { display: none; }
 .producto--grande h3 { font-size: 1.4rem; }
 .producto__externo { color: inherit; text-decoration: underline; text-decoration-color: rgba(200, 241, 80, .45); text-underline-offset: 4px; text-decoration-thickness: 1.5px; border-radius: 6px; }
 .producto__externo:hover { color: var(--lima); text-decoration-color: var(--lima); }
-.producto__flecha { margin-left: 4px; font-size: .75em; color: var(--lima); vertical-align: .15em; }
 .producto__tipo { margin: 6px 0 0 !important; color: var(--violeta-claro) !important; font-size: .85rem !important; font-weight: 500; }
 .producto p { margin: 10px 0 0; color: var(--suave); font-size: .94rem; line-height: 1.55; }
 .producto--grande p { font-size: 1rem; }
@@ -625,4 +632,5 @@ html:not(.js) .leyenda__pausa { display: none; }
   .boton:hover, .producto:hover, .articulos a:hover, .publicaciones a:hover, .red:hover { translate: none; }
 }
 
-.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.solo-lector { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 480px) { .leyenda__sep { display: none; } .leyenda__texto { flex-direction: column; align-items: flex-start; } }
