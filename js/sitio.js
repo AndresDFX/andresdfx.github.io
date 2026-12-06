@@ -37,6 +37,35 @@
     li.style.setProperty("--i", String([...li.parentElement.children].indexOf(li)));
   });
 
+  // Productos: la tarjeta se voltea al pasar el mouse, al tocarla o con Enter/Espacio en su
+  // botón, y vuelve al salir el mouse o el foco, o al tocar fuera. Con movimiento reducido
+  // el CSS cambia el giro por un fundido. Las dos caras están siempre en el DOM.
+  const tarjetas = [...document.querySelectorAll(".producto")];
+  const voltear = (t, si) => {
+    t.classList.toggle("volteado", si);
+    const b = t.querySelector(".producto__voltear");
+    if (b) b.setAttribute("aria-expanded", String(si));
+  };
+  const conMouse = matchMedia("(hover: hover) and (pointer: fine)");
+  tarjetas.forEach((t) => {
+    t.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && conMouse.matches) voltear(t, true); });
+    t.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !t.contains(document.activeElement)) voltear(t, false); });
+    t.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;                         // el enlace de Maqueta navega
+      const b = e.target.closest(".producto__voltear");
+      const tipo = e.pointerType || (e.detail === 0 ? "" : conMouse.matches ? "mouse" : "touch");
+      if (b || tipo !== "mouse" || !conMouse.matches) {
+        voltear(t, !t.classList.contains("volteado"));
+        tarjetas.forEach((o) => o !== t && voltear(o, false));
+      }
+    });
+    t.addEventListener("focusout", (e) => { if (!t.contains(e.relatedTarget) && !t.matches(":hover")) voltear(t, false); });
+    t.addEventListener("keydown", (e) => { if (e.key === "Escape" && t.classList.contains("volteado")) { voltear(t, false); t.querySelector(".producto__voltear")?.focus(); } });
+  });
+  document.addEventListener("pointerdown", (e) => {
+    if (!e.target.closest(".producto")) tarjetas.forEach((t) => voltear(t, false));
+  });
+
   // Aparecer al bajar.
   const revelar = document.querySelectorAll(".revela");
   if ("IntersectionObserver" in window && !quieto) {
