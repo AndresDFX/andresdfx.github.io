@@ -48,8 +48,10 @@
     revelar.forEach((el) => el.classList.add("visible"));
   }
 
-  // La constelación: destaca un producto a la vez y cuenta qué es en una tarjeta que flota
-  // junto a su nodo, dentro de la gráfica, en el lado donde quepa sin taparlo.
+  // La constelación: la tarjeta de un producto se abre al pasar el mouse, enfocarlo o tocarlo,
+  // y se quita sola al irse (el mouse con 250 ms de gracia, el foco, un toque fuera, al salir
+  // de la vista o al ocultar la pestaña). Un solo nodo resaltado a la vez: el anillo va con la tarjeta.
+  // Mientras está abierta, la gráfica se queda quieta; al cerrarse vuelve a girar.
   const cons = document.getElementById("constelacion");
   if (cons) {
     const lienzo = cons.querySelector(".constelacion__lienzo");
@@ -66,28 +68,26 @@
     const pausa = document.getElementById("pausa");
 
     let actual = -1;
-    let reloj = 0;
-    let pausado = quieto;  // con «menos movimiento» no rota solo, pero responde al mouse, al tacto y al teclado
-    let encima = false;    // el puntero o el foco están en un nodo o en la tarjeta
-    let fijado = 0;        // un toque en el celular detiene la rotación un rato
+    let pausado = quieto;
     let aLaVista = true;
-    let ultimo = 0;
+    const razones = new Set();  // puntero · foco · toque · muestra
+    let reloj = 0;
     let callado = false;
+    let interactuo = false;
+    const LLAMA = 0;  // el nodo que late hasta la primera interacción
+    if (!quieto) astros[LLAMA].classList.add("llama");
 
-    // Pone la tarjeta junto al nodo elegido, entera dentro de la gráfica y sin tapar ese nodo.
-    // Entre los sitios posibles prefiere el que tape menos los otros nodos y quede más pegado.
     const rect = (el, caja, m = 0) => {
       const r = el.getBoundingClientRect();
       return { l: r.left - caja.left - m, t: r.top - caja.top - m, r: r.right - caja.left + m, b: r.bottom - caja.top + m };
     };
     const choque = (x, y, w, h, o) => Math.max(0, Math.min(x + w, o.r) - Math.max(x, o.l)) * Math.max(0, Math.min(y + h, o.b) - Math.max(y, o.t));
     const acomodar = () => {
-      if (actual < 0 || tarjeta.classList.contains("oculta")) return;
+      if (actual < 0) return;
       const caja = lienzo.getBoundingClientRect();
       const W = caja.width, H = caja.height;
       const w = tarjeta.offsetWidth, h = tarjeta.offsetHeight;
       const borde = 4, paso = 4;
-      // El nodo crece al activarse y flota unos píxeles: se cuenta con eso.
       const crece = astros[actual].offsetWidth * 0.1 + 6;
       const propio = rect(astros[actual], caja, crece);
       const otros = astros.filter((_, k) => k !== actual).map((a) => rect(a, caja, 4));
@@ -98,7 +98,7 @@
           const dx = Math.max(propio.l - (x + w), x - propio.r, 0);
           const dy = Math.max(propio.t - (y + h), y - propio.b, 0);
           const hueco = Math.hypot(dx, dy);
-          if (hueco > 18) continue;  // «junto al nodo»: a menos de 18 px
+          if (hueco > 18) continue;
           let tapa = 0;
           for (const o of otros) tapa += choque(x, y, w, h, o);
           const centro = Math.hypot(x + w / 2 - W / 2, y + h / 2 - H / 2);
@@ -111,89 +111,93 @@
       tarjeta.style.top = `${Math.round(mejor.y)}px`;
     };
 
-    // La tarjeta se puede cerrar (la ×, Escape o tocar un espacio vacío de la gráfica):
-    // así se alcanza un nodo que haya quedado debajo de ella.
-    const cerrar = () => {
-      tarjeta.classList.add("oculta");
-      astros.forEach((a) => a.classList.remove("activo"));
-      rayos.forEach((r) => r && r.classList.remove("activa"));
-      actual = -1;
-      fijar();
-    };
-
-    const pintar = (n) => {
-      const i = (n + astros.length) % astros.length;
-      ultimo = i;
-      if (i === actual && !tarjeta.classList.contains("oculta")) return;
-      actual = i;
-      tarjeta.classList.remove("oculta");
-      astros.forEach((a, k) => a.classList.toggle("activo", k === i));
-      rayos.forEach((r, k) => r && r.classList.toggle("activa", k === i));
-      const a = astros[i];
-      tLogo.src = a.querySelector("img").getAttribute("src");
-      tNombre.textContent = a.dataset.nombre;
-      tTipo.textContent = a.dataset.tipo;
-      tFrase.textContent = a.dataset.texto;
-      tCual.textContent = a.dataset.nombre;
-      tEnlace.setAttribute("href", a.getAttribute("href"));
-      acomodar();
-      if (!quieto) { tarjeta.classList.remove("entra"); void tarjeta.offsetWidth; tarjeta.classList.add("entra"); }
-    };
-
-    const programar = () => {
-      clearInterval(reloj);
-      if (!pausado && !encima && !fijado && aLaVista) reloj = setInterval(() => pintar(actual < 0 ? ultimo + 1 : actual + 1), 5000);
-    };
-
     const animaciones = () => {
-      const quieta = pausado || !aLaVista;
+      const quieta = pausado || !aLaVista || actual >= 0;
       cons.classList.toggle("pausada", quieta);
       if (svg && svg.pauseAnimations) quieta ? svg.pauseAnimations() : svg.unpauseAnimations();
     };
 
-    // Con el dedo, tocar un nodo lo elige y muestra su tarjeta; no salta a la sección.
-    // Con el mouse o el teclado, el enlace sigue llevando al producto, como siempre.
-    let tipoPuntero = "";
-    function fijar() {
-      clearTimeout(fijado);
-      fijado = setTimeout(() => { fijado = 0; programar(); }, 12000);
-      programar();
-    }
+    const cerrar = () => {
+      clearTimeout(reloj);
+      razones.clear();
+      if (actual < 0) return;
+      tarjeta.classList.add("oculta");
+      astros[actual].classList.remove("activo");
+      if (rayos[actual]) rayos[actual].classList.remove("activa");
+      actual = -1;
+      if (!interactuo && !quieto) astros[LLAMA].classList.add("llama");
+      animaciones();
+    };
+
+    const abrir = (k, razon) => {
+      clearTimeout(reloj);
+      if (razon !== "muestra") { interactuo = true; razones.delete("muestra"); astros[LLAMA].classList.remove("llama"); }
+      if (k !== actual) {
+        razones.clear();
+        if (actual >= 0) { astros[actual].classList.remove("activo"); if (rayos[actual]) rayos[actual].classList.remove("activa"); }
+        actual = k;
+        const a = astros[k];
+        a.classList.add("activo");
+        a.classList.remove("llama");
+        if (rayos[k]) rayos[k].classList.add("activa");
+        tLogo.src = a.querySelector("img").getAttribute("src");
+        tNombre.textContent = a.dataset.nombre;
+        tTipo.textContent = a.dataset.tipo;
+        tFrase.textContent = a.dataset.texto;
+        tCual.textContent = a.dataset.nombre;
+        tEnlace.setAttribute("href", a.getAttribute("href"));
+        tarjeta.classList.remove("oculta");
+        acomodar();
+        if (!quieto) { tarjeta.classList.remove("entra"); void tarjeta.offsetWidth; tarjeta.classList.add("entra"); }
+        animaciones();
+      }
+      razones.add(razon);
+    };
+
+    const soltar = (razon, espera = 0) => {
+      razones.delete(razon);
+      clearTimeout(reloj);
+      if (!razones.size) reloj = setTimeout(() => { if (!razones.size) cerrar(); }, espera);
+    };
+
+    const dentro = (el) => el && (el === tarjeta || tarjeta.contains(el) || astros.includes(el));
+
     astros.forEach((a, k) => {
-      const entrar = () => { encima = true; if (!callado) pintar(k); programar(); };
-      const salir = () => { encima = false; programar(); };
-      a.addEventListener("mouseenter", entrar);
-      a.addEventListener("focus", entrar);
-      a.addEventListener("mouseleave", salir);
-      a.addEventListener("blur", salir);
-      a.addEventListener("pointerdown", (e) => { tipoPuntero = e.pointerType; });
+      a.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") abrir(k, "puntero"); });
+      a.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && k === actual) soltar("puntero", 250); });
+      a.addEventListener("focus", () => { if (!callado) abrir(k, "foco"); });
+      let tipo = "";
+      a.addEventListener("pointerdown", (e) => { tipo = e.pointerType; });
       a.addEventListener("click", (e) => {
-        if (tipoPuntero === "touch" || tipoPuntero === "pen") {
-          e.preventDefault();
-          pintar(k);
-          fijar();
-        }
-        tipoPuntero = "";
+        if (tipo === "touch" || tipo === "pen") { e.preventDefault(); abrir(k, "toque"); }
+        tipo = "";
       });
     });
-    // Mientras se lee o se usa la tarjeta, no cambia sola.
-    tarjeta.addEventListener("mouseenter", () => { encima = true; programar(); });
-    tarjeta.addEventListener("mouseleave", () => { encima = false; programar(); });
-    tarjeta.addEventListener("focusin", () => { encima = true; programar(); });
-    tarjeta.addEventListener("focusout", () => { encima = false; programar(); });
-    tarjeta.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") fijar(); });
+    tarjeta.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && actual >= 0) { clearTimeout(reloj); razones.add("puntero"); } });
+    tarjeta.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") soltar("puntero", 250); });
+    tarjeta.addEventListener("focusin", () => { if (actual >= 0) { clearTimeout(reloj); razones.add("foco"); } });
+    lienzo.addEventListener("focusout", (e) => { if (!dentro(e.relatedTarget)) soltar("foco"); });
+
     tarjeta.querySelector(".tarjeta__cerrar").addEventListener("click", () => {
-      const volver = astros[ultimo];
+      const volver = astros[actual];
       cerrar();
-      encima = false;
-      // El foco vuelve a su nodo sin reabrir la tarjeta.
       if (volver) { callado = true; volver.focus({ preventScroll: true }); callado = false; }
     });
-    lienzo.addEventListener("pointerdown", (e) => {
-      if (!e.target.closest(".astro, .tarjeta")) cerrar();
-    });
-    cons.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !tarjeta.classList.contains("oculta")) { e.stopPropagation(); cerrar(); }
+
+    // Un toque fuera (no un desplazamiento: ese lo cancela el navegador) cierra la tarjeta.
+    let toqueFuera = null;
+    document.addEventListener("pointerdown", (e) => {
+      const fuera = !e.target.closest(".astro, .tarjeta");
+      if (e.pointerType === "mouse") { if (fuera && actual >= 0) cerrar(); }
+      else toqueFuera = fuera ? e.pointerId : null;
+      if (razones.has("muestra")) cerrar();
+      interactuo = interactuo || !fuera;
+    }, true);
+    document.addEventListener("pointerup", (e) => { if (toqueFuera === e.pointerId) { toqueFuera = null; cerrar(); } }, true);
+    document.addEventListener("pointercancel", () => { toqueFuera = null; }, true);
+    addEventListener("keydown", (e) => {
+      if (razones.has("muestra")) cerrar();
+      if (e.key === "Escape" && actual >= 0) cerrar();
     });
 
     const ponerPausa = (valor) => {
@@ -201,24 +205,35 @@
       pausa.setAttribute("aria-pressed", String(pausado));
       pausa.setAttribute("aria-label", pausado ? "Reanudar la animación" : "Pausar la animación");
       animaciones();
-      programar();
     };
     pausa.addEventListener("click", () => ponerPausa(!pausado));
 
-    // Fuera de la pantalla no anima: ahorra batería en el celular.
+    // La muestra: la primera vez que la gráfica se ve, abre sola un producto 3 s. Una vez por visita.
+    let muestraHecha = quieto;
+    try { muestraHecha = muestraHecha || sessionStorage.getItem("muestra") === "1"; } catch { /* sin almacenamiento */ }
+    let relojMuestra = 0;
+    const muestra = () => {
+      if (muestraHecha || interactuo || actual >= 0 || !aLaVista) return;
+      muestraHecha = true;
+      try { sessionStorage.setItem("muestra", "1"); } catch { /* sin almacenamiento */ }
+      abrir(LLAMA, "muestra");
+      relojMuestra = setTimeout(() => { if (razones.has("muestra") && razones.size === 1) cerrar(); }, 3000);
+    };
+
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([e]) => { aLaVista = e.isIntersecting; animaciones(); programar(); }).observe(cons);
+      new IntersectionObserver(([e]) => {
+        aLaVista = e.isIntersecting;
+        if (!aLaVista) cerrar();
+        animaciones();
+        clearTimeout(relojMuestra);
+        if (e.intersectionRatio >= 0.6 && !muestraHecha) relojMuestra = setTimeout(muestra, 900);
+      }, { threshold: [0, 0.6] }).observe(lienzo);
     }
-    document.addEventListener("visibilitychange", () => { aLaVista = !document.hidden; animaciones(); programar(); });
-    // Si cambia el tamaño (girar el celular, cargar las fuentes), la tarjeta se vuelve a acomodar.
-    if ("ResizeObserver" in window) {
-      new ResizeObserver(() => acomodar()).observe(lienzo);
-    } else {
-      addEventListener("resize", acomodar);
-    }
+    document.addEventListener("visibilitychange", () => { aLaVista = !document.hidden; if (document.hidden) cerrar(); animaciones(); });
+    if ("ResizeObserver" in window) new ResizeObserver(() => acomodar()).observe(lienzo);
+    else addEventListener("resize", acomodar);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(acomodar);
 
-    pintar(0);
     ponerPausa(pausado);
   }
 

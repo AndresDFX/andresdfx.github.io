@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Julian Castaño — Software, nube e IA</title>
-<meta name="description" content="Julian Castaño, ingeniero de software en Cali, Colombia: nube y DevOps, IA aplicada, docencia y productos propios como Maqueta y Doble.">
-<meta property="og:title" content="Julian Castaño — Software, nube e IA">
+<title>Julian Castaño · Arquitecto de IA</title>
+<meta name="description" content="Julian Castaño, arquitecto de IA en Cali, Colombia: nube y DevOps, IA aplicada, docencia y productos propios como Maqueta y Doble.">
+<meta property="og:title" content="Julian Castaño · Arquitecto de IA">
 <meta property="og:description" content="Lo que construyo, con qué lo construyo y lo que comparto en comunidad.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://andresdfx.github.io/">
@@ -51,19 +51,21 @@
   <section class="heroe" id="inicio">
     <div class="contenedor heroe__rejilla">
       <div class="heroe__texto">
-        <p class="sobre"><span class="lambda" aria-hidden="true"></span>Ingeniero de software · Cali, Colombia</p>
+        <p class="sobre"><span class="lambda" aria-hidden="true"></span>Arquitecto de IA · Cali, Colombia</p>
         <h1>Hola, soy <span class="nombre">Julian Castaño</span>.</h1>
         <p class="heroe__bajada">Construyo software en la nube con IA aplicada, enseño en la universidad y comparto lo que aprendo en comunidades de AWS. Y construyo productos propios con IA que le ahorran tiempo a personas y negocios.</p>
         <div class="heroe__acciones">
           <a class="boton boton--lima" href="#productos">Ver mis productos <span aria-hidden="true">→</span></a>
           <a class="boton boton--contorno" href="#contacto">Hablemos</a>
         </div>
+        <a class="heroe__mira" href="#constelacion">Mira lo que he construido <span class="heroe__flecha" aria-hidden="true"></span></a>
         <ul class="heroe__temas" aria-label="Lo que hago">
           <li>Nube y DevOps</li><li>IA aplicada</li><li>Docencia</li><li>Productos propios</li>
         </ul>
       </div>
 
-      <figure class="constelacion" id="constelacion">
+      <figure class="constelacion" id="constelacion" tabindex="-1">
+        <p class="invitacion"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.6L4.6 14a1.5 1.5 0 0 1 2.4-1.8L9 14"/></svg><span><span class="con-mouse">Pasa el mouse por un producto</span><span class="con-dedo">Toca un producto</span>: cada uno resuelve algo distinto.</span></p>
         <div class="constelacion__lienzo">
           <svg class="constelacion__lineas" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
             <g class="estrellas">
@@ -124,7 +126,7 @@
 
           <!-- La tarjeta del producto elegido: flota junto a su nodo, dentro de la gráfica.
                El JS la llena y la acomoda donde quepa sin tapar el nodo. -->
-          <div class="tarjeta" id="tarjeta">
+          <div class="tarjeta oculta" id="tarjeta" tabindex="-1">
             <div class="tarjeta__cabeza">
               <img class="tarjeta__logo" src="img/productos/maqueta.svg" alt="" width="32" height="32">
               <p class="tarjeta__titulo"><strong class="tarjeta__nombre">Maqueta</strong><span class="tarjeta__tipo">Prototipos con IA</span></p>
@@ -163,7 +165,6 @@
             <h3>Maqueta</h3>
             <p class="producto__tipo">Prototipos con IA</p>
             <p>¿Tienes una idea de negocio? Cuéntala con tus palabras y en un minuto la ves convertida en página web, gratis. Así sabes si vale la pena antes de invertir un peso.</p>
-            <a class="producto__enlace" href="https://maqueta-lab.pages.dev" target="_blank" rel="noopener">Probar gratis <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article class="producto producto--grande revela" id="p-doble">
@@ -172,7 +173,6 @@
             <h3>Doble</h3>
             <p class="producto__tipo">Agente de WhatsApp</p>
             <p>Para quien vive contestando WhatsApp: Doble responde con tu estilo y con la memoria de tus conversaciones, y nada sale sin tu visto bueno. Recuperas horas sin dejar a nadie en visto.</p>
-            <a class="producto__enlace" href="https://wa.me/573146541619?text=Hola%20Julian%2C%20quiero%20ver%20una%20demo%20de%20Doble." target="_blank" rel="noopener">Pídeme una demo <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
@@ -184,7 +184,6 @@
             <h3>Postula</h3>
             <p class="producto__tipo">Búsqueda de empleo</p>
             <p>Para quien busca trabajo: del pantallazo de una vacante a tu hoja de vida ajustada y el correo listo para enviar. Te postulas a más ofertas, mejor y en menos tiempo.</p>
-            <a class="producto__enlace" href="https://wa.me/573146541619?text=Hola%20Julian%2C%20me%20interesa%20Postula." target="_blank" rel="noopener">Pídeme una demo <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="producto revela" id="p-replica">
@@ -193,7 +192,6 @@
             <h3>Réplica</h3>
             <p class="producto__tipo">Difusión a clientes</p>
             <p>Para distribuidores y revendedores: la lista de precios de tu proveedor llega sola a tus clientes, ya con tu margen, por WhatsApp o Telegram. Vendes más sin copiar y pegar precios.</p>
-            <a class="producto__enlace" href="https://wa.me/573146541619?text=Hola%20Julian%2C%20me%20interesa%20R%C3%A9plica." target="_blank" rel="noopener">Pídeme una demo <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="producto revela" id="p-examlab">
@@ -202,7 +200,6 @@
             <h3>ExamLab</h3>
             <p class="producto__tipo">Educación</p>
             <p>Para docentes e instituciones: exámenes y talleres creados con IA, presentación en línea con control antifraude, y notas y asistencia en un solo lugar. Menos horas calificando, más tiempo para enseñar.</p>
-            <a class="producto__enlace" href="https://wa.me/573146541619?text=Hola%20Julian%2C%20quiero%20ver%20una%20demo%20de%20ExamLab." target="_blank" rel="noopener">Pídeme una demo <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="producto revela" id="p-transai">
@@ -211,7 +208,6 @@
             <h3>TransAI</h3>
             <p class="producto__tipo">Copiloto para videollamadas</p>
             <p>Para quien vive en reuniones: transcribe en tu propio computador, te avisa qué te perdiste y al colgar te deja el resumen y los pendientes. Sales de cada llamada con las tareas claras.</p>
-            <a class="producto__enlace" href="https://wa.me/573146541619?text=Hola%20Julian%2C%20me%20interesa%20TransAI." target="_blank" rel="noopener">Cuéntame más <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="producto revela" id="p-arrienda">
@@ -220,7 +216,6 @@
             <h3>Arrienda+</h3>
             <p class="producto__tipo">Arriendos</p>
             <p>Para propietarios e inquilinos: el arriendo y los servicios públicos en un solo pago. Los recibos llegan solos y nadie persigue a nadie a fin de mes.</p>
-            <a class="producto__enlace" href="https://wa.me/573146541619?text=Hola%20Julian%2C%20me%20interesa%20Arrienda%2B." target="_blank" rel="noopener">Cuéntame más <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>

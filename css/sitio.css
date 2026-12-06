@@ -226,10 +226,32 @@ h2 {
   transition: scale .35s, border-color .35s, box-shadow .35s;
 }
 .astro img { width: 58%; height: auto; border-radius: 8px; }
-.astro:hover, .astro.activo {
+.astro.activo {
   scale: 1.14; border-color: var(--lima);
   box-shadow: 0 0 0 4px rgba(200, 241, 80, .14), 0 12px 30px -10px rgba(200, 241, 80, .4);
 }
+@media (hover: hover) { html:not(.js) .astro:hover { scale: 1.14; border-color: var(--lima); } }
+/* Invita a tocar: un anillo late en un solo nodo hasta la primera interacción. */
+.astro.llama::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 50%;
+  border: 2px solid var(--lima); pointer-events: none; animation: late 2.2s ease-out infinite;
+}
+@keyframes late { 0% { opacity: .85; scale: .92; } 80%, 100% { opacity: 0; scale: 1.45; } }
+.tarjeta:focus { outline: none; }
+.invitacion {
+  margin: 0 0 6px; display: flex; align-items: center; justify-content: center; gap: 8px;
+  color: var(--tinta); font-size: .9rem; text-align: center;
+}
+.invitacion svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--lima); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.con-dedo { display: none; }
+@media (hover: none) { .con-mouse { display: none; } .con-dedo { display: inline; } }
+.heroe__mira {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; min-height: 44px;
+  color: var(--violeta-claro); font-weight: 600; text-decoration: none;
+}
+.heroe__mira:hover { color: var(--lima); }
+.heroe__flecha::before { content: "→"; }
+@media (max-width: 900px) { .heroe__flecha::before { content: "↓"; } }
 .astro:focus-visible { outline-offset: 4px; border-radius: 50%; }
 
 /* La órbita de las herramientas de IA: más cerca del centro, más chicas y sin tarjeta.
@@ -595,6 +617,7 @@ html:not(.js) .leyenda__pausa { display: none; }
   .astro, .estrellas circle, .nucleo::before { animation: none; }
   .js .revela, .js .grupo.revela li { opacity: 1; translate: none; transition: none; }
   .herramientas, .herramienta__giro { animation: none; }
+  .astro.llama::after { display: none; }
   .tarjeta.entra .tarjeta__cabeza, .tarjeta.entra .tarjeta__frase, .tarjeta.entra .tarjeta__enlace { animation: none; }
   .boton:hover, .producto:hover, .articulos a:hover, .publicaciones a:hover, .red:hover { translate: none; }
 }
