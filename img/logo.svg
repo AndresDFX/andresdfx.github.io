@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Andres Castaño">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Julian Castaño">
   <defs>
-    <linearGradient id="v" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+    <linearGradient id="v" x1="10" y1="12" x2="54" y2="50" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#b8adff"/>
       <stop offset="1" stop-color="#7a5cff"/>
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="#0d0f1f"/>
-  <path d="M13 50 32 13 51 50" fill="none" stroke="url(#v)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M24.3 50 32 35 39.7 50" fill="none" stroke="#c8f150" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(32 32) scale(.9) translate(-32 -31)">
+    <path d="M17 48A11 11 0 0 1 15.03 26.18A13 13 0 0 1 38.67 19.57A10 10 0 0 1 51.82 27.11A11 11 0 0 1 47 48Z" fill="none" stroke="url(#v)" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M23 31 18 36.5 23 42M41 31 46 36.5 41 42M34.5 29 29.5 44" fill="none" stroke="#c8f150" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>
