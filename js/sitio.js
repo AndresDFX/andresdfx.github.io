@@ -538,6 +538,328 @@
     }
   }
 
+  // «Lo que escribo»: el estante. Cada artículo es el lomo de un libro; los datos salen de
+  // data/articulos.json (agregar un artículo = agregar una entrada) y sin JS, o si los datos no
+  // llegan, se queda la lista simple del HTML. Al pasar el mouse o con el foco, el libro sale del
+  // estante y abre su ficha, que se cierra sola igual que la tarjeta del gráfico.
+  const estante = document.getElementById("estante");
+  if (estante && estante.dataset.fuente && "fetch" in window) {
+    fetch(estante.dataset.fuente)
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then((datos) => armarEstante(estante, Array.isArray(datos) ? datos : []))
+      .catch(() => { /* se queda la lista sin JS */ });
+  }
+
+  function armarEstante(raiz, datos) {
+    const lista = datos.filter((d) => d && d.id && d.titulo && d.url && d.tipo && /^\d{4}-\d{2}/.test(d.fecha || ""));
+    if (!lista.length) return;
+    const TIPO = {
+      academico: { chip: "Académico · DOI", largo: "Artículo académico", sello: "DOI" },
+      aws: { chip: "AWS Builder Center", largo: "Guía técnica", sello: "AWS" },
+    };
+    const tipoDe = (d) => TIPO[d.tipo] || { chip: d.tipo, largo: d.tipo, sello: "" };
+    const mes = new Intl.DateTimeFormat("es", { month: "long", year: "numeric" });
+    const fechaDe = (d) => { const [a, m] = d.fecha.split("-").map(Number); return mes.format(new Date(a, m - 1, 1)); };
+    const mayus = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    // Un número estable a partir del id: el mismo libro mide lo mismo en cada visita.
+    const semilla = (t) => { let h = 2166136261; for (const c of t) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+    const el = (etiqueta, clase, texto) => { const n = document.createElement(etiqueta); if (clase) n.className = clase; if (texto != null) n.textContent = texto; return n; };
+
+    // Barra: filtros y contador.
+    const barra = el("div", "estante__barra");
+    const filtros = el("div", "estante__filtros");
+    filtros.setAttribute("role", "group");
+    filtros.setAttribute("aria-label", "Filtrar los artículos");
+    const cuenta = el("p", "estante__cuenta");
+    cuenta.setAttribute("aria-live", "polite");
+    const tipos = [...new Set(lista.map((d) => d.tipo))];
+    const anios = [...new Set(lista.map((d) => d.fecha.slice(0, 4)))].sort().reverse();
+    const estado = { tipo: "", anio: "" };
+    const chips = [];
+    const chip = (texto, grupo, valor) => {
+      const b = el("button", "filtro", texto);
+      b.type = "button";
+      b.dataset.grupo = grupo;
+      b.dataset.valor = valor;
+      b.setAttribute("aria-pressed", String(estado[grupo] === valor));
+      b.addEventListener("click", () => { if (estado[grupo] !== valor) { estado[grupo] = valor; filtrar(); } });
+      chips.push(b);
+      return b;
+    };
+    filtros.append(chip("Todos", "tipo", ""), ...tipos.map((t) => chip(tipoDe({ tipo: t }).chip, "tipo", t)));
+    if (anios.length > 1) {
+      const sep = el("span", "filtros__sep");
+      sep.setAttribute("aria-hidden", "true");
+      filtros.append(sep, chip("Todos los años", "anio", ""), ...anios.map((a) => chip(a, "anio", a)));
+    }
+    barra.append(filtros, cuenta);
+
+    // Los libros.
+    const ol = el("ol", "estante__libros");
+    ol.setAttribute("aria-label", "Artículos publicados");
+    const libros = lista.map((d, i) => {
+      const s = semilla(d.id);
+      const t = tipoDe(d);
+      const li = el("li", "estante__hueco");
+      const b = el("button", `libro libro--${d.tipo}`);
+      b.type = "button";
+      b.style.setProperty("--h", (0.8 + ((s % 997) / 997) * 0.2).toFixed(3));
+      b.style.setProperty("--w", (0.84 + (((s >>> 10) % 991) / 991) * 0.28).toFixed(3));
+      b.style.setProperty("--tono", String((s >>> 20) % 3));
+      b.style.setProperty("--i", String(i));
+      b.dataset.tono = String((s >>> 20) % 3);
+      b.tabIndex = i === 0 ? 0 : -1;
+      b.setAttribute("aria-label", `${d.titulo} — ${t.largo}, ${d.medio}, ${fechaDe(d)}`);
+      b.setAttribute("aria-expanded", "false");
+      b.setAttribute("aria-controls", "ficha");
+      const titulo = el("span", "libro__titulo", d.tituloCorto || d.titulo);
+      if (d.idioma && d.idioma !== "es") titulo.lang = d.idioma;
+      titulo.setAttribute("aria-hidden", "true");
+      const sello = el("span", "libro__sello", t.sello);
+      sello.setAttribute("aria-hidden", "true");
+      b.append(titulo, sello);
+      li.append(b);
+      ol.append(li);
+      return { d, li, b, visible: true };
+    });
+
+    // La ficha flotante.
+    const ficha = el("div", "ficha oculta");
+    ficha.id = "ficha";
+    ficha.setAttribute("role", "group");
+    ficha.setAttribute("aria-labelledby", "ficha-titulo");
+    const fTipo = el("span", "etiqueta ficha__tipo");
+    const fMeta = el("p", "ficha__meta");
+    const fTitulo = el("p", "ficha__titulo");
+    fTitulo.id = "ficha-titulo";
+    const fTemas = el("p", "ficha__temas");
+    const fEnlace = el("a", "ficha__enlace");
+    fEnlace.target = "_blank";
+    fEnlace.rel = "noopener";
+    ficha.append(fTipo, fMeta, fTitulo, fTemas, fEnlace);
+
+    const fallback = raiz.querySelector(".publicaciones");
+    if (fallback) fallback.remove();
+    raiz.append(barra, ol, ficha);
+    raiz.classList.add("listo");
+
+    // Abrir y cerrar la ficha: las mismas razones que la tarjeta del gráfico.
+    let actual = -1;
+    const razones = new Set();  // puntero · foco · toque
+    let reloj = 0;
+    let callado = false;
+    const visibles = () => libros.filter((l) => l.visible);
+
+    const acomodar = () => {
+      if (actual < 0) return;
+      const caja = raiz.getBoundingClientRect();
+      const r = libros[actual].b.getBoundingClientRect();
+      const w = ficha.offsetWidth, h = ficha.offsetHeight;
+      const cab = (document.getElementById("cabecera") || { offsetHeight: 0 }).offsetHeight;
+      const arriba = cab + 8, abajo = innerHeight - 8;
+      const izq = 8, der = innerWidth - 8;
+      const opciones = [
+        { x: r.right + 14, y: r.top + 4 },                 // a la derecha
+        { x: r.left - 14 - w, y: r.top + 4 },              // a la izquierda
+        { x: r.left + r.width / 2 - w / 2, y: r.top - h - 12 },  // encima
+        { x: r.left + r.width / 2 - w / 2, y: r.bottom + 12 },   // debajo
+      ];
+      const cabe = (o) => o.x >= izq && o.x + w <= der && o.y >= arriba && o.y + h <= abajo;
+      let o = opciones.find(cabe);
+      if (!o) {
+        // Ninguna cabe entera: la de encima, recortada a la pantalla.
+        o = { x: opciones[2].x, y: opciones[2].y };
+        o.x = Math.min(Math.max(o.x, izq), der - w);
+        o.y = Math.min(Math.max(o.y, arriba), abajo - h);
+      }
+      ficha.style.left = `${Math.round(o.x - caja.left)}px`;
+      ficha.style.top = `${Math.round(o.y - caja.top)}px`;
+    };
+
+    const cerrar = () => {
+      clearTimeout(reloj);
+      razones.clear();
+      if (actual < 0) return;
+      libros[actual].b.classList.remove("abierto");
+      libros[actual].b.setAttribute("aria-expanded", "false");
+      actual = -1;
+      ficha.classList.add("oculta");
+    };
+    const abrir = (k, razon) => {
+      clearTimeout(reloj);
+      if (k !== actual) {
+        razones.clear();
+        if (actual >= 0) { libros[actual].b.classList.remove("abierto"); libros[actual].b.setAttribute("aria-expanded", "false"); }
+        actual = k;
+        const { d, b } = libros[k];
+        const t = tipoDe(d);
+        b.classList.add("abierto");
+        b.setAttribute("aria-expanded", "true");
+        fTipo.textContent = t.chip;
+        fTipo.classList.toggle("etiqueta--aws", d.tipo === "aws");
+        fMeta.textContent = `${d.medio} · ${mayus(fechaDe(d))}`;
+        fTitulo.textContent = d.titulo;
+        if (d.idioma && d.idioma !== "es") fTitulo.lang = d.idioma; else fTitulo.removeAttribute("lang");
+        fTemas.textContent = (d.temas || []).join(" · ");
+        fTemas.hidden = !(d.temas || []).length;
+        fEnlace.href = d.url;
+        fEnlace.innerHTML = "";
+        fEnlace.append(d.doi ? `DOI ${d.doi} ` : d.tipo === "aws" ? "Leer en AWS Builder Center " : "Leer el artículo ");
+        const flecha = el("span", "", "↗");
+        flecha.setAttribute("aria-hidden", "true");
+        fEnlace.append(flecha);
+        fEnlace.setAttribute("aria-label", `${d.doi ? `DOI ${d.doi}` : d.tipo === "aws" ? "Leer en AWS Builder Center" : "Leer el artículo"} (se abre en otra pestaña)`);
+        ficha.classList.remove("oculta");
+        if (!quieto) { ficha.classList.remove("entra"); void ficha.offsetWidth; ficha.classList.add("entra"); }
+        acomodar();
+      }
+      razones.add(razon);
+    };
+    const soltar = (razon, espera = 0) => {
+      razones.delete(razon);
+      clearTimeout(reloj);
+      if (!razones.size) reloj = setTimeout(() => { if (!razones.size) cerrar(); }, espera);
+    };
+    const dentro = (n) => n && (ficha.contains(n) || libros.some((l) => l.b === n));
+
+    libros.forEach((l, k) => {
+      const b = l.b;
+      b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") abrir(k, "puntero"); });
+      b.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && k === actual) soltar("puntero", 250); });
+      b.addEventListener("focus", () => {
+        libros.forEach((o) => { o.b.tabIndex = o === l ? 0 : -1; });
+        if (!callado && focoTeclado(b)) abrir(k, "foco");
+      });
+      let tipo = "";
+      b.addEventListener("pointerdown", (e) => { tipo = e.pointerType; });
+      b.addEventListener("click", (e) => {
+        if (e.detail === 0) {           // Enter o Espacio: la ficha ya está abierta; el foco va al enlace
+          abrir(k, "foco");
+          fEnlace.focus();
+        } else if (tipo === "touch" || tipo === "pen") {
+          abrir(k, "toque");
+        } else {
+          abrir(k, "puntero");
+        }
+        tipo = "";
+      });
+    });
+    ficha.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && actual >= 0) { clearTimeout(reloj); razones.add("puntero"); } });
+    ficha.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") soltar("puntero", 250); });
+    ficha.addEventListener("focusin", () => { if (actual >= 0) { clearTimeout(reloj); razones.add("foco"); } });
+    raiz.addEventListener("focusout", (e) => { if (!dentro(e.relatedTarget)) soltar("foco"); });
+
+    // Flechas del teclado para moverse por el estante.
+    ol.addEventListener("keydown", (e) => {
+      const vis = visibles();
+      const i = vis.findIndex((l) => l.b === document.activeElement);
+      if (i < 0) return;
+      const destino = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: vis.length - 1 }[e.key];
+      if (destino === undefined) return;
+      e.preventDefault();
+      vis[Math.min(Math.max(destino, 0), vis.length - 1)].b.focus();
+    });
+
+    // Un toque fuera (no un desplazamiento) cierra la ficha; con el mouse, cualquier clic fuera.
+    let toqueFuera = null;
+    document.addEventListener("pointerdown", (e) => {
+      const fueraDe = !e.target.closest(".libro, .ficha");
+      if (e.pointerType === "mouse") { if (fueraDe && actual >= 0) cerrar(); }
+      else toqueFuera = fueraDe ? e.pointerId : null;
+    }, true);
+    document.addEventListener("pointerup", (e) => { if (toqueFuera === e.pointerId) { toqueFuera = null; cerrar(); } }, true);
+    document.addEventListener("pointercancel", () => { toqueFuera = null; }, true);
+    addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || actual < 0) return;
+      const volver = libros[actual].b;
+      const desdeFicha = ficha.contains(document.activeElement);
+      cerrar();
+      if (desdeFicha || document.activeElement === volver) { callado = true; volver.focus({ preventScroll: true }); callado = false; }
+    });
+    let pendiente = false;
+    const reacomodar = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; acomodar(); }); } };
+    ol.addEventListener("scroll", () => {
+      if (actual < 0) return;
+      const r = libros[actual].b.getBoundingClientRect(), c = ol.getBoundingClientRect();
+      if (r.right < c.left || r.left > c.right) cerrar(); else reacomodar();
+    }, { passive: true });
+    addEventListener("resize", reacomodar);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) cerrar(); });
+
+    // Filtrar: los que salen se deslizan fuera y los demás se reacomodan (FLIP).
+    const pintarCuenta = () => {
+      const n = visibles().length;
+      cuenta.textContent = n === libros.length ? `${n} publicados` : `${n} de ${libros.length} publicados`;
+    };
+    const filtrar = () => {
+      chips.forEach((b) => b.setAttribute("aria-pressed", String(estado[b.dataset.grupo] === b.dataset.valor)));
+      cerrar();
+      const pasa = (d) => (!estado.tipo || d.tipo === estado.tipo) && (!estado.anio || d.fecha.startsWith(estado.anio));
+      const antes = new Map(libros.filter((l) => l.visible).map((l) => [l, l.li.getBoundingClientRect()]));
+      const caja = ol.getBoundingClientRect();
+      const salen = [], entran = [];
+      libros.forEach((l) => {
+        const ver = pasa(l.d);
+        if (l.visible && !ver) salen.push(l);
+        if (!l.visible && ver) entran.push(l);
+        l.visible = ver;
+      });
+      const limpiarSalida = (l) => {
+        l.li.hidden = !l.visible;
+        l.li.classList.remove("saliendo");
+        l.li.style.cssText = "";
+      };
+      if (quieto) {
+        libros.forEach((l) => { l.li.hidden = !l.visible; l.li.style.cssText = ""; });
+      } else {
+        salen.forEach((l) => {
+          const r = antes.get(l);
+          l.li.style.position = "absolute";
+          l.li.style.left = `${r.left - caja.left + ol.scrollLeft}px`;
+          l.li.style.top = `${r.top - caja.top + ol.scrollTop}px`;
+          l.li.style.width = `${r.width}px`;
+        });
+        entran.forEach((l) => { l.li.hidden = false; l.li.classList.add("entrando"); });
+        // FLIP de los que se quedan.
+        libros.forEach((l) => {
+          if (!l.visible || !antes.has(l)) return;
+          const a = antes.get(l), n = l.li.getBoundingClientRect();
+          const dx = a.left - n.left, dy = a.top - n.top;
+          if (dx || dy) { l.li.style.transition = "none"; l.li.style.transform = `translate(${dx}px, ${dy}px)`; }
+        });
+        void ol.offsetWidth;
+        requestAnimationFrame(() => {
+          libros.forEach((l) => {
+            if (l.visible && antes.has(l)) { l.li.style.transition = ""; l.li.style.transform = ""; }
+          });
+          entran.forEach((l) => l.li.classList.remove("entrando"));
+          salen.forEach((l) => l.li.classList.add("saliendo"));
+        });
+        setTimeout(() => salen.forEach(limpiarSalida), 420);
+      }
+      // El foco móvil (tabindex) siempre en un libro visible.
+      const vis = visibles();
+      if (vis.length && !vis.some((l) => l.b.tabIndex === 0)) libros.forEach((l) => { l.b.tabIndex = l === vis[0] ? 0 : -1; });
+      pintarCuenta();
+    };
+    pintarCuenta();
+
+    // La entrada: la primera vez que se ve, los libros caen al estante uno tras otro (una vez por visita).
+    let cayo = quieto;
+    try { cayo = cayo || sessionStorage.getItem("estante") === "1"; } catch { /* sin almacenamiento */ }
+    if (!cayo && "IntersectionObserver" in window) {
+      ol.classList.add("espera");
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        try { sessionStorage.setItem("estante", "1"); } catch { /* sin almacenamiento */ }
+        ol.classList.replace("espera", "cae");
+        setTimeout(() => ol.classList.remove("cae"), 700 + libros.length * 80);
+      }, { threshold: 0.35 });
+      io.observe(ol);
+    }
+  }
+
   // El recorrido se llena a medida que se baja.
   const recorrido = document.getElementById("recorrido");
   if (recorrido) {

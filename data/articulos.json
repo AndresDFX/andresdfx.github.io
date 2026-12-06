@@ -1,0 +1,83 @@
+[
+  {
+    "id": "moodle-encuesta-32",
+    "tipo": "academico",
+    "titulo": "An Ungraded Survey Can Gate a 32.8% Assignment: Template Dates, Completion Restrictions and Audit Blind Spots in Seven Moodle Course Instances",
+    "tituloCorto": "Moodle Audit Blind Spots",
+    "idioma": "en",
+    "medio": "Qeios",
+    "fecha": "2026-08",
+    "url": "https://doi.org/10.32388/z2uxxt",
+    "doi": "10.32388/z2uxxt"
+  },
+  {
+    "id": "desercion-ml",
+    "tipo": "academico",
+    "titulo": "Aprendizaje automático supervisado para la predicción temprana de deserción académica en educación superior colombiana: protocolo reproducible para una evaluación comparativa sobre un conjunto de datos sintético",
+    "tituloCorto": "Predecir la deserción",
+    "medio": "Zenodo",
+    "fecha": "2026-10",
+    "url": "https://doi.org/10.5281/zenodo.23429161",
+    "doi": "10.5281/zenodo.23429161"
+  },
+  {
+    "id": "transcripcion-local",
+    "tipo": "academico",
+    "titulo": "Transcripción local y sin conexión de clases grabadas: privacidad por diseño con ffmpeg y faster-whisper en docencia universitaria",
+    "tituloCorto": "Transcripción sin conexión",
+    "medio": "Zenodo",
+    "fecha": "2026-10",
+    "url": "https://doi.org/10.5281/zenodo.23432027",
+    "doi": "10.5281/zenodo.23432027"
+  },
+  {
+    "id": "moodle-escritura-segura",
+    "tipo": "academico",
+    "titulo": "Escritura segura sobre un Moodle institucional: simulación por defecto y confirmación explícita en herramientas docentes",
+    "tituloCorto": "Escritura segura en Moodle",
+    "medio": "Zenodo",
+    "fecha": "2026-10",
+    "url": "https://doi.org/10.5281/zenodo.23481348",
+    "doi": "10.5281/zenodo.23481348"
+  },
+  {
+    "id": "puerto-22-bedrock",
+    "tipo": "aws",
+    "titulo": "Un puerto 22 abierto al mundo, cerrado en segundos con Amazon Bedrock",
+    "tituloCorto": "Puerto 22, cerrado en segundos",
+    "medio": "AWS Builder Center",
+    "fecha": "2026-12",
+    "url": "https://builder.aws.com/content/3Mu7QyQufHLoaDTr5x0iLpy6zqa/un-puerto-22-abierto-al-mundo-cerrado-en-segundos-con-amazon-bedrock",
+    "temas": ["Seguridad", "EventBridge", "CloudTrail"]
+  },
+  {
+    "id": "devops-guardia-bedrock",
+    "tipo": "aws",
+    "titulo": "Un ingeniero DevOps de guardia con Amazon Bedrock que propone y no ejecuta",
+    "tituloCorto": "DevOps de guardia con Bedrock",
+    "medio": "AWS Builder Center",
+    "fecha": "2026-11",
+    "url": "https://builder.aws.com/content/3MXf8VwwtcjxqesCsI5Qk27grHV/un-ingeniero-devops-de-guardia-con-amazon-bedrock-que-propone-y-no-ejecuta",
+    "temas": ["AIOps", "Bedrock", "Terraform"]
+  },
+  {
+    "id": "agente-soporte-bedrock",
+    "tipo": "aws",
+    "titulo": "Más allá del chatbot: un agente de soporte con Bedrock Agents y RAG en S3 Vectors",
+    "tituloCorto": "Más allá del chatbot",
+    "medio": "AWS Builder Center",
+    "fecha": "2026-11",
+    "url": "https://builder.aws.com/content/3MXgnURzK6Qu8qhDugtGb8vYR5b/mas-alla-del-chatbot-un-agente-de-soporte-con-amazon-bedrock-agents-rag-en-s3-vectors-y-cloudformation",
+    "temas": ["Agentes", "RAG", "CloudFormation"]
+  },
+  {
+    "id": "cuota-auditorio-haiku",
+    "tipo": "aws",
+    "titulo": "Una cuota de 10 por minuto para todo un auditorio: Claude Haiku con respaldo en Nova Lite",
+    "tituloCorto": "Una cuota para un auditorio",
+    "medio": "AWS Builder Center",
+    "fecha": "2026-11",
+    "url": "https://builder.aws.com/content/3MYk9BwBrVLifqvb80IMn0igxYx/una-cuota-de-10-por-minuto-para-todo-un-auditorio-claude-haiku-en-amazon-bedrock-con-respaldo-en-nova-lite",
+    "temas": ["Bedrock", "Lambda", "DynamoDB"]
+  }
+]
