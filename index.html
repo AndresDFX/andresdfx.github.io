@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="css/sitio.css?v=20261206b">
+<link rel="stylesheet" href="css/sitio.css?v=20261206c">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -35,7 +35,7 @@
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#productos">Productos</a>
       <a href="#tecnologias">Tecnologías</a>
-      <a href="#comunidad">Comunidad</a>
+      <a href="#comunidad">Charlas</a>
       <a href="#articulos">Artículos</a>
       <a class="menu__hablemos" href="#contacto">Hablemos</a>
     </nav>
@@ -161,7 +161,7 @@
         </div>
         <ul class="cifras">
           <li><strong>+5</strong><span>años construyendo software</span></li>
-          <li><strong>11</strong><span>charlas y talleres</span></li>
+          <li><strong>12</strong><span>charlas y talleres</span></li>
           <li><strong>8</strong><span>artículos publicados</span></li>
           <li><strong>2</strong><span>certificaciones de AWS</span></li>
         </ul>
@@ -179,7 +179,7 @@
         <ol class="recorrido" id="recorrido">
           <li><span class="recorrido__anio">2019</span><div><h4>Los cimientos</h4><p>Tecnólogo en análisis y desarrollo de sistemas de información.</p></div></li>
           <li><span class="recorrido__anio">2020</span><div><h4>De los datos a las aplicaciones</h4><p>Pipelines de analítica, servicios back end y front end, y pruebas automatizadas.</p></div></li>
-          <li><span class="recorrido__anio">2023</span><div><h4>La primera charla</h4><p>Desde entonces, once charlas y talleres en comunidades de tecnología.</p></div></li>
+          <li><span class="recorrido__anio">2023</span><div><h4>La primera charla</h4><p>Desde entonces, doce charlas y talleres en comunidades de tecnología.</p></div></li>
           <li><span class="recorrido__anio">2024</span><div><h4>Ingeniero, y al otro lado del tablero</h4><p>Me gradué de ingeniero de sistemas y empecé a enseñar.</p></div></li>
           <li><span class="recorrido__anio">2025</span><div><h4>Tres países, una nube</h4><p>Software en la nube para equipos de Colombia, Chile y Estados Unidos.</p></div></li>
           <li><span class="recorrido__anio">2026</span><div><h4>Arquitecto en AWS</h4><p>Certificado como arquitecto de soluciones. Hoy hago infraestructura como código y despliegues en la nube.</p></div></li>
@@ -299,34 +299,39 @@
   <section class="seccion" id="comunidad">
     <div class="contenedor">
       <header class="seccion__cabeza revela">
-        <p class="sobre"><span class="lambda" aria-hidden="true"></span>Comunidad</p>
-        <h2>Comparto lo que aprendo.</h2>
-        <p class="bajada">Charlas y talleres, con su código.</p>
+        <p class="sobre"><span class="lambda" aria-hidden="true"></span>Charlas</p>
+        <h2>Charlas y talleres.</h2>
+        <p class="bajada">Comparto lo que aprendo, con su código.</p>
       </header>
 
       <div class="comunidad">
-        <div class="revela">
-          <h3 class="subtitulo">Artículos en AWS Builder Center</h3>
-          <ul class="articulos">
-            <li><a href="https://builder.aws.com/content/3Mu7QyQufHLoaDTr5x0iLpy6zqa/un-puerto-22-abierto-al-mundo-cerrado-en-segundos-con-amazon-bedrock" target="_blank" rel="noopener"><span class="articulo__tema">Seguridad · EventBridge · CloudTrail</span><strong>Un puerto 22 abierto al mundo, cerrado en segundos con Amazon Bedrock</strong><span class="articulo__pie">Diciembre de 2026 <span aria-hidden="true">↗</span></span></a></li>
-            <li><a href="https://builder.aws.com/content/3MXf8VwwtcjxqesCsI5Qk27grHV/un-ingeniero-devops-de-guardia-con-amazon-bedrock-que-propone-y-no-ejecuta" target="_blank" rel="noopener"><span class="articulo__tema">AIOps · Bedrock · Terraform</span><strong>Un ingeniero DevOps de guardia con Amazon Bedrock que propone y no ejecuta</strong><span class="articulo__pie">Noviembre de 2026 <span aria-hidden="true">↗</span></span></a></li>
-            <li><a href="https://builder.aws.com/content/3MXgnURzK6Qu8qhDugtGb8vYR5b/mas-alla-del-chatbot-un-agente-de-soporte-con-amazon-bedrock-agents-rag-en-s3-vectors-y-cloudformation" target="_blank" rel="noopener"><span class="articulo__tema">Agentes · RAG · CloudFormation</span><strong>Más allá del chatbot: un agente de soporte con Bedrock Agents y RAG en S3 Vectors</strong><span class="articulo__pie">Noviembre de 2026 <span aria-hidden="true">↗</span></span></a></li>
-            <li><a href="https://builder.aws.com/content/3MYk9BwBrVLifqvb80IMn0igxYx/una-cuota-de-10-por-minuto-para-todo-un-auditorio-claude-haiku-en-amazon-bedrock-con-respaldo-en-nova-lite" target="_blank" rel="noopener"><span class="articulo__tema">Bedrock · Lambda · DynamoDB</span><strong>Una cuota de 10 por minuto para todo un auditorio: Claude Haiku con respaldo en Nova Lite</strong><span class="articulo__pie">Noviembre de 2026 <span aria-hidden="true">↗</span></span></a></li>
-          </ul>
-        </div>
 
         <div class="revela">
-          <h3 class="subtitulo">Charlas y talleres</h3>
+          <ul class="charlas-destacadas">
+            <li class="charla revela">
+              <picture><source type="image/webp" srcset="img/charlas/devfest-cali-2026.webp 1x, img/charlas/devfest-cali-2026@2x.webp 2x"><img src="img/charlas/devfest-cali-2026.jpg" alt="Afiche de la previa del DevFest Cali 2026 con la charla Gemini 4 y la carrera de los agentes" width="480" height="600" loading="lazy" decoding="async"></picture>
+              <div class="charla__texto"><span class="charlas__anio">2026</span><strong>Gemini 4 y la carrera de los agentes</strong><span>DevFest Cali · charla de apertura</span></div>
+            </li>
+            <li class="charla revela">
+              <picture><source type="image/webp" srcset="img/charlas/aws-bolivia-2026.webp 1x, img/charlas/aws-bolivia-2026@2x.webp 2x"><img src="img/charlas/aws-bolivia-2026.jpg" alt="Banner de speaker del AWS Community Day Bolivia 2026" width="480" height="480" loading="lazy" decoding="async"></picture>
+              <div class="charla__texto"><span class="charlas__anio">2026</span><strong>Auto-remediación de seguridad con Amazon Bedrock</strong><span>AWS Community Day Bolivia · Santa Cruz de la Sierra</span><a class="charla__codigo" href="https://github.com/AndresDFX/centinela-auto-remediacion" target="_blank" rel="noopener" aria-label="Código del taller de auto-remediación">Código <span aria-hidden="true">↗</span></a></div>
+            </li>
+            <li class="charla revela">
+              <picture><source type="image/webp" srcset="img/charlas/aws-student-bogota-2026.webp 1x, img/charlas/aws-student-bogota-2026@2x.webp 2x"><img src="img/charlas/aws-student-bogota-2026.jpg" alt="Banner de speaker del AWS Student Community Day Colombia 2026" width="480" height="480" loading="lazy" decoding="async"></picture>
+              <div class="charla__texto"><span class="charlas__anio">2026</span><strong>Más allá del chatbot: agentes autónomos con Bedrock</strong><span>AWS Community Day Colombia y AWS Student Community Day · Bogotá</span><a class="charla__codigo" href="https://github.com/AndresDFX/bedrock-agents-workshop" target="_blank" rel="noopener" aria-label="Código del taller de agentes autónomos">Código <span aria-hidden="true">↗</span></a></div>
+            </li>
+            <li class="charla revela">
+              <picture><source type="image/webp" srcset="img/charlas/usb-cali-2026.webp 1x, img/charlas/usb-cali-2026@2x.webp 2x"><img src="img/charlas/usb-cali-2026.jpg" alt="Afiche del evento El software está en la Sanbue, Universidad de San Buenaventura" width="480" height="727" loading="lazy" decoding="async"></picture>
+              <div class="charla__texto"><span class="charlas__anio">2026</span><strong>¿Qué rol tech eres? Demo en vivo con Amazon Bedrock</strong><span>Universidad de San Buenaventura · Cali</span><a class="charla__codigo" href="https://github.com/AndresDFX/rol-tech-bedrock" target="_blank" rel="noopener" aria-label="Código de la demo ¿Qué rol tech eres?">Código <span aria-hidden="true">↗</span></a></div>
+            </li>
+          </ul>
           <ol class="charlas">
-            <li><span class="charlas__anio">2026</span><div><strong>Gemini 4 y la carrera de los agentes</strong><span>DevFest Cali · charla de apertura</span></div></li>
+            <li><span class="charlas__anio">2026</span><div><strong>II Encuentro Internacional de Juventudes</strong><span>Neiva, Huila · noviembre</span></div></li>
             <li><span class="charlas__anio">2026</span><div><strong>AIOps en la práctica: tu propio ingeniero DevOps con Bedrock y Terraform</strong><span>DevOpsDays Bogotá</span></div><a href="https://github.com/AndresDFX/aiops-guardia-bedrock" target="_blank" rel="noopener" aria-label="Código del taller AIOps en la práctica">Código <span aria-hidden="true">↗</span></a></li>
-            <li><span class="charlas__anio">2026</span><div><strong>Auto-remediación de seguridad con Amazon Bedrock</strong><span>AWS Community Day Bolivia · Santa Cruz de la Sierra</span></div><a href="https://github.com/AndresDFX/centinela-auto-remediacion" target="_blank" rel="noopener" aria-label="Código del taller de auto-remediación">Código <span aria-hidden="true">↗</span></a></li>
-            <li><span class="charlas__anio">2026</span><div><strong>Más allá del chatbot: agentes autónomos con Bedrock</strong><span>AWS Community Day Colombia y AWS Student Community Day · Bogotá</span></div><a href="https://github.com/AndresDFX/bedrock-agents-workshop" target="_blank" rel="noopener" aria-label="Código del taller de agentes autónomos">Código <span aria-hidden="true">↗</span></a></li>
           </ol>
           <details class="charlas__mas">
-            <summary>Ver las otras siete</summary>
+            <summary>Ver las otras seis</summary>
             <ol class="charlas">
-              <li><span class="charlas__anio">2026</span><div><strong>¿Qué rol tech eres? Demo en vivo con Amazon Bedrock</strong><span>Universidad de San Buenaventura · Cali</span></div><a href="https://github.com/AndresDFX/rol-tech-bedrock" target="_blank" rel="noopener" aria-label="Código de la demo ¿Qué rol tech eres?">Código <span aria-hidden="true">↗</span></a></li>
               <li><span class="charlas__anio">2026</span><div><strong>Construye tu API de GenAI con Amazon Bedrock y Terraform</strong><span>AWS User Group Valle del Cauca</span></div><a href="https://github.com/AndresDFX/bedrock-qa-workshop" target="_blank" rel="noopener" aria-label="Código del taller de la API de GenAI">Código <span aria-hidden="true">↗</span></a></li>
               <li><span class="charlas__anio">2026</span><div><strong>Observabilidad full-stack con Grafana</strong><span>Cloud Native Cali</span></div><a href="https://github.com/AndresDFX/observabilidad-fullstack-grafana" target="_blank" rel="noopener" aria-label="Código del taller de observabilidad">Código <span aria-hidden="true">↗</span></a></li>
               <li><span class="charlas__anio">2025</span><div><strong>Tu entorno AWS local con Terraform y LocalStack</strong><span>AWS User Group Valle del Cauca</span></div></li>
@@ -345,14 +350,18 @@
     <div class="contenedor">
       <header class="seccion__cabeza revela">
         <p class="sobre"><span class="lambda" aria-hidden="true"></span>Artículos</p>
-        <h2>Investigación publicada.</h2>
-        <p class="bajada">Docencia con tecnología, en acceso abierto.</p>
+        <h2>Lo que escribo.</h2>
+        <p class="bajada">Investigación con DOI y guías técnicas en AWS.</p>
       </header>
       <ul class="publicaciones">
-        <li class="revela"><a href="https://doi.org/10.32388/z2uxxt" target="_blank" rel="noopener"><span class="articulo__tema">Qeios · Agosto de 2026</span><strong lang="en">An Ungraded Survey Can Gate a 32.8% Assignment: Template Dates, Completion Restrictions and Audit Blind Spots in Seven Moodle Course Instances</strong><span class="publicacion__doi">DOI 10.32388/z2uxxt <span aria-hidden="true">↗</span></span></a></li>
-        <li class="revela"><a href="https://doi.org/10.5281/zenodo.23429161" target="_blank" rel="noopener"><span class="articulo__tema">Zenodo · Octubre de 2026</span><strong>Aprendizaje automático supervisado para la predicción temprana de deserción académica en educación superior colombiana: protocolo reproducible para una evaluación comparativa sobre un conjunto de datos sintético</strong><span class="publicacion__doi">DOI 10.5281/zenodo.23429161 <span aria-hidden="true">↗</span></span></a></li>
-        <li class="revela"><a href="https://doi.org/10.5281/zenodo.23432027" target="_blank" rel="noopener"><span class="articulo__tema">Zenodo · Octubre de 2026</span><strong>Transcripción local y sin conexión de clases grabadas: privacidad por diseño con ffmpeg y faster-whisper en docencia universitaria</strong><span class="publicacion__doi">DOI 10.5281/zenodo.23432027 <span aria-hidden="true">↗</span></span></a></li>
-        <li class="revela"><a href="https://doi.org/10.5281/zenodo.23481348" target="_blank" rel="noopener"><span class="articulo__tema">Zenodo · Octubre de 2026</span><strong>Escritura segura sobre un Moodle institucional: simulación por defecto y confirmación explícita en herramientas docentes</strong><span class="publicacion__doi">DOI 10.5281/zenodo.23481348 <span aria-hidden="true">↗</span></span></a></li>
+        <li class="revela"><a href="https://doi.org/10.32388/z2uxxt" target="_blank" rel="noopener"><span class="etiqueta">Académico · DOI</span><span class="articulo__tema">Qeios · Agosto de 2026</span><strong lang="en">An Ungraded Survey Can Gate a 32.8% Assignment: Template Dates, Completion Restrictions and Audit Blind Spots in Seven Moodle Course Instances</strong><span class="publicacion__doi">DOI 10.32388/z2uxxt <span aria-hidden="true">↗</span></span></a></li>
+        <li class="revela"><a href="https://doi.org/10.5281/zenodo.23429161" target="_blank" rel="noopener"><span class="etiqueta">Académico · DOI</span><span class="articulo__tema">Zenodo · Octubre de 2026</span><strong>Aprendizaje automático supervisado para la predicción temprana de deserción académica en educación superior colombiana: protocolo reproducible para una evaluación comparativa sobre un conjunto de datos sintético</strong><span class="publicacion__doi">DOI 10.5281/zenodo.23429161 <span aria-hidden="true">↗</span></span></a></li>
+        <li class="revela"><a href="https://doi.org/10.5281/zenodo.23432027" target="_blank" rel="noopener"><span class="etiqueta">Académico · DOI</span><span class="articulo__tema">Zenodo · Octubre de 2026</span><strong>Transcripción local y sin conexión de clases grabadas: privacidad por diseño con ffmpeg y faster-whisper en docencia universitaria</strong><span class="publicacion__doi">DOI 10.5281/zenodo.23432027 <span aria-hidden="true">↗</span></span></a></li>
+        <li class="revela"><a href="https://doi.org/10.5281/zenodo.23481348" target="_blank" rel="noopener"><span class="etiqueta">Académico · DOI</span><span class="articulo__tema">Zenodo · Octubre de 2026</span><strong>Escritura segura sobre un Moodle institucional: simulación por defecto y confirmación explícita en herramientas docentes</strong><span class="publicacion__doi">DOI 10.5281/zenodo.23481348 <span aria-hidden="true">↗</span></span></a></li>
+        <li class="revela"><a href="https://builder.aws.com/content/3Mu7QyQufHLoaDTr5x0iLpy6zqa/un-puerto-22-abierto-al-mundo-cerrado-en-segundos-con-amazon-bedrock" target="_blank" rel="noopener"><span class="etiqueta etiqueta--aws">AWS Builder Center</span><span class="articulo__tema">Seguridad · EventBridge · CloudTrail · Diciembre de 2026</span><strong>Un puerto 22 abierto al mundo, cerrado en segundos con Amazon Bedrock</strong><span class="publicacion__doi">Leer en builder.aws.com <span aria-hidden="true">↗</span></span></a></li>
+        <li class="revela"><a href="https://builder.aws.com/content/3MXf8VwwtcjxqesCsI5Qk27grHV/un-ingeniero-devops-de-guardia-con-amazon-bedrock-que-propone-y-no-ejecuta" target="_blank" rel="noopener"><span class="etiqueta etiqueta--aws">AWS Builder Center</span><span class="articulo__tema">AIOps · Bedrock · Terraform · Noviembre de 2026</span><strong>Un ingeniero DevOps de guardia con Amazon Bedrock que propone y no ejecuta</strong><span class="publicacion__doi">Leer en builder.aws.com <span aria-hidden="true">↗</span></span></a></li>
+        <li class="revela"><a href="https://builder.aws.com/content/3MXgnURzK6Qu8qhDugtGb8vYR5b/mas-alla-del-chatbot-un-agente-de-soporte-con-amazon-bedrock-agents-rag-en-s3-vectors-y-cloudformation" target="_blank" rel="noopener"><span class="etiqueta etiqueta--aws">AWS Builder Center</span><span class="articulo__tema">Agentes · RAG · CloudFormation · Noviembre de 2026</span><strong>Más allá del chatbot: un agente de soporte con Bedrock Agents y RAG en S3 Vectors</strong><span class="publicacion__doi">Leer en builder.aws.com <span aria-hidden="true">↗</span></span></a></li>
+        <li class="revela"><a href="https://builder.aws.com/content/3MYk9BwBrVLifqvb80IMn0igxYx/una-cuota-de-10-por-minuto-para-todo-un-auditorio-claude-haiku-en-amazon-bedrock-con-respaldo-en-nova-lite" target="_blank" rel="noopener"><span class="etiqueta etiqueta--aws">AWS Builder Center</span><span class="articulo__tema">Bedrock · Lambda · DynamoDB · Noviembre de 2026</span><strong>Una cuota de 10 por minuto para todo un auditorio: Claude Haiku con respaldo en Nova Lite</strong><span class="publicacion__doi">Leer en builder.aws.com <span aria-hidden="true">↗</span></span></a></li>
       </ul>
     </div>
   </section>
@@ -391,6 +400,6 @@
   </div>
 </footer>
 
-<script src="js/sitio.js?v=20261206b"></script>
+<script src="js/sitio.js?v=20261206c"></script>
 </body>
 </html>
