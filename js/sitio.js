@@ -1000,16 +1000,26 @@
       for (const h of hitos) h.classList.toggle("pasado", h.getBoundingClientRect().top + CENTRO <= meta);
     };
     const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } };
+    // Los hitos también cambian de alto o de lugar sin que cambie la ventana: el inglés, la fuente
+    // que termina de cargar, la columna que se estira al alto de las tarjetas. Sin volver a medir,
+    // la línea se quedaba corta antes del último punto.
+    const vigilar = (f) => {
+      if (!("ResizeObserver" in window)) return;
+      const ro = new ResizeObserver(f);
+      ro.observe(recorrido); hitos.forEach((h) => ro.observe(h));
+    };
     if (quieto) {
       const fijar = () => recorrido.style.setProperty("--alto-linea", `${hitos[hitos.length - 1].offsetTop}px`);
       recorrido.style.setProperty("--lleno", "1");
       hitos.forEach((h) => h.classList.add("pasado"));
       fijar();
       addEventListener("resize", fijar);
+      vigilar(fijar);
     } else {
       addEventListener("scroll", pedir, { passive: true });
       addEventListener("resize", pedir);
       medir();
+      vigilar(pedir);
     }
   }
 })();

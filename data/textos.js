@@ -230,8 +230,10 @@ window.TEXTOS = {
     ", arquitecto de soluciones en AWS, con +5 años de experiencia y +30 certificaciones. Lo que construyo para mí lo puedo construir para tu negocio.": ", an AWS solutions architect with 5+ years of experience and 30+ certifications. What I build for myself, I can build for your business.",
     "Uno contesta tu WhatsApp con tu estilo; otro convierte tu idea en una página en un minuto.": "One answers your WhatsApp in your own style; another turns your idea into a web page in a minute.",
     "Conócelos": "Meet them",
-    "Ingeniero de sistemas y arquitecto de soluciones en la nube. Llevo ideas a producción con IA: diseño la arquitectura, construyo el software y lo dejo funcionando. Además enseño en la universidad y curso una maestría en IA.": "Systems engineer and cloud solutions architect. I take ideas to production with AI: I design the architecture, build the software and leave it up and running. I also teach at university and I'm pursuing a master's degree in AI.",
-    "Desde entonces, +16 charlas y talleres en comunidades de tecnología.": "Since then, 16+ talks and workshops in tech communities.",
-    "Certificado como arquitecto de soluciones; estudio una maestría en IA y construyo mis propios productos.": "Certified as a solutions architect; I'm studying for a master's in AI and building my own products.",
+    // Sobre mí de la propuesta: los títulos de los hitos y los textos que no cambian ya están arriba.
+    "Ayudo a empresas y equipos a llevar sus ideas a producción con IA: diseño la arquitectura, construyo el software y lo dejo funcionando.": "I help companies and teams take their ideas to production with AI: I design the architecture, build the software and leave it running.",
+    "Empecé a compartir lo que aprendo en comunidades de tecnología.": "I started sharing what I learn in tech communities.",
+    "Me gradué de ingeniero de sistemas y empecé a enseñar en la universidad.": "I graduated as a systems engineer and started teaching at university.",
+    "Certificado como arquitecto de soluciones. Infraestructura como código y despliegues en la nube.": "Certified as a solutions architect. Infrastructure as code and cloud deployments.",
   },
 };

@@ -486,6 +486,18 @@ html:not(.js) .leyenda__pausa { display: none; }
 .recorrido p { margin: 3px 0 0; color: var(--suave); font-size: .93rem; line-height: 1.5; }
 .recorrido__hoy .recorrido__anio { color: var(--acento); }
 
+/* Columnas parejas (la usa /propuesta/): en escritorio la columna del texto se estira al alto de la
+   foto con las tarjetas, y el recorrido reparte lo que sobra entre sus hitos, de modo que el último
+   termina al ras de la última fila de tarjetas. Si el texto es el más alto no sobra nada y todo queda
+   como siempre. En flex los márgenes no se juntan: el último párrafo va sin el suyo, que si no se
+   sumaría al de «Mi recorrido». Apilado (celular y tableta) no aplica. */
+@media (min-width: 861px) {
+  .sobre-mi--parejo .sobre-mi__texto { align-self: stretch; display: flex; flex-direction: column; }
+  .sobre-mi--parejo .sobre-mi__texto > div > p:last-child { margin-bottom: 0; }
+  .sobre-mi--parejo .recorrido { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-between; }
+  .sobre-mi--parejo .recorrido li:last-child { padding-bottom: 0; }
+}
+
 @media (max-width: 860px) {
   /* En el celular: primero quién soy, después la foto y al final el recorrido. */
   .sobre-mi { grid-template-columns: 1fr; gap: 28px; }
