@@ -21,9 +21,6 @@ window.TEXTOS = {
     "Idioma": "Language",
     "Ver en español": "View in Spanish",
     "Ver en inglés": "View in English",
-    "Tema oscuro": "Dark theme",
-    "Usar el tema claro": "Switch to light theme",
-    "Usar el tema oscuro": "Switch to dark theme",
 
     // Inicio
     "Arquitecto de IA · Cali, Colombia": "AI Architect · Cali, Colombia",
@@ -71,7 +68,7 @@ window.TEXTOS = {
     "años construyendo software": "years building software",
     "charlas y talleres": "talks and workshops",
     "artículos publicados": "published articles",
-    "certificaciones de AWS": "AWS certifications",
+    "certificaciones": "certifications",
     "De la idea al producto, con IA.": "From idea to product, with AI.",
     "Soy ingeniero de sistemas y arquitecto de soluciones en la nube. Ayudo a empresas y equipos a llevar sus ideas a producción con IA: diseño la arquitectura, construyo el software y lo dejo funcionando.": "I'm a systems engineer and cloud solutions architect. I help companies and teams take their ideas to production with AI: I design the architecture, build the software and leave it running.",
     "En la universidad formo a quienes van a construir la tecnología que viene, y curso una maestría en IA. Lo que aprendo lo pruebo en mis propios productos con IA.": "At university I teach the people who will build the next wave of technology, and I'm pursuing a master's degree in AI. What I learn, I put to the test in my own AI products.",
@@ -222,5 +219,19 @@ window.TEXTOS = {
     "Encuéntrame en": "Find me on",
     "Redes y perfiles": "Social profiles",
     "Julian Castaño · Hecha a mano en Cali.": "Julian Castaño · Handmade in Cali.",
+
+    // Vista previa de la propuesta (/propuesta/)
+    "Vista previa · Julian Castaño": "Preview · Julian Castaño",
+    "Vista previa de la propuesta": "Proposal preview",
+    "Ver la versión actual": "See the current version",
+    "Siete productos con IA funcionando.": "Seven AI products up and running.",
+    "Los hice yo.": "I built them.",
+    "Soy": "I'm",
+    ", arquitecto de soluciones en AWS, con +5 años de experiencia y +30 certificaciones. Lo que construyo para mí lo puedo construir para tu negocio.": ", an AWS solutions architect with 5+ years of experience and 30+ certifications. What I build for myself, I can build for your business.",
+    "Uno contesta tu WhatsApp con tu estilo; otro convierte tu idea en una página en un minuto.": "One answers your WhatsApp in your own style; another turns your idea into a web page in a minute.",
+    "Conócelos": "Meet them",
+    "Ingeniero de sistemas y arquitecto de soluciones en la nube. Llevo ideas a producción con IA: diseño la arquitectura, construyo el software y lo dejo funcionando. Además enseño en la universidad y curso una maestría en IA.": "Systems engineer and cloud solutions architect. I take ideas to production with AI: I design the architecture, build the software and leave it up and running. I also teach at university and I'm pursuing a master's degree in AI.",
+    "Desde entonces, +16 charlas y talleres en comunidades de tecnología.": "Since then, 16+ talks and workshops in tech communities.",
+    "Certificado como arquitecto de soluciones; estudio una maestría en IA y construyo mis propios productos.": "Certified as a solutions architect; I'm studying for a master's in AI and building my own products.",
   },
 };

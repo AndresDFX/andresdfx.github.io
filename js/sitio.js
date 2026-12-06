@@ -35,6 +35,32 @@
     addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarMenu(); });
   }
 
+  // Menú: en la portada se resalta solo la sección que se está leyendo. Las subpáginas ya marcan
+  // la suya en el HTML, y ahí no se agrega otra. «Hablemos» es una llamada, no una sección.
+  // En el héroe, en una sección sin enlace o fuera de ellas, ninguna.
+  const enMenu = menu && !menu.querySelector('[aria-current="page"]') ? [...menu.querySelectorAll('a[href^="#"]:not(.menu__hablemos)')]
+    .map((a) => [a, document.getElementById(decodeURIComponent(a.hash.slice(1)))])
+    .filter(([, s]) => s) : [];
+  if (enMenu.length) {
+    let marcado = null, pendiente = false;
+    const espiar = () => {
+      pendiente = false;
+      const linea = (cabecera ? cabecera.offsetHeight : 0) + innerHeight * 0.3;
+      let actual = null;
+      for (const [a, s] of enMenu) {
+        const r = s.getBoundingClientRect();
+        if (r.top <= linea && r.bottom > linea) actual = a;
+      }
+      if (actual === marcado) return;
+      if (marcado) marcado.removeAttribute("aria-current");
+      if (actual) actual.setAttribute("aria-current", "location");
+      marcado = actual;
+    };
+    addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(espiar); } }, { passive: true });
+    addEventListener("resize", espiar);
+    espiar();
+  }
+
   // Las fichas de tecnologías entran una tras otra.
   document.querySelectorAll(".grupo li").forEach((li) => {
     li.style.setProperty("--i", String([...li.parentElement.children].indexOf(li)));
@@ -616,7 +642,7 @@
   // El número de artículos de la portada sale de los mismos datos que el estante.
   const cuentaArticulos = document.getElementById("cuenta-articulos");
   if (cuentaArticulos && "fetch" in window) {
-    fetch("data/articulos.json").then((r) => r.json()).then((d) => { if (Array.isArray(d) && d.length) cuentaArticulos.textContent = String(d.length); }).catch(() => {});
+    fetch(cuentaArticulos.dataset.fuente || "data/articulos.json").then((r) => r.json()).then((d) => { if (Array.isArray(d) && d.length) cuentaArticulos.textContent = String(d.length); }).catch(() => {});
   }
 
   // «Lo que escribo»: el estante. Cada artículo es el lomo de un libro; los datos salen de

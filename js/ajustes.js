@@ -1,15 +1,14 @@
-/* Idioma (español / inglés) y tema (oscuro / claro).
+/* Idioma (español / inglés). El sitio va solo en modo oscuro.
    El HTML está en español. Traducir no guarda estado: cada texto se busca en el diccionario
    (data/textos.js) hacia el idioma pedido, y si ya está en el otro idioma se busca al revés.
-   Así sirve también para lo que sitio.js escribe después. El idioma y el tema iniciales los
-   fija el script del <head> (antes de pintar), y aquí se aplican y se cambian. */
+   Así sirve también para lo que sitio.js escribe después. El idioma inicial lo fija el script
+   del <head> (antes de pintar), y aquí se aplica y se cambia. */
 (() => {
   const raiz = document.documentElement;
   const EN = (window.TEXTOS && window.TEXTOS.en) || {};
   const ES = {};
   for (const k in EN) ES[EN[k]] = k;
   const ATRIBUTOS = ["aria-label", "aria-roledescription", "alt", "title", "data-tipo", "data-texto", "content"];
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let idioma = raiz.lang === "en" ? "en" : "es";
   const tabla = () => (idioma === "en" ? EN : ES);
@@ -71,12 +70,6 @@
 
   const pintarControles = () => {
     document.querySelectorAll("[data-idioma]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.idioma === idioma)));
-    const boton = document.getElementById("tema");
-    if (boton) {
-      const claro = raiz.dataset.tema === "claro";
-      boton.setAttribute("aria-pressed", String(claro));
-      boton.setAttribute("aria-label", T(claro ? "Usar el tema oscuro" : "Usar el tema claro"));
-    }
     const og = document.querySelector('meta[property="og:locale"]');
     if (og) og.setAttribute("content", idioma === "en" ? "en_US" : "es_CO");
   };
@@ -103,46 +96,9 @@
     raiz.classList.remove("i18n-espera");
   };
 
-  // Los logos que en el oscuro se aclararon tienen su versión para fondo claro.
-  const CLARO = /\/(aws|agentes|bedrock|cicd|pgvector|rag|electron|react|portada-[a-z0-9-]+?)(-claro)?\.svg$/;
-  const logos = () => {
-    const claro = raiz.dataset.tema === "claro";
-    document.querySelectorAll("img").forEach((img) => {
-      for (const at of ["src", "data-src"]) {
-        const src = img.getAttribute(at) || "";
-        if (!CLARO.test(src)) continue;
-        const quiere = claro ? src.replace(/(-claro)?\.svg$/, "-claro.svg") : src.replace(/-claro\.svg$/, ".svg");
-        if (quiere !== src) img.setAttribute(at, quiere);
-      }
-    });
-  };
-
-  const ponerTema = (tema, guardar = true) => {
-    if (!quieto && guardar) {
-      raiz.classList.add("tema-cambia");
-      clearTimeout(ponerTema.reloj);
-      ponerTema.reloj = setTimeout(() => raiz.classList.remove("tema-cambia"), 420);
-    }
-    raiz.dataset.tema = tema;
-    const color = document.querySelector('meta[name="theme-color"]');
-    if (color) color.setAttribute("content", tema === "claro" ? "#f7f6fb" : "#090a12");
-    if (guardar) { try { localStorage.setItem("tema", tema); } catch { /* sin almacenamiento */ } }
-    logos();
-    pintarControles();
-  };
-
   window.i18n = { T, get idioma() { return idioma; }, traducir };
 
   document.querySelectorAll("[data-idioma]").forEach((b) => b.addEventListener("click", () => ponerIdioma(b.dataset.idioma)));
-  const botonTema = document.getElementById("tema");
-  if (botonTema) botonTema.addEventListener("click", () => ponerTema(raiz.dataset.tema === "claro" ? "oscuro" : "claro"));
-
-  // Si la persona no eligió tema, se sigue al sistema en vivo.
-  const sistema = matchMedia("(prefers-color-scheme: light)");
-  const elegido = () => { try { return localStorage.getItem("tema"); } catch { return null; } };
-  sistema.addEventListener("change", (e) => { if (!elegido()) ponerTema(e.matches ? "claro" : "oscuro", false); });
-
-  ponerTema(raiz.dataset.tema === "claro" ? "claro" : "oscuro", false);
   const pedido = new URLSearchParams(location.search).get("lang");
   ponerIdioma(idioma, { guardar: pedido === "en" || pedido === "es", url: pedido === "en" || pedido === "es" });
 })();
