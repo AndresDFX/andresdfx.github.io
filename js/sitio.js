@@ -61,11 +61,6 @@
     espiar();
   }
 
-  // Las fichas de tecnologías entran una tras otra.
-  document.querySelectorAll(".grupo li").forEach((li) => {
-    li.style.setProperty("--i", String([...li.parentElement.children].indexOf(li)));
-  });
-
   // Productos: la tarjeta se voltea al pasar el mouse, al tocarla o con Enter/Espacio en su
   // botón, y vuelve al salir el mouse o el foco, o al tocar fuera. Con movimiento reducido
   // el CSS cambia el giro por un fundido. Las dos caras están siempre en el DOM.
@@ -661,7 +656,7 @@
     const lista = datos.filter((d) => d && d.id && d.titulo && d.url && d.tipo && /^\d{4}-\d{2}/.test(d.fecha || ""));
     if (!lista.length) return;
     const TIPO = {
-      academico: { chip: "Académico · DOI", largo: "Artículo académico", sello: "DOI" },
+      academico: { chip: "Académico", largo: "Artículo académico", sello: "DOI" },
       aws: { chip: "AWS Builder Center", largo: "Guía técnica", sello: "AWS" },
     };
     const tipoBase = (d) => TIPO[d.tipo] || { chip: d.tipo, largo: d.tipo, sello: "" };
@@ -905,7 +900,14 @@
       const n = visibles().length;
       cuenta.textContent = n === libros.length ? T("{n} publicados", { n }) : T("{n} de {N} publicados", { n, N: libros.length });
     };
+    // Un clic rápido sobre otro filtro primero asienta la animación anterior (un solo reloj).
+    let relojSalida = 0;
+    const asentar = () => {
+      clearTimeout(relojSalida);
+      libros.forEach((l) => { l.li.hidden = !l.visible; l.li.classList.remove("saliendo", "entrando"); l.li.style.cssText = ""; });
+    };
     const filtrar = () => {
+      asentar();
       chips.forEach((b) => b.setAttribute("aria-pressed", String(estado[b.dataset.grupo] === b.dataset.valor)));
       cerrar();
       const pasa = (d) => (!estado.tipo || d.tipo === estado.tipo) && (!estado.anio || d.fecha.startsWith(estado.anio));
@@ -949,7 +951,7 @@
           entran.forEach((l) => l.li.classList.remove("entrando"));
           salen.forEach((l) => l.li.classList.add("saliendo"));
         });
-        setTimeout(() => salen.forEach(limpiarSalida), 420);
+        relojSalida = setTimeout(() => salen.forEach(limpiarSalida), 420);
       }
       // El foco móvil (tabindex) siempre en un libro visible.
       const vis = visibles();
@@ -980,6 +982,62 @@
       }, { threshold: 0.35 });
       io.observe(ol);
     }
+  }
+
+  // «Con qué construyo»: el muro se enciende por grupo. Si nadie lo toca, recorre los grupos solo
+  // cada 3 s; el primer clic, toque, tecla, foco o mouse encima lo detiene para siempre. Sin
+  // movimiento: ni recorrido ni escalonado. El recorrido no se anuncia; lo que elige la persona, sí.
+  const muro = document.getElementById("muro");
+  if (muro) {
+    const chipsMuro = [...muro.querySelectorAll(".muro__grupos .filtro")];
+    chipsMuro.forEach((b) => { b.dataset.es = b.textContent.trim(); });
+    const items = [...muro.querySelectorAll(".muro__logos li")];
+    const estadoMuro = muro.querySelector(".muro__estado");
+    const RONDA = ["nube", "ia", "devops", "codigo", "datos", "todos"];
+    let grupo = "", vivo = !quieto, reloj = 0, aLaVista = true;
+    const cuantos = (g) => (g === "todos" ? items.length : items.filter((li) => li.dataset.grupo === g).length);
+    const contar = () => {
+      const b = chipsMuro.find((c) => c.dataset.grupo === grupo);
+      estadoMuro.textContent = !grupo ? T("{n} tecnologías", { n: items.length })
+        : grupo === "todos" ? T("Todos los grupos: {n} tecnologías", { n: items.length })
+        : T("{g}: {n} tecnologías", { g: T(b.dataset.es), n: cuantos(grupo) });
+    };
+    const encender = (g, anunciar) => {
+      grupo = g;
+      estadoMuro.setAttribute("aria-live", anunciar ? "polite" : "off");
+      muro.dataset.grupo = g || "";
+      muro.classList.toggle("muro--todo", g === "todos");
+      items.forEach((li) => li.classList.toggle("encendido", g === "todos" || li.dataset.grupo === g));
+      chipsMuro.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.grupo === g)));
+      contar();
+    };
+    const programar = () => {
+      clearTimeout(reloj);
+      if (!vivo || document.hidden || !aLaVista) return;
+      reloj = setTimeout(() => {
+        encender(RONDA[(RONDA.indexOf(grupo) + 1) % RONDA.length], false);
+        programar();
+      }, grupo ? 3000 : 1200);
+    };
+    const parar = () => { if (vivo) { vivo = false; clearTimeout(reloj); } };
+    chipsMuro.forEach((c) => c.addEventListener("click", () => { parar(); encender(grupo === c.dataset.grupo ? "" : c.dataset.grupo, true); }));
+    muro.addEventListener("keydown", (e) => {
+      const i = chipsMuro.indexOf(document.activeElement);
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (i < 0 || !d) return;
+      e.preventDefault();
+      chipsMuro[(i + d + chipsMuro.length) % chipsMuro.length].focus();
+    });
+    muro.addEventListener("pointerdown", parar);
+    muro.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") parar(); });
+    muro.addEventListener("focusin", parar);
+    addEventListener("keydown", parar);
+    document.addEventListener("visibilitychange", programar);
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { aLaVista = e.isIntersecting; programar(); }).observe(muro);
+    document.addEventListener("idioma", contar);
+    muro.classList.add("listo");
+    encender("", false);
+    programar();
   }
 
   // El recorrido se llena a medida que se baja.

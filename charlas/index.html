@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../css/sitio.css?v=20261206o">
+<link rel="stylesheet" href="../css/sitio.css?v=20261206p">
 <script>
 (function(){var d=document.documentElement,q=null;d.classList.add("js");
 try{q=new URLSearchParams(location.search).get("lang")}catch(e){}
@@ -47,9 +47,9 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
       <a href="./" aria-current="page">Charlas</a>
       <a href="../articulos/">Artículos</a>
       <a href="../tecnologias/">Tecnologías</a>
-      <a class="menu__hablemos" href="#contacto">Hablemos</a>
+      <a class="menu__hablemos" href="../#contacto">Hablemos</a>
     </nav>
-    <a class="boton boton--lima boton--chico cabecera__hablemos" href="#contacto">Hablemos</a>
+    <a class="boton boton--lima boton--chico cabecera__hablemos" href="../#contacto">Hablemos</a>
     <div class="ajustes">
       <div class="idioma" role="group" aria-label="Idioma">
         <button type="button" data-idioma="es" lang="es" aria-pressed="true" aria-label="Ver en español">ES</button>
@@ -67,7 +67,6 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
     <div class="contenedor">
       <nav class="migas revela" aria-label="Ruta"><a href="../">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Charlas y talleres</span></nav>
       <header class="seccion__cabeza revela">
-        <p class="sobre"><span class="lambda" aria-hidden="true"></span>Comunidad</p>
         <h1>Charlas y talleres</h1>
         <p class="bajada">En comunidades de tecnología y universidades, en persona y en línea.</p>
       </header>
@@ -244,42 +243,14 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
     </div>
   </section>
 
-  <!-- CONTACTO -->
-  <section class="contacto" id="contacto">
-    <div class="contenedor">
-      <div class="contacto__caja revela">
-        <p class="sobre"><span class="lambda" aria-hidden="true"></span>Hablemos</p>
-        <h2>¿Tienes un proyecto en mente?</h2>
-        <p>Hago desarrollo a la medida, formación y mentoría para equipos. Y si tienes una idea, mírala hecha en un minuto en <a href="https://maqueta-lab.pages.dev" target="_blank" rel="noopener">Maqueta</a>.</p>
-        <div class="contacto__acciones">
-          <a class="boton boton--lima" href="https://wa.me/573146541619?text=Hola%20Julian%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20hablar%20contigo." target="_blank" rel="noopener">Escribir por WhatsApp <span aria-hidden="true">→</span></a>
-        </div>
-        <h3 class="redes__titulo" id="redes-titulo">Encuéntrame en</h3>
-        <ul class="redes" aria-labelledby="redes-titulo">
-          <li><a class="red" href="https://github.com/AndresDFX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a></li>
-          <li><a class="red" href="https://builder.aws.com/community/@juliancastano" target="_blank" rel="noopener"><svg class="red__trazo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><span>AWS Builder Center</span></a></li>
-          <li><a class="red" href="https://www.linkedin.com/in/andresdfx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a></li>
-          <li><a class="red" href="https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0002515954" target="_blank" rel="noopener"><svg class="red__trazo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.5 1.8-2.3 3.2-2.3s2.6.8 3.2 2.3M14.5 10h4M14.5 13.5h3"/></svg><span>CvLAC</span></a></li>
-        </ul>
-      </div>
-    </div>
-  </section>
 </main>
 
-<footer class="pie">
-  <div class="contenedor pie__fila">
-    <a class="marca" href="#top" aria-label="Julian Castaño, volver al inicio"><img src="../img/logo.svg" alt="" width="32" height="32"><span>Julian Castaño</span></a>
-    <ul class="pie__redes" aria-label="Redes y perfiles">
-      <li><a class="pie__red" href="https://github.com/AndresDFX" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
-      <li><a class="pie__red" href="https://www.linkedin.com/in/andresdfx" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
-      <li><a class="pie__red" href="https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0002515954" target="_blank" rel="noopener" aria-label="CvLAC"><svg class="red__trazo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.5 1.8-2.3 3.2-2.3s2.6.8 3.2 2.3M14.5 10h4M14.5 13.5h3"/></svg></a></li>
-    </ul>
-    <p>© <span id="anio">2026</span> Julian Castaño · Hecha a mano en Cali.</p>
-  </div>
+<footer class="pie pie--mini">
+  <div class="contenedor"><p>© <span id="anio">2026</span> Julian Castaño · Hecha a mano en Cali.</p></div>
 </footer>
 
-<script src="../data/textos.js?v=20261206o"></script>
-<script src="../js/ajustes.js?v=20261206o"></script>
-<script src="../js/sitio.js?v=20261206o"></script>
+<script src="../data/textos.js?v=20261206p"></script>
+<script src="../js/ajustes.js?v=20261206p"></script>
+<script src="../js/sitio.js?v=20261206p"></script>
 </body>
 </html>

@@ -997,3 +997,89 @@ a.cifra__caja:hover .v-linea { stroke-dashoffset: 34; }
 }
 .bocadito:hover, .bocadito:focus-visible { border-color: rgba(139, 123, 255, .65); }
 .bocadito__ir { color: var(--acento); font-weight: 600; white-space: nowrap; }
+
+/* ── Subpáginas: caben en una pantalla, sin desplazarse ──────
+   Encabezado + contenido + un pie de una línea. El contenido toma el alto que sobra (dvh). */
+.estante__hueco[hidden] { display: none; }  /* sin esto, el display:flex del hueco le gana a hidden */
+.subpagina { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.subpagina main { flex: 1 0 auto; display: flex; flex-direction: column; }
+.subpagina .subpagina__seccion { flex: 1 0 auto; display: flex; flex-direction: column; padding-block: clamp(6px, 2dvh, 26px) clamp(10px, 2.2dvh, 24px); }
+.subpagina__seccion > .contenedor { flex: 1 0 auto; display: flex; flex-direction: column; }
+.subpagina .migas { margin-bottom: 0; font-size: .85rem; }
+.subpagina .migas a { min-height: 32px; }
+.subpagina .seccion__cabeza { max-width: none; margin-bottom: clamp(10px, 2.4dvh, 26px); }
+.subpagina__seccion h1 { margin: 0 0 4px; font-size: clamp(1.7rem, 1.6vw + 1.15rem, 2.6rem); }
+.subpagina .bajada { font-size: clamp(.9rem, .25vw + .84rem, 1.02rem); }
+.pie--mini { padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+.pie--mini p { font-size: .8rem; text-align: center; }
+
+/* Charlas: en escritorio el afiche lo manda el alto; el texto y los controles van al lado. */
+.subpagina .comunidad { flex: 1 0 auto; display: flex; flex-direction: column; }
+@media (min-width: 861px) {
+  .subpagina .carrusel {
+    flex: 1 1 0; min-height: 340px; max-width: none; container-type: size;
+    --lado: clamp(260px, 24cqw, 330px); --hueco: 28px;
+    --ancho: min(100cqw - var(--lado) - var(--hueco), 100cqh * 16 / 9);
+  }
+  .subpagina .carrusel.listo .diapo { display: grid; grid-template-columns: var(--ancho) var(--lado); column-gap: var(--hueco); align-items: start; }
+  .subpagina .carrusel.listo .diapo__pie { padding-top: 2px; }
+  .subpagina .carrusel.listo .diapo__titulo { font-size: clamp(1.05rem, .9vw + .6rem, 1.3rem); }
+  .subpagina .carrusel__flechas { right: auto; width: var(--ancho); }
+  .subpagina .carrusel.listo .carrusel__controles {
+    position: absolute; left: calc(var(--ancho) + var(--hueco)); top: calc(var(--ancho) * 9 / 16); width: var(--lado);
+    margin: 0; translate: 0 -100%; align-items: flex-end;
+  }
+}
+
+/* Artículos: el estante se acomoda al alto que queda. */
+.subpagina .estante { flex: 1 0 auto; display: flex; flex-direction: column; }
+.subpagina .estante__libros { --libro-alto: clamp(160px, calc(100dvh - 440px), 280px); --fila: calc(var(--libro-alto) + 56px); margin-block: auto; }
+@media (max-width: 640px) { .subpagina .estante__libros { --libro-alto: clamp(160px, calc(100dvh - 480px), 250px); --fila: calc(var(--libro-alto) + 50px); } }
+
+/* Tecnologías: el muro que se enciende por grupo. */
+.subpagina .muro { flex: 1 0 auto; display: flex; flex-direction: column; }
+.muro__barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: clamp(10px, 2dvh, 18px); }
+.muro__grupos { display: flex; flex-wrap: wrap; gap: 8px; }
+.muro__estado { margin: 0; color: var(--suave); font-size: .92rem; }
+html:not(.js) .muro__barra { display: none; }
+.muro__logos {
+  --logo: clamp(28px, 6dvh, 58px);
+  flex: 1 0 auto; list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); align-content: center; gap: clamp(6px, 1.2dvh, 12px);
+}
+.muro__logos li {
+  display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.1dvh, 10px); padding: clamp(8px, 2.6dvh, 28px) 4px;
+  border-radius: 14px; background: var(--tarjeta); border: 1px solid var(--linea); text-align: center;
+  transition: border-color .4s, background-color .4s;
+}
+.muro__logos img {
+  width: calc(var(--logo) * var(--lw)); height: calc(var(--logo) * var(--lh)); max-width: 100%;
+  margin-block: calc(var(--logo) * (1 - var(--lh)) / 2);
+  transition: filter .45s, opacity .45s, transform .45s;
+}
+.muro__logos span { font-size: clamp(.74rem, .3vw + .6rem, .86rem); line-height: 1.2; color: var(--suave); transition: color .4s; }
+/* En reposo, atenuados; al encender un grupo, el resto se atenúa más. */
+.muro.listo li img { filter: grayscale(1) brightness(1.3); opacity: .5; }
+.muro.listo[data-grupo]:not([data-grupo=""]) li:not(.encendido) img { opacity: .18; }
+.muro.listo[data-grupo]:not([data-grupo=""]) li:not(.encendido) span { color: var(--tenue); }
+.muro.listo li.encendido { border-color: rgba(139, 123, 255, .5); background: #181b3a; transition-delay: calc(var(--orden) * 90ms); }
+.muro.listo li.encendido img { filter: none; opacity: 1; transform: scale(1.06); transition-delay: calc(var(--orden) * 90ms); }
+.muro.listo li.encendido span { color: var(--tinta); transition-delay: calc(var(--orden) * 90ms); }
+.muro.listo.muro--todo li.encendido, .muro.listo.muro--todo li.encendido img, .muro.listo.muro--todo li.encendido span { transition-delay: calc(var(--n) * 28ms); }
+@media (hover: hover) { .muro.listo li:hover img { filter: none; opacity: 1; transition-delay: 0s; } }
+@media (max-width: 1000px) { .muro__logos { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .muro__logos { --logo: clamp(20px, 2.9dvh, 30px); grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .muro__logos li { gap: 4px; padding: clamp(4px, .8dvh, 9px) 2px; border-radius: 10px; }
+  .muro__logos span { font-size: .64rem; line-height: 1.15; }
+  .muro__barra { margin-bottom: 8px; }
+  .muro__estado { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .muro__grupos { gap: 6px; }
+  .muro__grupos .filtro { min-height: 36px; padding: 0 9px; font-size: .8rem; }
+  .muro__grupos { gap: 4px; }
+  .muro__estado { font-size: .82rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .muro__logos li, .muro__logos img, .muro__logos span { transition: none !important; }
+  .muro.listo li.encendido img { transform: none; }
+}

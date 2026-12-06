@@ -13,7 +13,7 @@ import pathlib
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
          "septiembre", "octubre", "noviembre", "diciembre"]
-TIPOS = {"academico": "Académico · DOI", "aws": "AWS Builder Center"}
+TIPOS = {"academico": "Académico", "aws": "AWS Builder Center"}
 INICIO, FIN = "<!-- articulos:lista -->", "<!-- /articulos:lista -->"
 
 
