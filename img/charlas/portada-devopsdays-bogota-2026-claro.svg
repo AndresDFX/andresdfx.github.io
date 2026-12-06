@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="AIOps en la práctica: tu propio ingeniero DevOps con Bedrock y Terraform">
+<defs><radialGradient id="g" cx="78%" cy="45%" r="60%"><stop offset="0" stop-color="#e4defc"/><stop offset="1" stop-color="#f7f6fb"/></radialGradient>
+<linearGradient id="v" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b8adff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient>
+<pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#9a93c9" opacity=".35"/></pattern></defs>
+<rect width="960" height="540" fill="url(#g)"/><rect x="560" width="400" height="540" fill="url(#p)"/>
+<rect x="1" y="1" width="958" height="538" fill="none" stroke="#d6d1ec" stroke-width="2"/>
+<g transform="translate(64 52) scale(.9)"><rect width="64" height="64" rx="16" fill="#0d0f1f"/><path d="M45 19.5A17 17 0 1 0 45 44.5" fill="none" stroke="url(#v)" stroke-width="6" stroke-linecap="round"/><path d="M35 26v11a6 6 0 0 1-11 3.3" fill="none" stroke="#eef0fa" stroke-width="5.5" stroke-linecap="round"/><circle cx="35" cy="17.5" r="3.6" fill="#c8f150"/></g>
+<text x="134" y="92" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="600" fill="#14152b">Julian Castaño</text>
+<text x="896" y="92" text-anchor="end" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="15" letter-spacing="2" font-weight="600" fill="#464a6b">PORTADA DE ANDRESDFX.GITHUB.IO</text>
+<text x="64" y="170" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="20" letter-spacing="2.5" font-weight="700" fill="#4f35cf">DEVOPSDAYS BOGOTÁ · 2026</text>
+<text font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#14152b" letter-spacing="-1"><tspan x="64" y="228">AIOps en la práctica:</tspan><tspan x="64" y="274">tu propio ingeniero</tspan><tspan x="64" y="320">DevOps con Bedrock y</tspan><tspan x="64" y="366">Terraform</tspan></text>
+<g transform="translate(790 300) scale(.85)"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+<path stroke="#9a93c9" d="M0-92l80 46v92L0 92l-80-46v-92z"/><path stroke="#9a93c9" opacity=".45" d="M0-56l48 28v56L0 56l-48-28v-56z"/>
+<circle cx="0" cy="0" r="12" fill="#4f7a00" stroke="none"/><path stroke="#4f7a00" d="M0 0L0-56M0 0l48 28M0 0l-48 28"/>
+<circle cx="0" cy="-56" r="7" fill="#f7f6fb" stroke="#4f7a00"/><circle cx="48" cy="28" r="7" fill="#f7f6fb" stroke="#4f7a00"/><circle cx="-48" cy="28" r="7" fill="#f7f6fb" stroke="#4f7a00"/></g></g>
+<text x="64" y="488" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#464a6b">Charla · DevOpsDays Bogotá · 2026</text>
+</svg>

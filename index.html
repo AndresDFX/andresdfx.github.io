@@ -2,6 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>
+(function(){var m={charlas:"charlas/",comunidad:"charlas/",articulos:"articulos/",escritos:"articulos/",tecnologias:"tecnologias/"};
+function ir(){var h=location.hash.slice(1);if(m[h])location.replace(m[h]+location.search)}ir();addEventListener("hashchange",ir)})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Julian Castaño · Arquitecto de IA</title>
 <meta name="description" content="Julian Castaño, arquitecto de IA en Cali, Colombia: nube y DevOps, IA aplicada, docencia y productos propios como Maqueta y Doble.">
@@ -21,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="css/sitio.css?v=20261206j">
+<link rel="stylesheet" href="css/sitio.css?v=20261206k">
 <script>
 (function(){var d=document.documentElement,q=null,t=null;d.classList.add("js");
 try{q=new URLSearchParams(location.search).get("lang")}catch(e){}
@@ -43,9 +47,11 @@ d.setAttribute("data-tema",t);if(t==="claro"){var m=document.querySelector('meta
       <span>Julian Castaño</span>
     </a>
     <nav class="menu" id="menu" aria-label="Secciones">
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#productos">Productos</a>
-      <a href="#comunidad">Comunidad</a>
+      <a href="#sobre-mi" aria-current="page">Sobre mí</a>
+      <a href="#productos" aria-current="page">Productos</a>
+      <a href="charlas/">Charlas</a>
+      <a href="articulos/">Artículos</a>
+      <a href="tecnologias/">Tecnologías</a>
       <a class="menu__hablemos" href="#contacto">Hablemos</a>
     </nav>
     <a class="boton boton--lima boton--chico cabecera__hablemos" href="#contacto">Hablemos</a>
@@ -179,10 +185,22 @@ d.setAttribute("data-tema",t);if(t==="claro"){var m=document.querySelector('meta
           <span class="retrato__lugar">Cali, Colombia</span>
         </div>
         <ul class="cifras">
-          <li><strong>+5</strong><span>años construyendo software</span></li>
-          <li class="cifra-charlas"><a href="#charlas" id="cifra-charlas"><strong>16</strong><span class="marco16 cifra-charlas__marco" aria-hidden="true"></span><span>charlas y talleres <span class="cifra-charlas__ir" aria-hidden="true">→</span></span></a></li>
-          <li><strong>8</strong><span>artículos publicados</span></li>
-          <li><strong>2</strong><span>certificaciones de AWS</span></li>
+          <li class="cifra revela" style="--i:0"><a class="cifra__caja" href="tecnologias/">
+            <span class="cifra__vista cifra__vista--codigo" aria-hidden="true"><svg viewBox="0 0 160 90"><rect class="v-panel" x="18" y="14" width="124" height="62" rx="9"/><circle class="v-punto" cx="30" cy="25" r="2.6"/><circle class="v-punto" cx="39" cy="25" r="2.6"/><circle class="v-punto" cx="48" cy="25" r="2.6"/><path class="v-trazo" d="M44 44l-9 8 9 8M66 40l-8 24M80 44l9 8-9 8"/><path class="v-linea" d="M100 42h30M100 51h22M100 60h26"/></svg></span>
+            <strong class="cifra__num" data-cuenta="5" data-antes="+">+5</strong>
+            <span class="cifra__texto">años construyendo software <span class="cifra__ir" aria-hidden="true">→</span></span></a></li>
+          <li class="cifra cifra-charlas revela" style="--i:1"><a class="cifra__caja" href="charlas/" id="cifra-charlas">
+            <span class="cifra__vista marco16 cifra-charlas__marco" data-banners="cun-encuentro-ingenieria-2026,juventudes-neiva-2026,usb-cali-2026,devfest-cali-2026,ucc-pasto-2026,aws-argentina-2026,aws-data-mosquera-2026,aws-bolivia-2026,aws-student-bogota-2026" data-ruta="img/charlas/" aria-hidden="true"></span>
+            <strong class="cifra__num" data-cuenta="16">16</strong>
+            <span class="cifra__texto">charlas y talleres <span class="cifra__ir" aria-hidden="true">→</span></span></a></li>
+          <li class="cifra revela" style="--i:2"><a class="cifra__caja" href="articulos/">
+            <span class="cifra__vista cifra__vista--libros" aria-hidden="true"><svg viewBox="0 0 160 90"><rect class="v-tabla" x="22" y="74" width="116" height="5" rx="2"/><rect class="v-libro-a" x="40" y="60" width="80" height="13" rx="3"/><rect class="v-libro-b" x="34" y="46" width="88" height="13" rx="3"/><rect class="v-libro-a2" x="44" y="32" width="74" height="13" rx="3"/><rect class="v-libro-b2" x="38" y="18" width="70" height="13" rx="3"/><path class="v-lomo" d="M48 60v13M42 46v13M52 32v13M46 18v13"/></svg></span>
+            <strong class="cifra__num" data-cuenta="8">8</strong>
+            <span class="cifra__texto">artículos publicados <span class="cifra__ir" aria-hidden="true">→</span></span></a></li>
+          <li class="cifra revela" style="--i:3"><div class="cifra__caja">
+            <span class="cifra__vista cifra__vista--insignias" aria-hidden="true"><svg viewBox="0 0 160 90"><g class="v-insignia v-insignia--1"><path d="M62 14l22 12v26L62 64 40 52V26z"/><path class="v-check" d="M53 39l6 6 11-12"/></g><g class="v-insignia v-insignia--2"><path d="M98 26l22 12v26L98 76 76 64V38z"/><path class="v-check" d="M89 51l6 6 11-12"/></g></svg></span>
+            <strong class="cifra__num" data-cuenta="2">2</strong>
+            <span class="cifra__texto">certificaciones de AWS</span></div></li>
         </ul>
       </div>
 
@@ -207,34 +225,6 @@ d.setAttribute("data-tema",t);if(t==="claro"){var m=document.querySelector('meta
       </div>
     </div>
   
-    <div class="contenedor tecno" id="tecnologias">
-      <header class="tecno__cabeza revela">
-        <h3>Con qué construyo</h3>
-        <p class="bajada">Las herramientas con las que llevo una idea a producción.</p>
-      </header>
-      <div class="tecnologias">
-        <section class="grupo revela" aria-labelledby="g-nube">
-          <h4 id="g-nube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/></svg>Nube</h4>
-          <ul class="logos"><li tabindex="0" style="--i:0"><img src="img/logos/aws.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>AWS</span></li><li tabindex="0" style="--i:1"><img src="img/logos/googlecloud.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Google Cloud</span></li><li tabindex="0" style="--i:2"><img src="img/logos/azure.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Azure</span></li><li tabindex="0" style="--i:3"><img src="img/logos/cloudflare.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Cloudflare</span></li><li tabindex="0" style="--i:4"><img src="img/logos/oracle.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Oracle Cloud</span></li></ul>
-        </section>
-        <section class="grupo revela" aria-labelledby="g-ia">
-          <h4 id="g-ia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 10h4v4h-4z"/></svg>IA</h4>
-          <ul class="logos"><li tabindex="0" class="logo--concepto" style="--i:0"><img src="img/logos/bedrock.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Amazon Bedrock</span></li><li tabindex="0" style="--i:1"><img src="img/logos/claude.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Claude</span></li><li tabindex="0" style="--i:2"><img src="img/logos/gemini.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Gemini</span></li><li tabindex="0" class="logo--concepto" style="--i:3"><img src="img/logos/agentes.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Agentes</span></li><li tabindex="0" class="logo--concepto" style="--i:4"><img src="img/logos/rag.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>RAG</span></li><li tabindex="0" class="logo--concepto" style="--i:5"><img src="img/logos/pgvector.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>pgvector</span></li></ul>
-        </section>
-        <section class="grupo revela" aria-labelledby="g-devops">
-          <h4 id="g-devops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.3-7 9.5C8 19.3 5 15.4 5 11V6z"/><path d="M9 12l2 2 4-4"/></svg>DevOps</h4>
-          <ul class="logos"><li tabindex="0" style="--i:0"><img src="img/logos/terraform.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Terraform</span></li><li tabindex="0" style="--i:1"><img src="img/logos/docker.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Docker</span></li><li tabindex="0" style="--i:2"><img src="img/logos/kubernetes.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Kubernetes</span></li><li tabindex="0" class="logo--concepto" style="--i:3"><img src="img/logos/cicd.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>CI/CD</span></li><li tabindex="0" style="--i:4"><img src="img/logos/githubactions.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>GitHub Actions</span></li><li tabindex="0" style="--i:5"><img src="img/logos/grafana.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Grafana</span></li></ul>
-        </section>
-        <section class="grupo revela" aria-labelledby="g-codigo">
-          <h4 id="g-codigo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Código</h4>
-          <ul class="logos"><li tabindex="0" style="--i:0"><img src="img/logos/python.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Python</span></li><li tabindex="0" style="--i:1"><img src="img/logos/typescript.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>TypeScript</span></li><li tabindex="0" style="--i:2"><img src="img/logos/nodejs.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Node.js</span></li><li tabindex="0" style="--i:3"><img src="img/logos/dotnet.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>.NET</span></li><li tabindex="0" style="--i:4"><img src="img/logos/react.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>React</span></li><li tabindex="0" style="--i:5"><img src="img/logos/vue.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>Vue</span></li></ul>
-        </section>
-        <section class="grupo revela" aria-labelledby="g-datos">
-          <h4 id="g-datos"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>Datos</h4>
-          <ul class="logos"><li tabindex="0" style="--i:0"><img src="img/logos/postgresql.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>PostgreSQL</span></li><li tabindex="0" style="--i:1"><img src="img/logos/bigquery.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>BigQuery</span></li><li tabindex="0" style="--i:2"><img src="img/logos/dynamodb.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>DynamoDB</span></li><li tabindex="0" style="--i:3"><img src="img/logos/sqlite.svg" alt="" width="36" height="36" loading="lazy" decoding="async"><span>SQLite</span></li></ul>
-        </section>
-      </div>
-    </div>
   </section>
 
   <section class="seccion" id="productos">
@@ -365,157 +355,31 @@ d.setAttribute("data-tema",t);if(t==="claro"){var m=document.querySelector('meta
     </div>
   </section>
 
-  <!-- COMUNIDAD -->
-  <section class="seccion" id="comunidad">
+  <!-- COMUNIDAD: un acceso a cada subpágina -->
+  <section class="seccion" id="explora">
     <div class="contenedor">
       <header class="seccion__cabeza revela">
         <p class="sobre"><span class="lambda" aria-hidden="true"></span>Comunidad</p>
         <h2>Lo que comparto.</h2>
         <p class="bajada">Comparto lo que aprendo en comunidades y universidades.</p>
       </header>
-
-      <div class="sub" id="charlas">
-        <header class="sub__cabeza revela">
-          <h3>Charlas y talleres</h3>
-          <p>En comunidades de tecnología y universidades, en persona y en línea.</p>
-        </header>
-
-      <div class="comunidad">
-        <div class="carrusel revela" id="carrusel" role="region" aria-roledescription="carrusel" aria-label="Charlas con su afiche">
-          <div class="carrusel__escenario">
-            <div class="carrusel__ventana" tabindex="0">
-              <div class="carrusel__pista" id="carrusel-pista" aria-live="polite">
-                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="1 de 9">
-                  <div class="marco16 diapo__marco">
-                    <picture><source type="image/webp" srcset="img/charlas/cun-encuentro-ingenieria-2026.webp 1x, img/charlas/cun-encuentro-ingenieria-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/cun-encuentro-ingenieria-2026.jpg" alt="Pieza gráfica del V Encuentro de Ingeniería de la Semana de la Investigación CUN 2026" width="480" height="600" loading="lazy" decoding="async"></picture>
-                  </div>
-                  <div class="diapo__pie">
-                    <p class="diapo__meta">V Encuentro de Ingeniería, Semana de la Investigación CUN <span aria-hidden="true">·</span> En línea <span aria-hidden="true">·</span> <time datetime="2026-11-20">20 de noviembre de 2026</time></p>
-                    <h4 class="diapo__titulo">ExamLab: una plataforma de evaluación universitaria con calificación asistida por inteligencia artificial y decisión final del docente</h4>
-                  </div>
-                </div>
-                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="2 de 9">
-                  <div class="marco16 diapo__marco">
-                    <picture><source type="image/webp" srcset="img/charlas/juventudes-neiva-2026.webp 1x, img/charlas/juventudes-neiva-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/juventudes-neiva-2026.jpg" alt="Portada de la ponencia en el II Encuentro Internacional de Juventudes, Neiva" width="960" height="540" loading="lazy" decoding="async"></picture>
-                  </div>
-                  <div class="diapo__pie">
-                    <p class="diapo__meta">II Encuentro Internacional de Juventudes <span aria-hidden="true">·</span> Neiva <span aria-hidden="true">·</span> <time datetime="2026-11-12">12 de noviembre de 2026</time></p>
-                    <h4 class="diapo__titulo">Participar por elección o por requisito</h4>
-                  </div>
-                </div>
-                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="3 de 9">
-                  <div class="marco16 diapo__marco">
-                    <picture><source type="image/webp" srcset="img/charlas/usb-cali-2026.webp 1x, img/charlas/usb-cali-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/usb-cali-2026.jpg" alt="Afiche del evento El software está en la Sanbue, Universidad de San Buenaventura" width="480" height="727" loading="lazy" decoding="async"></picture>
-                  </div>
-                  <div class="diapo__pie">
-                    <p class="diapo__meta">El software está en la Sanbue, Universidad de San Buenaventura <span aria-hidden="true">·</span> Cali <span aria-hidden="true">·</span> <time datetime="2026-11-05">5 de noviembre de 2026</time></p>
-                    <h4 class="diapo__titulo">¿Qué rol tech eres? Demo en vivo con Amazon Bedrock</h4>
-                  </div>
-                </div>
-                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="4 de 9">
-                  <div class="marco16 diapo__marco">
-                    <picture><source type="image/webp" srcset="img/charlas/devfest-cali-2026.webp 1x, img/charlas/devfest-cali-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/devfest-cali-2026.jpg" alt="Afiche de la previa del DevFest Cali 2026 con la charla Gemini 4 y la carrera de los agentes" width="480" height="600" loading="lazy" decoding="async"></picture>
-                  </div>
-                  <div class="diapo__pie">
-                    <p class="diapo__meta">Previa del DevFest Cali, charla de apertura <span aria-hidden="true">·</span> En línea <span aria-hidden="true">·</span> <time datetime="2026-10-29">29 de octubre de 2026</time></p>
-                    <h4 class="diapo__titulo">Gemini 4 y la carrera de los agentes</h4>
-                  </div>
-                </div>
-                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="5 de 9">
-                  <div class="marco16 diapo__marco">
-                    <picture><source type="image/webp" srcset="img/charlas/ucc-pasto-2026.webp 1x, img/charlas/ucc-pasto-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/ucc-pasto-2026.jpg" alt="Afiche del IV Seminario de Ingeniería de Software de la Universidad Cooperativa de Colombia, campus Pasto" width="480" height="600" loading="lazy" decoding="async"></picture>
-                  </div>
-                  <div class="diapo__pie">
-                    <p class="diapo__meta">IV Seminario de Ingeniería de Software, Universidad Cooperativa de Colombia <span aria-hidden="true">·</span> Pasto <span aria-hidden="true">·</span> <time datetime="2026-10-27">27 de octubre de 2026</time></p>
-                    <h4 class="diapo__titulo">Gemini 4 y la carrera de los agentes</h4>
-                  </div>
-                </div>
-                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="6 de 9">
-                  <div class="marco16 diapo__marco">
-                    <picture><source type="image/webp" srcset="img/charlas/aws-argentina-2026.webp 1x, img/charlas/aws-argentina-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/aws-argentina-2026.jpg" alt="Banner de speaker del AWS Community Day Argentina 2026" width="480" height="480" loading="lazy" decoding="async"></picture>
-                  </div>
-                  <div class="diapo__pie">
-                    <p class="diapo__meta">AWS Community Day Argentina <span aria-hidden="true">·</span> Buenos Aires <span aria-hidden="true">·</span> <time datetime="2026-09-12">12 de septiembre de 2026</time></p>
-                    <h4 class="diapo__titulo">Auto-remediación de seguridad con Amazon Bedrock</h4>
-                  </div>
-                </div>
-                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="7 de 9">
-                  <div class="marco16 diapo__marco">
-                    <picture><source type="image/webp" srcset="img/charlas/aws-data-mosquera-2026.webp 1x, img/charlas/aws-data-mosquera-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/aws-data-mosquera-2026.jpg" alt="Banner de speaker del AWS Community Day Data e IA" width="480" height="547" loading="lazy" decoding="async"></picture>
-                  </div>
-                  <div class="diapo__pie">
-                    <p class="diapo__meta">AWS Community Day Data e IA <span aria-hidden="true">·</span> Mosquera <span aria-hidden="true">·</span> <time datetime="2026-09-05">5 de septiembre de 2026</time></p>
-                    <h4 class="diapo__titulo">Data Mesh en la práctica: cómo dejar de construir pantanos de datos</h4>
-                  </div>
-                </div>
-                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="8 de 9">
-                  <div class="marco16 diapo__marco">
-                    <picture><source type="image/webp" srcset="img/charlas/aws-bolivia-2026.webp 1x, img/charlas/aws-bolivia-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/aws-bolivia-2026.jpg" alt="Banner de speaker del AWS Community Day Bolivia 2026" width="480" height="480" loading="lazy" decoding="async"></picture>
-                  </div>
-                  <div class="diapo__pie">
-                    <p class="diapo__meta">AWS Community Day Bolivia <span aria-hidden="true">·</span> Santa Cruz de la Sierra <span aria-hidden="true">·</span> <time datetime="2026-08-29">29 de agosto de 2026</time></p>
-                    <h4 class="diapo__titulo">Auto-remediación de seguridad con Amazon Bedrock</h4>
-                  </div>
-                </div>
-                <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="9 de 9">
-                  <div class="marco16 diapo__marco">
-                    <picture><source type="image/webp" srcset="img/charlas/aws-student-bogota-2026.webp 1x, img/charlas/aws-student-bogota-2026@2x.webp 2x"><img class="marco16__img" src="img/charlas/aws-student-bogota-2026.jpg" alt="Banner de speaker del AWS Student Community Day Colombia 2026" width="480" height="480" loading="lazy" decoding="async"></picture>
-                  </div>
-                  <div class="diapo__pie">
-                    <p class="diapo__meta">AWS Student Community Day Colombia <span aria-hidden="true">·</span> Bogotá <span aria-hidden="true">·</span> <time datetime="2026-06-26">26 de junio de 2026</time></p>
-                    <h4 class="diapo__titulo">Más allá del chatbot: agentes autónomos con Bedrock</h4>
-                    <p class="diapo__nota">También en el AWS Community Day Colombia.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="carrusel__flechas">
-              <button class="carrusel__flecha carrusel__flecha--prev" type="button" aria-label="Charla anterior" aria-controls="carrusel-pista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-              <button class="carrusel__flecha carrusel__flecha--next" type="button" aria-label="Charla siguiente" aria-controls="carrusel-pista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            </div>
-          </div>
-          <div class="carrusel__controles">
-            <button class="carrusel__pausa" type="button" aria-label="Pausar el carrusel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
-            <div class="carrusel__puntos" role="group" aria-label="Elegir una charla"></div>
-          </div>
-        </div>
-
-        <div class="charlas-otras revela">
-          <h4 class="subtitulo">Otras charlas y talleres</h4>
-          <ul class="charlas-lista">
-            <li><span class="charlas__anio">2026</span><div><strong>AIOps en la práctica: tu propio ingeniero DevOps con Bedrock y Terraform</strong><span>DevOpsDays Bogotá</span></div></li>
-            <li><span class="charlas__anio">2026</span><div><strong>Construye tu API de GenAI con Amazon Bedrock y Terraform</strong><span>AWS User Group Valle del Cauca</span></div></li>
-            <li><span class="charlas__anio">2026</span><div><strong>Observabilidad full-stack con Grafana</strong><span>Cloud Native Cali</span></div></li>
-            <li><span class="charlas__anio">2025</span><div><strong>Tu entorno AWS local con Terraform y LocalStack</strong><span>AWS User Group Valle del Cauca</span></div></li>
-            <li><span class="charlas__anio">2025</span><div><strong>Coach del taller de programación web</strong><span>Rails Girls Cali y Django Girls Cali</span></div></li>
-            <li><span class="charlas__anio">2024</span><div><strong>Python para el monitoreo ambiental con imágenes satelitales</strong><span>PyDay Cali</span></div></li>
-            <li><span class="charlas__anio">2023</span><div><strong>El patrón de diseño Unit of Work</strong><span>DevFest Cali</span></div></li>
-          </ul>
-        </div>
-      </div>
-      </div>
-
-      <div class="sub" id="articulos"><span id="escritos" aria-hidden="true"></span>
-        <header class="sub__cabeza revela">
-          <h3>Lo que escribo.</h3>
-          <p>Investigación con DOI y guías técnicas en AWS.</p>
-        </header>
-      <div class="estante" id="estante" data-fuente="data/articulos.json?v=20261206j">
-      <!-- Lista sin JS: la escribe herramientas/articulos.py desde data/articulos.json. Con JS se vuelve el estante. -->
-      <!-- articulos:lista -->
-      <ul class="publicaciones">
-        <li><a href="https://doi.org/10.32388/z2uxxt" target="_blank" rel="noopener"><span class="etiqueta">Académico · DOI</span><span class="articulo__tema">Qeios · Agosto de 2026</span><strong lang="en">An Ungraded Survey Can Gate a 32.8% Assignment: Template Dates, Completion Restrictions and Audit Blind Spots in Seven Moodle Course Instances</strong><span class="publicacion__doi">DOI 10.32388/z2uxxt <span aria-hidden="true">↗</span></span></a></li>
-        <li><a href="https://doi.org/10.5281/zenodo.23429161" target="_blank" rel="noopener"><span class="etiqueta">Académico · DOI</span><span class="articulo__tema">Zenodo · Octubre de 2026</span><strong>Aprendizaje automático supervisado para la predicción temprana de deserción académica en educación superior colombiana: protocolo reproducible para una evaluación comparativa sobre un conjunto de datos sintético</strong><span class="publicacion__doi">DOI 10.5281/zenodo.23429161 <span aria-hidden="true">↗</span></span></a></li>
-        <li><a href="https://doi.org/10.5281/zenodo.23432027" target="_blank" rel="noopener"><span class="etiqueta">Académico · DOI</span><span class="articulo__tema">Zenodo · Octubre de 2026</span><strong>Transcripción local y sin conexión de clases grabadas: privacidad por diseño con ffmpeg y faster-whisper en docencia universitaria</strong><span class="publicacion__doi">DOI 10.5281/zenodo.23432027 <span aria-hidden="true">↗</span></span></a></li>
-        <li><a href="https://doi.org/10.5281/zenodo.23481348" target="_blank" rel="noopener"><span class="etiqueta">Académico · DOI</span><span class="articulo__tema">Zenodo · Octubre de 2026</span><strong>Escritura segura sobre un Moodle institucional: simulación por defecto y confirmación explícita en herramientas docentes</strong><span class="publicacion__doi">DOI 10.5281/zenodo.23481348 <span aria-hidden="true">↗</span></span></a></li>
-        <li><a href="https://builder.aws.com/content/3Mu7QyQufHLoaDTr5x0iLpy6zqa/un-puerto-22-abierto-al-mundo-cerrado-en-segundos-con-amazon-bedrock" target="_blank" rel="noopener"><span class="etiqueta etiqueta--aws">AWS Builder Center</span><span class="articulo__tema">Seguridad · EventBridge · CloudTrail · Diciembre de 2026</span><strong>Un puerto 22 abierto al mundo, cerrado en segundos con Amazon Bedrock</strong><span class="publicacion__doi">Leer en builder.aws.com <span aria-hidden="true">↗</span></span></a></li>
-        <li><a href="https://builder.aws.com/content/3MXf8VwwtcjxqesCsI5Qk27grHV/un-ingeniero-devops-de-guardia-con-amazon-bedrock-que-propone-y-no-ejecuta" target="_blank" rel="noopener"><span class="etiqueta etiqueta--aws">AWS Builder Center</span><span class="articulo__tema">AIOps · Bedrock · Terraform · Noviembre de 2026</span><strong>Un ingeniero DevOps de guardia con Amazon Bedrock que propone y no ejecuta</strong><span class="publicacion__doi">Leer en builder.aws.com <span aria-hidden="true">↗</span></span></a></li>
-        <li><a href="https://builder.aws.com/content/3MXgnURzK6Qu8qhDugtGb8vYR5b/mas-alla-del-chatbot-un-agente-de-soporte-con-amazon-bedrock-agents-rag-en-s3-vectors-y-cloudformation" target="_blank" rel="noopener"><span class="etiqueta etiqueta--aws">AWS Builder Center</span><span class="articulo__tema">Agentes · RAG · CloudFormation · Noviembre de 2026</span><strong>Más allá del chatbot: un agente de soporte con Bedrock Agents y RAG en S3 Vectors</strong><span class="publicacion__doi">Leer en builder.aws.com <span aria-hidden="true">↗</span></span></a></li>
-        <li><a href="https://builder.aws.com/content/3MYk9BwBrVLifqvb80IMn0igxYx/una-cuota-de-10-por-minuto-para-todo-un-auditorio-claude-haiku-en-amazon-bedrock-con-respaldo-en-nova-lite" target="_blank" rel="noopener"><span class="etiqueta etiqueta--aws">AWS Builder Center</span><span class="articulo__tema">Bedrock · Lambda · DynamoDB · Noviembre de 2026</span><strong>Una cuota de 10 por minuto para todo un auditorio: Claude Haiku con respaldo en Nova Lite</strong><span class="publicacion__doi">Leer en builder.aws.com <span aria-hidden="true">↗</span></span></a></li>
+      <ul class="accesos">
+        <li class="revela"><a class="acceso" href="charlas/">
+          <span class="acceso__vista marco16" data-banners="cun-encuentro-ingenieria-2026,juventudes-neiva-2026,usb-cali-2026,devfest-cali-2026,ucc-pasto-2026,aws-argentina-2026,aws-data-mosquera-2026,aws-bolivia-2026,aws-student-bogota-2026" data-ruta="img/charlas/" aria-hidden="true"></span>
+          <span class="acceso__cuerpo"><span class="acceso__cifra"><strong>16</strong> <span>charlas y talleres</span></span>
+          <span class="acceso__texto">En comunidades de tecnología y universidades, en persona y en línea.</span>
+          <span class="acceso__ir">Ver las charlas <span aria-hidden="true">→</span></span></span></a></li>
+        <li class="revela"><a class="acceso" href="articulos/">
+          <span class="acceso__vista acceso__lomos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="acceso__cuerpo"><span class="acceso__cifra"><strong id="cuenta-articulos">8</strong> <span>artículos publicados</span></span>
+          <span class="acceso__texto">Investigación con DOI y guías técnicas en AWS.</span>
+          <span class="acceso__ir">Ver los artículos <span aria-hidden="true">→</span></span></span></a></li>
+        <li class="revela"><a class="acceso" href="tecnologias/">
+          <span class="acceso__vista acceso__logos" aria-hidden="true"><img src="img/logos/aws.svg" alt="" width="34" height="34"><img src="img/logos/python.svg" alt="" width="34" height="34"><img src="img/logos/typescript.svg" alt="" width="34" height="34"><img src="img/logos/terraform.svg" alt="" width="34" height="34"><img src="img/logos/react.svg" alt="" width="34" height="34"><img src="img/logos/postgresql.svg" alt="" width="34" height="34"><img src="img/logos/docker.svg" alt="" width="34" height="34"><img src="img/logos/claude.svg" alt="" width="34" height="34"></span>
+          <span class="acceso__cuerpo"><span class="acceso__cifra"><strong>27</strong> <span>tecnologías</span></span>
+          <span class="acceso__texto">Las herramientas con las que llevo una idea a producción.</span>
+          <span class="acceso__ir">Ver las tecnologías <span aria-hidden="true">→</span></span></span></a></li>
       </ul>
-      <!-- /articulos:lista -->
-      </div>
-      </div>
     </div>
   </section>
 
@@ -553,8 +417,8 @@ d.setAttribute("data-tema",t);if(t==="claro"){var m=document.querySelector('meta
   </div>
 </footer>
 
-<script src="data/textos.js?v=20261206j"></script>
-<script src="js/ajustes.js?v=20261206j"></script>
-<script src="js/sitio.js?v=20261206j"></script>
+<script src="data/textos.js?v=20261206k"></script>
+<script src="js/ajustes.js?v=20261206k"></script>
+<script src="js/sitio.js?v=20261206k"></script>
 </body>
 </html>

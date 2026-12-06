@@ -1,4 +1,4 @@
-"""Escribe en index.html la lista simple de artículos (la que se ve sin JavaScript) a partir de
+"""Escribe en articulos/index.html la lista simple de artículos (la que se ve sin JavaScript) a partir de
 data/articulos.json, que es la única fuente. Con JavaScript, la página arma el estante con los
 mismos datos, así que agregar un artículo es agregar una entrada al JSON; este script solo pone al
 día la versión sin JS.
@@ -38,7 +38,7 @@ def item(d):
 
 def main():
     datos = json.loads((RAIZ / "data" / "articulos.json").read_text(encoding="utf-8"))
-    pagina = RAIZ / "index.html"
+    pagina = RAIZ / "articulos" / "index.html"
     texto = io.open(pagina, encoding="utf-8").read()
     a, b = texto.index(INICIO) + len(INICIO), texto.index(FIN)
     lista = "\n      <ul class=\"publicaciones\">\n" + "\n".join(item(d) for d in datos) + "\n      </ul>\n      "

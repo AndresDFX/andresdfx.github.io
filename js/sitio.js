@@ -520,15 +520,29 @@
 
   // «Sobre mí»: la cifra de charlas rota los mismos banners en pequeño. Un clic lleva al carrusel
   // y lo deja en esa misma charla.
-  const mini = document.getElementById("cifra-charlas");
-  if (mini && charlas) {
-    const marco = mini.querySelector(".cifra-charlas__marco");
+  // Fuera de la página de charlas no hay carrusel: los banners salen de data-banners.
+  const desdeAtributo = (el) => {
+    const ruta = el.dataset.ruta || "img/charlas/";
+    return (el.dataset.banners || "").split(",").filter(Boolean).map((n) => ({ webp: `${ruta}${n}.webp`, jpg: `${ruta}${n}.jpg` }));
+  };
+  // Llegar a la página de charlas con ?charla=N deja el carrusel en esa charla.
+  if (charlas) {
+    const n = Number(new URLSearchParams(location.search).get("charla"));
+    if (Number.isInteger(n) && n > 0 && n < charlas.N) charlas.ir(n);
+  }
+  const marcos = [...document.querySelectorAll("[data-banners]")];
+  for (const marco of marcos) {
+    const mini = marco.closest("a");
+    if (!mini) continue;
+    const fuentes = charlas ? charlas.fuentes : desdeAtributo(marco);
+    const N = fuentes.length;
+    if (!N) continue;
     const capas = [];
     let k = 0;
     let relojMini = 0, miniVista = false, miniEncima = false, miniFoco = false;
     const capa = (i) => {
       if (capas[i]) return capas[i];
-      const f = charlas.fuentes[i];
+      const f = fuentes[i];
       const c = document.createElement("span");
       c.className = "marco16__capa";
       const pic = document.createElement("picture");
@@ -551,19 +565,22 @@
     };
     const mostrar = (i) => {
       capa(i);
-      capa((i + 1) % charlas.N);
+      capa((i + 1) % N);
       capas.forEach((c, j) => c && c.classList.toggle("activa", j === i));
     };
     const programarMini = () => {
       clearTimeout(relojMini);
       if (quieto || !miniVista || miniEncima || miniFoco || document.hidden) return;
-      relojMini = setTimeout(() => { k = (k + 1) % charlas.N; mostrar(k); programarMini(); }, 3500);
+      relojMini = setTimeout(() => { k = (k + 1) % N; mostrar(k); programarMini(); }, 3500);
     };
     mini.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { miniEncima = true; programarMini(); } });
     mini.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { miniEncima = false; programarMini(); } });
     mini.addEventListener("focus", () => { miniFoco = true; programarMini(); });
     mini.addEventListener("blur", () => { miniFoco = false; programarMini(); });
-    mini.addEventListener("click", () => charlas.ir(k));
+    mini.addEventListener("click", (e) => {
+      if (charlas) { charlas.ir(k); return; }
+      if (k > 0 && !e.metaKey && !e.ctrlKey) { const u = new URL(mini.href); u.searchParams.set("charla", String(k)); mini.href = u.href; }
+    });
     document.addEventListener("visibilitychange", programarMini);
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([e]) => {
@@ -574,6 +591,32 @@
     } else {
       mostrar(k);
     }
+  }
+
+  // Las cifras de «Sobre mí» suben desde cero la primera vez que se ven.
+  const nums = [...document.querySelectorAll("[data-cuenta]")];
+  if (nums.length && !quieto && "IntersectionObserver" in window) {
+    const contar = (el) => {
+      const fin = Number(el.dataset.cuenta), antes = el.dataset.antes || "", t0 = performance.now(), dura = 1100;
+      const paso = (t) => {
+        const x = Math.min(1, (t - t0) / dura);
+        el.textContent = antes + Math.round(fin * (1 - (1 - x) ** 3));
+        if (x < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    };
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      setTimeout(() => contar(e.target), 120 + Number(getComputedStyle(e.target.closest(".cifra") || e.target).getPropertyValue("--i") || 0) * 90);
+    }), { threshold: 0.6 });
+    nums.forEach((el) => { el.textContent = (el.dataset.antes || "") + "0"; io.observe(el); });
+  }
+
+  // El número de artículos de la portada sale de los mismos datos que el estante.
+  const cuentaArticulos = document.getElementById("cuenta-articulos");
+  if (cuentaArticulos && "fetch" in window) {
+    fetch("data/articulos.json").then((r) => r.json()).then((d) => { if (Array.isArray(d) && d.length) cuentaArticulos.textContent = String(d.length); }).catch(() => {});
   }
 
   // «Lo que escribo»: el estante. Cada artículo es el lomo de un libro; los datos salen de

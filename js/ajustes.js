@@ -104,15 +104,16 @@
   };
 
   // Los logos que en el oscuro se aclararon tienen su versión para fondo claro.
-  const CLARO = /\/(aws|agentes|bedrock|cicd|pgvector|rag|electron|react)(-claro)?\.svg$/;
+  const CLARO = /\/(aws|agentes|bedrock|cicd|pgvector|rag|electron|react|portada-[a-z0-9-]+?)(-claro)?\.svg$/;
   const logos = () => {
     const claro = raiz.dataset.tema === "claro";
     document.querySelectorAll("img").forEach((img) => {
-      const src = img.getAttribute("src") || "";
-      const m = src.match(CLARO);
-      if (!m) return;
-      const quiere = claro ? src.replace(/(-claro)?\.svg$/, "-claro.svg") : src.replace(/-claro\.svg$/, ".svg");
-      if (quiere !== src) img.setAttribute("src", quiere);
+      for (const at of ["src", "data-src"]) {
+        const src = img.getAttribute(at) || "";
+        if (!CLARO.test(src)) continue;
+        const quiere = claro ? src.replace(/(-claro)?\.svg$/, "-claro.svg") : src.replace(/-claro\.svg$/, ".svg");
+        if (quiere !== src) img.setAttribute(at, quiere);
+      }
     });
   };
 
