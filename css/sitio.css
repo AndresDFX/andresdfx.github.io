@@ -1153,7 +1153,6 @@ html.portada { scroll-padding-top: var(--cab-alto); }
 .portada main > section {
   min-height: var(--pantalla); padding-block: var(--sec-pad);
   display: flex; flex-direction: column; justify-content: center;
-  scroll-margin-top: var(--cab-alto);
 }
 .portada main > section > .contenedor { flex: 0 0 auto; }
 .portada .contacto { min-height: calc(var(--pantalla) - var(--pie-alto)); }
