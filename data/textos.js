@@ -55,7 +55,7 @@ window.TEXTOS = {
     "Réplica: difusión a clientes": "Réplica: customer broadcasts",
     "ExamLab: educación": "ExamLab: education",
     "TransAI: copiloto para videollamadas": "TransAI: video call copilot",
-    "Arrienda+: arriendos": "Arrienda+: rentals",
+    "Arrienda+: inmobiliario": "Arrienda+: real estate",
     "Tu idea convertida en página web en un minuto, gratis.": "Your idea turned into a web page in a minute, for free.",
     "Tu WhatsApp responde con tu estilo; tú apruebas cada mensaje.": "Your WhatsApp replies in your style; you approve every message.",
     "Del pantallazo de una vacante a tu hoja de vida ajustada.": "From a screenshot of a job post to a tailored résumé.",

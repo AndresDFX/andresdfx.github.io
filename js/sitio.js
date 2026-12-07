@@ -71,19 +71,24 @@
     if (b) b.setAttribute("aria-expanded", String(si));
   };
   const conMouse = matchMedia("(hover: hover) and (pointer: fine)");
+  // En la rejilla compacta (celular, ventana angosta) el reverso se abre como un panel sobre
+  // los siete: abrirlo al pasar el mouse taparía las demás tarjetas, así que ahí solo se abre
+  // con clic, toque o teclado.
+  const compacta = matchMedia("(max-width: 860px)");
+  const alPasar = () => conMouse.matches && !compacta.matches;
   tarjetas.forEach((t) => {
-    t.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && conMouse.matches) voltear(t, true); });
-    t.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !t.contains(document.activeElement)) voltear(t, false); });
+    t.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && alPasar()) voltear(t, true); });
+    t.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && alPasar() && !t.contains(document.activeElement)) voltear(t, false); });
     t.addEventListener("click", (e) => {
       if (e.target.closest("a")) return;                         // el enlace de Maqueta navega
       const b = e.target.closest(".producto__voltear");
       const tipo = e.pointerType || (e.detail === 0 ? "" : conMouse.matches ? "mouse" : "touch");
-      if (b || tipo !== "mouse" || !conMouse.matches) {
+      if (b || tipo !== "mouse" || !alPasar()) {
         voltear(t, !t.classList.contains("volteado"));
         tarjetas.forEach((o) => o !== t && voltear(o, false));
       }
     });
-    t.addEventListener("focusout", (e) => { if (!t.contains(e.relatedTarget) && !t.matches(":hover")) voltear(t, false); });
+    t.addEventListener("focusout", (e) => { if (!t.contains(e.relatedTarget) && (!t.matches(":hover") || !alPasar())) voltear(t, false); });
     t.addEventListener("keydown", (e) => { if (e.key === "Escape" && t.classList.contains("volteado")) { voltear(t, false); t.querySelector(".producto__voltear")?.focus(); } });
   });
   document.addEventListener("pointerdown", (e) => {
@@ -1136,4 +1141,39 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(dir).then(listo, function () {});
     else { var a = document.createElement("textarea"); a.value = dir; document.body.append(a); a.select(); try { document.execCommand("copy"); listo(); } catch (e) {} a.remove(); }
   });
+})();
+
+// Inicio: cada sección mide una pantalla. Si el desplazamiento se detiene MUY cerca del borde de
+// una sección (menos de ~6 % del alto), se termina de alinear. No es scroll-snap a propósito:
+// con secciones de pantalla completa, el "proximity" de Chrome devolvía al principio cada giro
+// corto de la rueda (medido: doce muescas espaciadas y la página seguía arriba). Esto nunca se
+// pelea con la rueda: solo actúa cuando ya paró, solo dentro de esa ventana chica, y con
+// movimiento reducido no actúa.
+(() => {
+  if (!document.documentElement.classList.contains("portada")) return;
+  const secciones = [...document.querySelectorAll("main > section")];
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  if (!secciones.length) return;
+  let reloj = 0, tocando = false, ultimo = -1;
+  const alinear = () => {
+    if (quieto.matches || tocando || document.hidden) return;
+    const cab = document.getElementById("cabecera")?.getBoundingClientRect().bottom || 0;
+    const ventana = Math.min(64, innerHeight * 0.06);
+    let mejor = null;
+    for (const s of secciones) {
+      const d = s.getBoundingClientRect().top - cab;
+      if (Math.abs(d) >= 2 && Math.abs(d) <= ventana && (!mejor || Math.abs(d) < Math.abs(mejor))) mejor = d;
+    }
+    const fin = document.documentElement.scrollHeight - innerHeight;
+    if (mejor === null || scrollY + mejor > fin + 1 || scrollY + mejor < 0) return;
+    if (Math.abs(scrollY - ultimo) < 1) return;            // ya alineado por esta misma vía
+    ultimo = scrollY + mejor;
+    scrollBy({ top: mejor, behavior: "smooth" });
+  };
+  const programar = () => { clearTimeout(reloj); reloj = setTimeout(alinear, 160); };
+  if ("onscrollend" in window) addEventListener("scrollend", programar, { passive: true });
+  else addEventListener("scroll", programar, { passive: true });
+  addEventListener("touchstart", () => { tocando = true; clearTimeout(reloj); }, { passive: true });
+  addEventListener("touchend", () => { tocando = false; }, { passive: true });
+  addEventListener("touchcancel", () => { tocando = false; }, { passive: true });
 })();

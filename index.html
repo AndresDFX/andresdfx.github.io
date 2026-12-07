@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="portada">
 <head>
 <meta charset="utf-8">
 <script>
@@ -26,7 +26,7 @@ function ir(){var h=location.hash.slice(1);if(m[h])location.replace(m[h]+locatio
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="css/sitio.css?v=20261207a">
+<link rel="stylesheet" href="css/sitio.css?v=20261207b">
 <script>
 (function(){var d=document.documentElement,q=null;d.classList.add("js");
 try{q=new URLSearchParams(location.search).get("lang")}catch(e){}
@@ -41,6 +41,7 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
 <header class="cabecera" id="cabecera">
   <div class="contenedor cabecera__fila">
     <nav class="menu" id="menu" aria-label="Secciones">
+      <a href="#inicio">Inicio</a>
       <a href="#productos">Productos</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="charlas/">Charlas</a>
@@ -134,7 +135,7 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
           <a class="astro" href="#p-replica" data-id="replica" data-nombre="Réplica" data-tipo="Difusión a clientes" data-texto="La lista de precios de tu proveedor llega sola a tus clientes." style="--x:88.75%;--y:60.25%;--f:-.7s" aria-label="Réplica: difusión a clientes"><img src="img/productos/replica.png" alt="" width="30" height="30"></a>
           <a class="astro" href="#p-examlab" data-id="examlab" data-nombre="ExamLab" data-tipo="Educación" data-texto="Exámenes con IA, presentación antifraude y notas en un solo lugar." style="--x:27%;--y:82.75%;--f:-2.8s" aria-label="ExamLab: educación"><img src="img/productos/examlab.svg" alt="" width="30" height="30"></a>
           <a class="astro" href="#p-transai" data-id="transai" data-nombre="TransAI" data-tipo="Copiloto para videollamadas" data-texto="Tus reuniones transcritas en tu computador, con resumen y pendientes." style="--x:51.5%;--y:10%;--f:-1.8s" aria-label="TransAI: copiloto para videollamadas"><img src="img/productos/transai.png" alt="" width="30" height="30"></a>
-          <a class="astro" href="#p-arrienda" data-id="arrienda" data-nombre="Arrienda+" data-tipo="Inmobiliario" data-texto="Arriendo y servicios públicos en un solo pago." style="--x:15%;--y:53%;--f:-3.3s" aria-label="Arrienda+: arriendos"><img src="img/productos/arrienda.svg" alt="" width="30" height="30"></a>
+          <a class="astro" href="#p-arrienda" data-id="arrienda" data-nombre="Arrienda+" data-tipo="Inmobiliario" data-texto="Arriendo y servicios públicos en un solo pago." style="--x:15%;--y:53%;--f:-3.3s" aria-label="Arrienda+: inmobiliario"><img src="img/productos/arrienda.svg" alt="" width="30" height="30"></a>
 
           <!-- La tarjeta del producto elegido: flota junto a su nodo, dentro de la gráfica.
                El JS la llena y la acomoda donde quepa sin tapar el nodo. -->
@@ -181,6 +182,7 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
               <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-maqueta"><span class="solo-lector">Ver detalle</span><span class="solo-lector"> de Maqueta</span> <span aria-hidden="true">↻</span></button>
             </div>
             <div class="producto__cara producto__dorso" id="dorso-maqueta">
+              <p class="producto__nombre-dorso" aria-hidden="true">Maqueta</p>
               <p class="producto__para"><strong>Para:</strong> quien tiene una idea de negocio.</p>
               <p>Cuéntala con tus palabras y la ves hecha página. Sabes si vale la pena antes de invertir un peso.</p>
               <ul class="producto__stack" aria-label="Hecho con"><li><img src="img/logos/react.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>React</span></li><li><img src="img/logos/typescript.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>TypeScript</span></li><li><img src="img/logos/nodejs.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Node.js</span></li><li><img src="img/logos/claude.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Claude</span></li></ul>
@@ -197,6 +199,7 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
               <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-doble"><span class="solo-lector">Ver detalle</span><span class="solo-lector"> de Doble</span> <span aria-hidden="true">↻</span></button>
             </div>
             <div class="producto__cara producto__dorso" id="dorso-doble">
+              <p class="producto__nombre-dorso" aria-hidden="true">Doble</p>
               <p class="producto__para"><strong>Para:</strong> quien vive contestando WhatsApp.</p>
               <p>Responde con la memoria de tus conversaciones y nada sale sin tu visto bueno. Recuperas horas sin dejar a nadie en visto.</p>
               <ul class="producto__stack" aria-label="Hecho con"><li><img src="img/logos/typescript.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>TypeScript</span></li><li><img src="img/logos/python.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Python</span></li><li><img src="img/logos/postgresql.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>PostgreSQL</span></li><li><img src="img/logos/gemini.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Gemini</span></li></ul>
@@ -216,6 +219,7 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
               <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-postula"><span class="solo-lector">Ver detalle</span><span class="solo-lector"> de Postula</span> <span aria-hidden="true">↻</span></button>
             </div>
             <div class="producto__cara producto__dorso" id="dorso-postula">
+              <p class="producto__nombre-dorso" aria-hidden="true">Postula</p>
               <p class="producto__para"><strong>Para:</strong> quien busca trabajo.</p>
               <p>Ajusta tu hoja de vida a cada vacante y deja el correo listo para enviar. Te postulas a más ofertas en menos tiempo.</p>
               <ul class="producto__stack" aria-label="Hecho con"><li><img src="img/logos/python.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Python</span></li><li><img src="img/logos/aws.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>AWS</span></li><li><img src="img/logos/dynamodb.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>DynamoDB</span></li><li><img src="img/logos/gemini.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Gemini</span></li></ul>
@@ -232,6 +236,7 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
               <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-replica"><span class="solo-lector">Ver detalle</span><span class="solo-lector"> de Réplica</span> <span aria-hidden="true">↻</span></button>
             </div>
             <div class="producto__cara producto__dorso" id="dorso-replica">
+              <p class="producto__nombre-dorso" aria-hidden="true">Réplica</p>
               <p class="producto__para"><strong>Para:</strong> distribuidores y revendedores.</p>
               <p>Le pone tu margen a cada precio y lo envía por WhatsApp o Telegram. Vendes más sin copiar y pegar.</p>
               <ul class="producto__stack" aria-label="Hecho con"><li><img src="img/logos/python.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Python</span></li><li><img src="img/logos/aws.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>AWS</span></li><li><img src="img/logos/telegram.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Telegram</span></li><li><img src="img/logos/whatsapp.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>WhatsApp</span></li></ul>
@@ -248,6 +253,7 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
               <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-examlab"><span class="solo-lector">Ver detalle</span><span class="solo-lector"> de ExamLab</span> <span aria-hidden="true">↻</span></button>
             </div>
             <div class="producto__cara producto__dorso" id="dorso-examlab">
+              <p class="producto__nombre-dorso" aria-hidden="true">ExamLab</p>
               <p class="producto__para"><strong>Para:</strong> docentes e instituciones.</p>
               <p>Crea exámenes y talleres con IA, cuida el fraude al presentarlos y lleva notas y asistencia. Menos horas calificando.</p>
               <ul class="producto__stack" aria-label="Hecho con"><li><img src="img/logos/react.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>React</span></li><li><img src="img/logos/supabase.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Supabase</span></li><li><img src="img/logos/postgresql.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>PostgreSQL</span></li></ul>
@@ -264,6 +270,7 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
               <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-transai"><span class="solo-lector">Ver detalle</span><span class="solo-lector"> de TransAI</span> <span aria-hidden="true">↻</span></button>
             </div>
             <div class="producto__cara producto__dorso" id="dorso-transai">
+              <p class="producto__nombre-dorso" aria-hidden="true">TransAI</p>
               <p class="producto__para"><strong>Para:</strong> quien vive en reuniones.</p>
               <p>Transcribe sin salir de tu equipo y te avisa qué te perdiste. Al colgar tienes las tareas claras.</p>
               <ul class="producto__stack" aria-label="Hecho con"><li><img src="img/logos/electron.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Electron</span></li><li><img src="img/logos/python.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Python</span></li><li><img src="img/logos/fastapi.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>FastAPI</span></li><li><img src="img/logos/claude.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Claude</span></li></ul>
@@ -280,6 +287,7 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
               <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-arrienda"><span class="solo-lector">Ver detalle</span><span class="solo-lector"> de Arrienda+</span> <span aria-hidden="true">↻</span></button>
             </div>
             <div class="producto__cara producto__dorso" id="dorso-arrienda">
+              <p class="producto__nombre-dorso" aria-hidden="true">Arrienda+</p>
               <p class="producto__para"><strong>Para:</strong> propietarios e inquilinos.</p>
               <p>Los recibos llegan solos y se pagan juntos. Nadie persigue a nadie a fin de mes.</p>
               <ul class="producto__stack" aria-label="Hecho con"><li><img src="img/logos/react.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>React</span></li><li><img src="img/logos/cloudflare.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Cloudflare</span></li><li><img src="img/logos/supabase.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Supabase</span></li></ul>
@@ -361,8 +369,8 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
   </div>
 </footer>
 
-<script src="data/textos.js?v=20261207a"></script>
-<script src="js/ajustes.js?v=20261207a"></script>
-<script src="js/sitio.js?v=20261207a"></script>
+<script src="data/textos.js?v=20261207b"></script>
+<script src="js/ajustes.js?v=20261207b"></script>
+<script src="js/sitio.js?v=20261207b"></script>
 </body>
 </html>
