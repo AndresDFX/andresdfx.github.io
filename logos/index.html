@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="p3.svg" type="image/svg+xml">
+<title>Propuestas de logo · vista previa</title>
+<style>
+  :root { --fondo: #090a12; --fondo-2: #12142a; --linea: #262a4a; --tinta: #eef0fa; --suave: #a3a8c7; --lima: #c8f150; --violeta: #8b7bff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { margin: 0 0 4px; font-size: 1.7rem; }
+  .bajada { margin: 0 0 28px; color: var(--suave); }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
+  .prop { border: 1px solid var(--linea); border-radius: 18px; background: var(--fondo-2); overflow: hidden; }
+  .prop header { padding: 14px 16px 0; }
+  .prop h2 { margin: 0; font-size: 1.05rem; } .prop h2 span { color: var(--lima); margin-right: 6px; }
+  .prop p { margin: 2px 0 0; color: var(--suave); font-size: .88rem; }
+  .grande { display: grid; place-items: center; padding: 22px 0; } .grande img { width: 128px; height: 128px; }
+  .cab { display: flex; align-items: center; gap: 10px; margin: 0 16px; padding: 10px 12px; border: 1px solid var(--linea); border-radius: 12px; background: var(--fondo); }
+  .cab img { width: 36px; height: 36px; } .cab b { font-size: .95rem; } .cab i { margin-left: auto; font-style: normal; font-size: .78rem; color: var(--suave); }
+  .tiras { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 16px 16px; }
+  .tira { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; font-size: .78rem; }
+  .tira--osc { background: #000; color: var(--suave); } .tira--clara { background: #f4f5fa; color: #4a4f6a; }
+  .pest { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 8px 8px 0 0; background: rgba(127,127,127,.18); }
+  @media (max-width: 520px) { .tiras { grid-template-columns: 1fr; } .rejilla { grid-template-columns: 1fr; } }
+  .x16 { width: 16px; height: 16px; } .x32 { width: 32px; height: 32px; } .x56 { width: 56px; height: 56px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Propuestas de logo JC</h1>
+  <p class="bajada">Vista previa para elegir. El logo del sitio no cambió. Cada propuesta: grande, en el encabezado, como favicon (16 y 32 px) y sobre fondo claro.</p>
+  <div class="rejilla" id="rejilla"></div>
+</main>
+<script>
+  const props = [
+    ["p1", "Trazo continuo", "Monograma geométrico: J con tope y C abierta, de trazo recto; el fuste lima une las dos letras."],
+    ["p2", "Círculo con corte", "JC dentro de un anillo violeta abierto, con un corte diagonal que lo atraviesa; la J en lima."],
+    ["p3", "La J forma la C", "Un solo trazo: la C baja, gira y sube como J; el punto lima es la J."],
+    ["p4", "Mínimo para favicon", "Fondo lima, trazos gruesos y pocos detalles: se lee a 16 px."],
+    ["p5", "Degradado", "J y C con un degradado de violeta a lima y un borde fino del mismo degradado."],
+  ];
+  const r = document.getElementById("rejilla");
+  props.forEach(([id, nombre, texto], i) => {
+    const s = `${id}.svg`;
+    r.insertAdjacentHTML("beforeend", `<article class="prop">
+      <header><h2><span>${i + 1}</span>${nombre}</h2><p>${texto}</p></header>
+      <div class="grande"><img src="${s}" alt="Propuesta ${i + 1}"></div>
+      <div class="cab"><img src="${s}" alt=""><b>Julian Castaño</b><i>Inicio · Productos · Hablemos</i></div>
+      <div class="tiras">
+        <div class="tira tira--osc"><span class="pest"><img class="x16" src="${s}" alt="">16 px</span><img class="x32" src="${s}" alt="">32</div>
+        <div class="tira tira--clara"><img class="x16" src="${s}" alt=""><img class="x32" src="${s}" alt=""><img class="x56" src="${s}" alt="">claro</div>
+      </div></article>`);
+  });
+</script>
+</body>
+</html>
