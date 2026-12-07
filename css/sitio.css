@@ -164,13 +164,12 @@ h2 {
   right: -18%; top: -30%; width: min(1000px, 90vw); aspect-ratio: 1;
   background: radial-gradient(circle, rgba(122, 92, 255, .24), transparent 62%);
 }
-.heroe::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.2px);
-  background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 72% 45%, #000 15%, transparent 75%);
-  mask-image: radial-gradient(ellipse 60% 70% at 72% 45%, #000 15%, transparent 75%);
-}
+/* La red del fondo (js/fondo.js): una topología —hexágonos y curvas de nivel— pintada en dos lienzos
+   con la misma escena: uno dentro del encabezado (detrás de sus enlaces, delante de su fondo) y otro
+   detrás del contenido del héroe, que se desvanece hacia abajo. Nunca reciben clics. */
+.fondo-red { position: absolute; left: 0; top: 0; display: block; pointer-events: none; }
+.fondo-red--cab { z-index: -1; }
+.fondo-red--heroe { z-index: 0; }
 .heroe__rejilla {
   position: relative; z-index: 1;
   display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(28px, 5vw, 64px);
@@ -987,13 +986,7 @@ a.cifra__caja:hover .v-linea { stroke-dashoffset: 34; }
 .diapo__enlace { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-top: 4px; color: var(--acento); font-weight: 600; font-size: .9rem; text-decoration: none; }
 .diapo__enlace:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* ── Vista previa de la propuesta (/propuesta/) ──────────── */
-.franja-propuesta {
-  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 10px;
-  padding: 6px max(20px, env(safe-area-inset-right, 0px)) 6px max(20px, env(safe-area-inset-left, 0px));
-  background: var(--fondo-2); border-bottom: 1px solid var(--linea); color: var(--tenue); font-size: .82rem; text-align: center;
-}
-.franja-propuesta a { display: inline-flex; align-items: center; min-height: 32px; color: var(--acento); font-weight: 600; text-underline-offset: 3px; }
+/* ── Héroe del inicio: título, bajada y bocadito ──────────── */
 .heroe--propuesta h1 { font-size: clamp(2.2rem, 4.9vw, 3.75rem); line-height: 1.04; }
 .heroe__remate { display: block; }
 .heroe__bajada .nombre { font-weight: 600; }

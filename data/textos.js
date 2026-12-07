@@ -234,11 +234,8 @@ window.TEXTOS = {
     "Encuéntrame en": "Find me on",
     "Redes y perfiles": "Social profiles",
 
-    // Vista previa de la propuesta (/propuesta/)
-    "Vista previa · Julian Castaño": "Preview · Julian Castaño",
-    "Vista previa de la propuesta": "Proposal preview",
-    "Ver la versión actual": "See the current version",
-    "productos con IA funcionando.": "AI products up and running.",
+    // Héroe del inicio
+    "productos con IA funcionando.":"AI products up and running.",
     "¡Los hice yo!": "I built them!",
     "Soy": "I'm",
     ", arquitecto de soluciones en AWS, docente y magíster en IA, con": ", an AWS solutions architect, lecturer and AI master's graduate, with",
