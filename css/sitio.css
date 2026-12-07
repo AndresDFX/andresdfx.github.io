@@ -1097,3 +1097,6 @@ html:not(.js) .muro__barra { display: none; }
 .cuenta { font-variant-numeric: tabular-nums; }
 /* Con el párrafo largo, a 1024 el recorrido se aprieta un poco para no pasar del borde de las tarjetas. */
 @media (min-width: 861px) and (max-width: 1180px) { .sobre-mi--parejo .recorrido li { padding-bottom: 4px; } .sobre-mi--parejo .recorrido li:last-child { padding-bottom: 0; } }
+
+/* Pie: solo redes (en el inicio) y el copyright, centrados. */
+.pie__fila { flex-direction: column; justify-content: center; gap: 12px; text-align: center; }

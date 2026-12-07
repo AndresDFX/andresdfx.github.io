@@ -222,7 +222,6 @@ window.TEXTOS = {
     "Escribir por WhatsApp": "Message me on WhatsApp",
     "Encuéntrame en": "Find me on",
     "Redes y perfiles": "Social profiles",
-    "Julian Castaño · Hecha a mano en Cali.": "Julian Castaño · Handmade in Cali.",
 
     // Vista previa de la propuesta (/propuesta/)
     "Vista previa · Julian Castaño": "Preview · Julian Castaño",
