@@ -1117,3 +1117,23 @@
   function ir() { var d = document.getElementById("sobre-mi"); if (d) d.scrollIntoView({ behavior: "instant" }); }
   ir(); window.addEventListener("load", function () { setTimeout(ir, 0); });
 })();
+
+/* «Encuéntrame en»: el correo se arma al cargar (no queda en el HTML) y se puede copiar. */
+(function () {
+  var li = document.getElementById("red-correo");
+  if (!li) return;
+  var T = (window.i18n && window.i18n.T) || function (t) { return t; };
+  var dir = ["andres_dfx", "hotmail.com"].join(String.fromCharCode(64));
+  li.innerHTML = '<a class="red" href="mailto:' + dir + '"><svg class="red__trazo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span class="red-correo__txt"></span></a>' +
+    '<button class="red red-correo__copiar" type="button"><svg class="red__trazo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="solo-lector red-correo__nombre"></span></button>' +
+    '<span class="red-correo__aviso" role="status" aria-live="polite"></span>';
+  li.hidden = false;
+  var txt = li.querySelector(".red-correo__txt"), nombre = li.querySelector(".red-correo__nombre"), boton = li.querySelector("button"), aviso = li.querySelector(".red-correo__aviso"), reloj = 0;
+  var poner = function () { txt.textContent = T("Correo"); nombre.textContent = T("Copiar el correo"); };
+  poner(); document.addEventListener("idioma", poner);
+  boton.addEventListener("click", function () {
+    var listo = function () { aviso.textContent = T("Copiado"); li.classList.add("copiado"); clearTimeout(reloj); reloj = setTimeout(function () { aviso.textContent = ""; li.classList.remove("copiado"); }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(dir).then(listo, function () {});
+    else { var a = document.createElement("textarea"); a.value = dir; document.body.append(a); a.select(); try { document.execCommand("copy"); listo(); } catch (e) {} a.remove(); }
+  });
+})();

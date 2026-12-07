@@ -1129,3 +1129,10 @@ html:not(.js) .cifra-articulos__marco { background: var(--fondo-2); }
 .recorrido__anio { white-space: nowrap; }
 @media (max-width: 560px) { .recorrido li { grid-template-columns: 1fr; } }
 .heroe__bajada { font-size: clamp(1rem, 1.25vw, 1.06rem); }
+
+/* Correo en «Encuéntrame en»: el botón y, pegado, el de copiar. */
+.red-correo { display: flex; gap: 6px; position: relative; }
+.red-correo__copiar { padding: 0; width: 48px; justify-content: center; cursor: pointer; }
+.red-correo__aviso { position: absolute; left: 50%; top: -30px; translate: -50% 0; padding: 4px 10px; border-radius: 8px; background: var(--acento); color: #0b0c14; font: 600 .78rem/1.2 var(--fuente-titulo); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.red-correo.copiado .red-correo__aviso { opacity: 1; }
+@media (max-width: 480px) { .red-correo > a { flex: 1; } .red-correo__copiar { flex: none !important; } }
