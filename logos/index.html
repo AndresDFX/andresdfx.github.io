@@ -14,6 +14,7 @@
   h1 { margin: 0 0 4px; font-size: 1.7rem; }
   .bajada { margin: 0 0 28px; color: var(--suave); }
   .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
+  .grupo { margin: 34px 0 14px; font-size: 1.2rem; } .grupo small { color: var(--suave); font-weight: 400; margin-left: 6px; }
   .prop { border: 1px solid var(--linea); border-radius: 18px; background: var(--fondo-2); overflow: hidden; }
   .prop header { padding: 14px 16px 0; }
   .prop h2 { margin: 0; font-size: 1.05rem; } .prop h2 span { color: var(--lima); margin-right: 6px; }
@@ -31,22 +32,35 @@
 </head>
 <body>
 <main>
-  <h1>Propuestas de logo JC</h1>
+  <h1>Propuestas de logo</h1>
   <p class="bajada">Vista previa para elegir. El logo del sitio no cambió. Cada propuesta: grande, en el encabezado, como favicon (16 y 32 px) y sobre fondo claro.</p>
   <div class="rejilla" id="rejilla"></div>
 </main>
 <script>
-  const props = [
-    ["p1", "Trazo continuo", "Monograma geométrico: J con tope y C abierta, de trazo recto; el fuste lima une las dos letras."],
-    ["p2", "Círculo con corte", "JC dentro de un anillo violeta abierto, con un corte diagonal que lo atraviesa; la J en lima."],
-    ["p3", "La J forma la C", "Un solo trazo: la C baja, gira y sube como J; el punto lima es la J."],
-    ["p4", "Mínimo para favicon", "Fondo lima, trazos gruesos y pocos detalles: se lee a 16 px."],
-    ["p5", "Degradado", "J y C con un degradado de violeta a lima y un borde fino del mismo degradado."],
+  const grupos = [
+    ["Con iniciales", [
+      ["p1", "Trazo continuo", "Monograma geométrico: J con tope y C abierta, de trazo recto; el fuste lima une las dos letras."],
+      ["p2", "Círculo con corte", "JC dentro de un anillo violeta abierto, con un corte diagonal que lo atraviesa; la J en lima."],
+      ["p3", "La J forma la C", "Un solo trazo: la C baja, gira y sube como J; el punto lima es la J."],
+      ["p4", "Mínimo para favicon", "Fondo lima, trazos gruesos y pocos detalles: se lee a 16 px."],
+      ["p5", "Degradado", "J y C con un degradado de violeta a lima y un borde fino del mismo degradado."],
+    ]],
+    ["Símbolo, sin letras", [
+      ["p6", "Red mínima", "Cuatro nodos violeta conectados a un centro lima: IA como red neuronal reducida a lo esencial."],
+      ["p7", "Nube de conexiones", "El perfil de una nube trazado con nodos y enlaces; el nodo lima es lo que tú pones encima."],
+      ["p8", "Bloque que se arma", "Un cubo cuya tapa lima está por encajar: producto en construcción, pieza a pieza."],
+      ["p9", "Chispa", "Un destello lima con uno violeta más pequeño: la chispa de la IA."],
+      ["p10", "Prompt", "El símbolo de la línea de comandos con el cursor lima: el constructor que escribe."],
+    ]],
   ];
-  const r = document.getElementById("rejilla");
-  props.forEach(([id, nombre, texto], i) => {
-    const s = `${id}.svg`;
-    r.insertAdjacentHTML("beforeend", `<article class="prop">
+  const main = document.querySelector("main"); let k = 0;
+  document.getElementById("rejilla").remove();
+  grupos.forEach(([titulo, props]) => {
+    main.insertAdjacentHTML("beforeend", `<h2 class="grupo">${titulo} <small>${k + 1}–${k + props.length}</small></h2><div class="rejilla"></div>`);
+    const r = main.lastElementChild;
+    props.forEach(([id, nombre, texto]) => {
+      const i = k++; const s = `${id}.svg`;
+      r.insertAdjacentHTML("beforeend", `<article class="prop">
       <header><h2><span>${i + 1}</span>${nombre}</h2><p>${texto}</p></header>
       <div class="grande"><img src="${s}" alt="Propuesta ${i + 1}"></div>
       <div class="cab"><img src="${s}" alt=""><b>Julian Castaño</b><i>Inicio · Productos · Hablemos</i></div>
@@ -54,6 +68,7 @@
         <div class="tira tira--osc"><span class="pest"><img class="x16" src="${s}" alt="">16 px</span><img class="x32" src="${s}" alt="">32</div>
         <div class="tira tira--clara"><img class="x16" src="${s}" alt=""><img class="x32" src="${s}" alt=""><img class="x56" src="${s}" alt="">claro</div>
       </div></article>`);
+    });
   });
 </script>
 </body>
