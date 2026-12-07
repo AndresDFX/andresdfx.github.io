@@ -235,6 +235,8 @@ window.TEXTOS = {
     "certificaciones. Lo que construyo para mí lo puedo construir para tu negocio.": "certifications. What I build for myself, I can build for your business.",
     "Uno contesta tu WhatsApp con tu estilo; otro convierte tu idea en una página en un minuto.": "One answers your WhatsApp in your own style; another turns your idea into a web page in a minute.",
     "Conócelos": "Meet them",
+    "Por ejemplo, un agente que contesta tu WhatsApp con tu estilo, o un laboratorio que convierte tu idea en una página en un minuto.": "For example, an agent that answers your WhatsApp in your own style, or a lab that turns your idea into a web page in a minute.",
+    "Mira los siete": "See all seven",
     // Sobre mí de la propuesta: los títulos de los hitos y los textos que no cambian ya están arriba.
     "Ayudo a empresas y equipos a llevar sus ideas a producción con IA: diseño la arquitectura, construyo el software y lo dejo funcionando. He trabajado con equipos como Simetrik, MO Tecnologías, GPS Chile y Unlimitech Cloud (EE. UU.), y con grupos de investigación como el de la Universidad del Rosario.": "I help companies and teams take their ideas to production with AI: I design the architecture, build the software and leave it running. I've worked with teams such as Simetrik, MO Tecnologías, GPS Chile and Unlimitech Cloud (US), and with research groups such as Universidad del Rosario's.",
     "Empecé a compartir lo que aprendo en comunidades de tecnología.": "I started sharing what I learn in tech communities.",
