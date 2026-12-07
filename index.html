@@ -26,7 +26,7 @@ function ir(){var h=location.hash.slice(1);if(m[h])location.replace(m[h]+locatio
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="css/sitio.css?v=20261206s">
+<link rel="stylesheet" href="css/sitio.css?v=20261206z">
 <script>
 (function(){var d=document.documentElement,q=null;d.classList.add("js");
 try{q=new URLSearchParams(location.search).get("lang")}catch(e){}
@@ -66,17 +66,14 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
   <section class="heroe heroe--propuesta" id="inicio">
     <div class="contenedor heroe__rejilla">
       <div class="heroe__texto">
-        <p class="sobre"><span class="lambda" aria-hidden="true"></span>Arquitecto de IA · Cali, Colombia</p>
+        <p class="sobre roles"><span class="lambda" aria-hidden="true"></span><span class="solo-lector">Arquitecto de IA · Ingeniero cloud · Docente investigador · Speaker</span><span class="roles__giro" aria-hidden="true"><span class="roles__item activo">Arquitecto de IA</span><span class="roles__item">Ingeniero cloud</span><span class="roles__item">Docente investigador</span><span class="roles__item">Speaker</span></span><span class="roles__todos" aria-hidden="true">Arquitecto de IA · Ingeniero cloud · Docente investigador · Speaker</span></p>
         <h1><span class="cuenta" data-cuenta="7" data-antes="+">+7</span> productos con IA funcionando. <span class="heroe__remate">¡Los hice yo!</span></h1>
-        <p class="heroe__bajada">Soy <span class="nombre">Julian Castaño</span>, arquitecto de soluciones en AWS, con <span class="cuenta" data-cuenta="5" data-antes="+">+5</span> años de experiencia y <span class="cuenta" data-cuenta="30" data-antes="+">+30</span> certificaciones. Lo que construyo para mí lo puedo construir para tu negocio.</p>
+        <p class="heroe__bajada">Soy <span class="nombre">Julian Castaño</span>, arquitecto de soluciones en AWS, docente y magíster en IA, con <span class="cuenta" data-cuenta="5" data-antes="+">+5</span> años de experiencia y <span class="cuenta" data-cuenta="30" data-antes="+">+30</span> certificaciones tech. Lo que construyo para mí lo puedo construir para tu negocio.</p>
         <a class="bocadito" href="#productos">Por ejemplo, un agente que contesta tu WhatsApp con tu estilo, o un laboratorio que convierte tu idea en una página en un minuto. <span class="bocadito__ir">Mira los siete <span aria-hidden="true">↓</span></span></a>
         <div class="heroe__acciones">
           <a class="boton boton--lima" href="#productos">Ver mis productos <span aria-hidden="true">→</span></a>
           <a class="boton boton--contorno" href="#contacto">Hablemos</a>
         </div>
-        <ul class="heroe__temas" aria-label="Lo que hago">
-          <li>Nube y DevOps</li><li>IA aplicada</li><li>Docencia</li><li>Productos propios</li>
-        </ul>
       </div>
 
       <figure class="constelacion" id="constelacion" tabindex="-1">
@@ -137,7 +134,7 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
           <a class="astro" href="#p-replica" data-id="replica" data-nombre="Réplica" data-tipo="Difusión a clientes" data-texto="La lista de precios de tu proveedor llega sola a tus clientes." style="--x:88.75%;--y:60.25%;--f:-.7s" aria-label="Réplica: difusión a clientes"><img src="img/productos/replica.png" alt="" width="30" height="30"></a>
           <a class="astro" href="#p-examlab" data-id="examlab" data-nombre="ExamLab" data-tipo="Educación" data-texto="Exámenes con IA, presentación antifraude y notas en un solo lugar." style="--x:27%;--y:82.75%;--f:-2.8s" aria-label="ExamLab: educación"><img src="img/productos/examlab.svg" alt="" width="30" height="30"></a>
           <a class="astro" href="#p-transai" data-id="transai" data-nombre="TransAI" data-tipo="Copiloto para videollamadas" data-texto="Tus reuniones transcritas en tu computador, con resumen y pendientes." style="--x:51.5%;--y:10%;--f:-1.8s" aria-label="TransAI: copiloto para videollamadas"><img src="img/productos/transai.png" alt="" width="30" height="30"></a>
-          <a class="astro" href="#p-arrienda" data-id="arrienda" data-nombre="Arrienda+" data-tipo="Arriendos" data-texto="Arriendo y servicios públicos en un solo pago." style="--x:15%;--y:53%;--f:-3.3s" aria-label="Arrienda+: arriendos"><img src="img/productos/arrienda.svg" alt="" width="30" height="30"></a>
+          <a class="astro" href="#p-arrienda" data-id="arrienda" data-nombre="Arrienda+" data-tipo="Inmobiliario" data-texto="Arriendo y servicios públicos en un solo pago." style="--x:15%;--y:53%;--f:-3.3s" aria-label="Arrienda+: arriendos"><img src="img/productos/arrienda.svg" alt="" width="30" height="30"></a>
 
           <!-- La tarjeta del producto elegido: flota junto a su nodo, dentro de la gráfica.
                El JS la llena y la acomoda donde quepa sin tapar el nodo. -->
@@ -181,7 +178,7 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
               <h3><a class="producto__externo" href="https://maqueta-lab.pages.dev" target="_blank" rel="noopener" aria-label="Maqueta (se abre en otra pestaña)">Maqueta</a></h3>
               <p class="producto__tipo">Prototipos con IA</p>
               <p class="producto__promesa">Tu idea convertida en página web en un minuto, gratis.</p>
-              <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-maqueta">Ver detalle<span class="solo-lector"> de Maqueta</span> <span aria-hidden="true">↻</span></button>
+              <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-maqueta"><span class="solo-lector">Ver detalle</span><span class="solo-lector"> de Maqueta</span> <span aria-hidden="true">↻</span></button>
             </div>
             <div class="producto__cara producto__dorso" id="dorso-maqueta">
               <p class="producto__para"><strong>Para:</strong> quien tiene una idea de negocio.</p>
@@ -197,7 +194,7 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
               <h3>Doble</h3>
               <p class="producto__tipo">Agente de WhatsApp</p>
               <p class="producto__promesa">Tu WhatsApp responde con tu estilo; tú apruebas cada mensaje.</p>
-              <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-doble">Ver detalle<span class="solo-lector"> de Doble</span> <span aria-hidden="true">↻</span></button>
+              <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-doble"><span class="solo-lector">Ver detalle</span><span class="solo-lector"> de Doble</span> <span aria-hidden="true">↻</span></button>
             </div>
             <div class="producto__cara producto__dorso" id="dorso-doble">
               <p class="producto__para"><strong>Para:</strong> quien vive contestando WhatsApp.</p>
@@ -216,7 +213,7 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
               <h3>Postula</h3>
               <p class="producto__tipo">Búsqueda de empleo</p>
               <p class="producto__promesa">Del pantallazo de una vacante a tu hoja de vida ajustada.</p>
-              <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-postula">Ver detalle<span class="solo-lector"> de Postula</span> <span aria-hidden="true">↻</span></button>
+              <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-postula"><span class="solo-lector">Ver detalle</span><span class="solo-lector"> de Postula</span> <span aria-hidden="true">↻</span></button>
             </div>
             <div class="producto__cara producto__dorso" id="dorso-postula">
               <p class="producto__para"><strong>Para:</strong> quien busca trabajo.</p>
@@ -232,7 +229,7 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
               <h3>Réplica</h3>
               <p class="producto__tipo">Difusión a clientes</p>
               <p class="producto__promesa">La lista de precios de tu proveedor llega sola a tus clientes.</p>
-              <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-replica">Ver detalle<span class="solo-lector"> de Réplica</span> <span aria-hidden="true">↻</span></button>
+              <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-replica"><span class="solo-lector">Ver detalle</span><span class="solo-lector"> de Réplica</span> <span aria-hidden="true">↻</span></button>
             </div>
             <div class="producto__cara producto__dorso" id="dorso-replica">
               <p class="producto__para"><strong>Para:</strong> distribuidores y revendedores.</p>
@@ -248,7 +245,7 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
               <h3>ExamLab</h3>
               <p class="producto__tipo">Educación</p>
               <p class="producto__promesa">Exámenes con IA, presentación antifraude y notas en un solo lugar.</p>
-              <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-examlab">Ver detalle<span class="solo-lector"> de ExamLab</span> <span aria-hidden="true">↻</span></button>
+              <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-examlab"><span class="solo-lector">Ver detalle</span><span class="solo-lector"> de ExamLab</span> <span aria-hidden="true">↻</span></button>
             </div>
             <div class="producto__cara producto__dorso" id="dorso-examlab">
               <p class="producto__para"><strong>Para:</strong> docentes e instituciones.</p>
@@ -264,7 +261,7 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
               <h3>TransAI</h3>
               <p class="producto__tipo">Copiloto para videollamadas</p>
               <p class="producto__promesa">Tus reuniones transcritas en tu computador, con resumen y pendientes.</p>
-              <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-transai">Ver detalle<span class="solo-lector"> de TransAI</span> <span aria-hidden="true">↻</span></button>
+              <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-transai"><span class="solo-lector">Ver detalle</span><span class="solo-lector"> de TransAI</span> <span aria-hidden="true">↻</span></button>
             </div>
             <div class="producto__cara producto__dorso" id="dorso-transai">
               <p class="producto__para"><strong>Para:</strong> quien vive en reuniones.</p>
@@ -278,9 +275,9 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
             <div class="producto__cara producto__frente">
               <img class="producto__logo" src="img/productos/arrienda.svg" alt="" width="44" height="44">
               <h3>Arrienda+</h3>
-              <p class="producto__tipo">Arriendos</p>
+              <p class="producto__tipo">Inmobiliario</p>
               <p class="producto__promesa">Arriendo y servicios públicos en un solo pago.</p>
-              <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-arrienda">Ver detalle<span class="solo-lector"> de Arrienda+</span> <span aria-hidden="true">↻</span></button>
+              <button class="producto__voltear" type="button" aria-expanded="false" aria-controls="dorso-arrienda"><span class="solo-lector">Ver detalle</span><span class="solo-lector"> de Arrienda+</span> <span aria-hidden="true">↻</span></button>
             </div>
             <div class="producto__cara producto__dorso" id="dorso-arrienda">
               <p class="producto__para"><strong>Para:</strong> propietarios e inquilinos.</p>
@@ -304,22 +301,14 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
           <span class="retrato__lugar">Cali, Colombia</span>
         </div>
         <ul class="cifras">
-          <li class="cifra revela" style="--i:0"><a class="cifra__caja" href="tecnologias/">
-            <span class="cifra__vista cifra__vista--codigo" aria-hidden="true"><svg viewBox="0 0 160 90"><rect class="v-panel" x="18" y="14" width="124" height="62" rx="9"/><circle class="v-punto" cx="30" cy="25" r="2.6"/><circle class="v-punto" cx="39" cy="25" r="2.6"/><circle class="v-punto" cx="48" cy="25" r="2.6"/><path class="v-trazo" d="M44 44l-9 8 9 8M66 40l-8 24M80 44l9 8-9 8"/><path class="v-linea" d="M100 42h30M100 51h22M100 60h26"/></svg></span>
-            <strong class="cifra__num" data-cuenta="5" data-antes="+">+5</strong>
-            <span class="cifra__texto">años construyendo software <span class="cifra__ir" aria-hidden="true">→</span></span></a></li>
-          <li class="cifra cifra-charlas revela" style="--i:1"><a class="cifra__caja" href="charlas/" id="cifra-charlas">
+          <li class="cifra cifra-charlas revela" style="--i:0"><a class="cifra__caja" href="charlas/" id="cifra-charlas">
             <span class="cifra__vista marco16 cifra-charlas__marco" data-banners="cun-encuentro-ingenieria-2026,juventudes-neiva-2026,usb-cali-2026,devfest-cali-2026,ucc-pasto-2026,aws-argentina-2026,aws-data-mosquera-2026,aws-bolivia-2026,aws-student-bogota-2026" data-ruta="img/charlas/" aria-hidden="true"></span>
             <strong class="cifra__num" data-cuenta="16" data-antes="+">+16</strong>
             <span class="cifra__texto">charlas y talleres <span class="cifra__ir" aria-hidden="true">→</span></span></a></li>
-          <li class="cifra revela" style="--i:2"><a class="cifra__caja" href="articulos/">
-            <span class="cifra__vista cifra__vista--libros" aria-hidden="true"><svg viewBox="0 0 160 90"><rect class="v-tabla" x="22" y="74" width="116" height="5" rx="2"/><rect class="v-libro-a" x="40" y="60" width="80" height="13" rx="3"/><rect class="v-libro-b" x="34" y="46" width="88" height="13" rx="3"/><rect class="v-libro-a2" x="44" y="32" width="74" height="13" rx="3"/><rect class="v-libro-b2" x="38" y="18" width="70" height="13" rx="3"/><path class="v-lomo" d="M48 60v13M42 46v13M52 32v13M46 18v13"/></svg></span>
+          <li class="cifra cifra-articulos revela" style="--i:1"><a class="cifra__caja" href="articulos/">
+            <span class="cifra__vista marco16 cifra-articulos__marco" data-banners="moodle-encuesta-32,puerto-22-bedrock,desercion-ml,devops-guardia-bedrock,transcripcion-local,agente-soporte-bedrock,moodle-escritura-segura,cuota-auditorio-haiku" data-ruta="img/articulos/" aria-hidden="true"></span>
             <strong class="cifra__num" data-cuenta="8" data-antes="+">+8</strong>
             <span class="cifra__texto">artículos publicados <span class="cifra__ir" aria-hidden="true">→</span></span></a></li>
-          <li class="cifra revela" style="--i:3"><div class="cifra__caja">
-            <span class="cifra__vista cifra__vista--insignias" aria-hidden="true"><svg viewBox="0 0 160 90"><g class="v-insignia v-insignia--1 v-diploma"><path d="M22 20h52v44H22z"/><path class="v-linea2" d="M31 32h34M31 41h34M31 50h20"/></g><g class="v-insignia v-insignia--3 v-medalla"><path d="M74 58l-6 22 10-5 6 7 4-22M90 58l6 22-10-5"/><circle cx="82" cy="46" r="17"/><path class="v-check" d="M74 46l6 6 10-11"/></g><g class="v-insignia v-insignia--2"><path d="M124 18l20 11v24l-20 11-20-11V29z"/><path class="v-check" d="M116 41l6 6 10-11"/></g></svg></span>
-            <strong class="cifra__num" data-cuenta="30" data-antes="+">+30</strong>
-            <span class="cifra__texto">certificaciones</span></div></li>
         </ul>
       </div>
 
@@ -332,44 +321,15 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
 
         <h3 class="recorrido__titulo revela">Mi recorrido</h3>
         <ol class="recorrido" id="recorrido">
-          <li><span class="recorrido__anio">2019</span><div><h4>Los cimientos</h4><p>Tecnólogo en análisis y desarrollo de sistemas de información.</p></div></li>
-          <li><span class="recorrido__anio">2020</span><div><h4>De los datos a las aplicaciones</h4><p>Pipelines de analítica, servicios back end y front end, y pruebas automatizadas.</p></div></li>
-          <li><span class="recorrido__anio">2023</span><div><h4>La primera charla</h4><p>Empecé a compartir lo que aprendo en comunidades de tecnología.</p></div></li>
-          <li><span class="recorrido__anio">2024</span><div><h4>Ingeniero, y al otro lado del tablero</h4><p>Me gradué de ingeniero de sistemas y empecé a enseñar en la universidad.</p></div></li>
-          <li><span class="recorrido__anio">2025</span><div><h4>Tres países, una nube</h4><p>Software en la nube para equipos de Colombia, Chile y Estados Unidos.</p></div></li>
-          <li><span class="recorrido__anio">2026</span><div><h4>Arquitecto en AWS</h4><p>Certificado como arquitecto de soluciones. Infraestructura como código y despliegues en la nube.</p></div></li>
-          <li class="recorrido__hoy"><span class="recorrido__anio">Hoy</span><div><h4>Maestría y productos propios</h4><p>Estudio una maestría en IA y construyo mis propios productos.</p></div></li>
+          <li><span class="recorrido__anio">2019–2020</span><div><h4>Los cimientos</h4><p>Tecnólogo en sistemas y primeros desarrollos de software.</p></div></li>
+          <li><span class="recorrido__anio">2023–2024</span><div><h4>Ingeniero, docente y speaker</h4><p>Ingeniero de sistemas, profesor y primera charla.</p></div></li>
+          <li><span class="recorrido__anio">2025</span><div><h4>Tres países, una nube</h4><p>Software en la nube para Colombia, Chile y EE. UU.</p></div></li>
+          <li><span class="recorrido__anio">2026</span><div><h4>Arquitecto en AWS</h4><p>Certificado como arquitecto de soluciones en AWS.</p></div></li>
+          <li class="recorrido__hoy"><span class="recorrido__anio">Hoy</span><div><h4>Magíster en IA y productos propios</h4><p>Aplico la maestría en IA en mis propios productos.</p></div></li>
         </ol>
       </div>
     </div>
   
-  </section>
-  <!-- COMUNIDAD: un acceso a cada subpágina -->
-  <section class="seccion" id="explora">
-    <div class="contenedor">
-      <header class="seccion__cabeza revela">
-        <p class="sobre"><span class="lambda" aria-hidden="true"></span>Comunidad</p>
-        <h2>Lo que comparto.</h2>
-        <p class="bajada">Comparto lo que aprendo en comunidades y universidades.</p>
-      </header>
-      <ul class="accesos">
-        <li class="revela"><a class="acceso" href="charlas/">
-          <span class="acceso__vista marco16" data-banners="cun-encuentro-ingenieria-2026,juventudes-neiva-2026,usb-cali-2026,devfest-cali-2026,ucc-pasto-2026,aws-argentina-2026,aws-data-mosquera-2026,aws-bolivia-2026,aws-student-bogota-2026" data-ruta="img/charlas/" aria-hidden="true"></span>
-          <span class="acceso__cuerpo"><span class="acceso__cifra"><strong>16</strong> <span>charlas y talleres</span></span>
-          <span class="acceso__texto">En comunidades de tecnología y universidades, en persona y en línea.</span>
-          <span class="acceso__ir">Ver las charlas <span aria-hidden="true">→</span></span></span></a></li>
-        <li class="revela"><a class="acceso" href="articulos/">
-          <span class="acceso__vista acceso__lomos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="acceso__cuerpo"><span class="acceso__cifra"><strong id="cuenta-articulos" data-fuente="data/articulos.json">8</strong> <span>artículos publicados</span></span>
-          <span class="acceso__texto">Investigación con DOI y guías técnicas en AWS.</span>
-          <span class="acceso__ir">Ver los artículos <span aria-hidden="true">→</span></span></span></a></li>
-        <li class="revela"><a class="acceso" href="tecnologias/">
-          <span class="acceso__vista acceso__logos" aria-hidden="true"><img src="img/logos/aws.svg" alt="" width="34" height="34"><img src="img/logos/python.svg" alt="" width="34" height="34"><img src="img/logos/typescript.svg" alt="" width="34" height="34"><img src="img/logos/terraform.svg" alt="" width="34" height="34"><img src="img/logos/react.svg" alt="" width="34" height="34"><img src="img/logos/postgresql.svg" alt="" width="34" height="34"><img src="img/logos/docker.svg" alt="" width="34" height="34"><img src="img/logos/claude.svg" alt="" width="34" height="34"></span>
-          <span class="acceso__cuerpo"><span class="acceso__cifra"><strong>27</strong> <span>tecnologías</span></span>
-          <span class="acceso__texto">Las herramientas con las que llevo una idea a producción.</span>
-          <span class="acceso__ir">Ver las tecnologías <span aria-hidden="true">→</span></span></span></a></li>
-      </ul>
-    </div>
   </section>
   <!-- CONTACTO -->
   <section class="contacto" id="contacto">
@@ -395,17 +355,12 @@ d.lang=q;if(q==="en"){d.classList.add("i18n-espera");setTimeout(function(){d.cla
 
 <footer class="pie">
   <div class="contenedor pie__fila">
-    <ul class="pie__redes" aria-label="Redes y perfiles">
-      <li><a class="pie__red" href="https://github.com/AndresDFX" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
-      <li><a class="pie__red" href="https://www.linkedin.com/in/andresdfx" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
-      <li><a class="pie__red" href="https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0002515954" target="_blank" rel="noopener" aria-label="CvLAC"><svg class="red__trazo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.5 1.8-2.3 3.2-2.3s2.6.8 3.2 2.3M14.5 10h4M14.5 13.5h3"/></svg></a></li>
-    </ul>
     <p>© <span id="anio">2026</span> Julian Castaño</p>
   </div>
 </footer>
 
-<script src="data/textos.js?v=20261206s"></script>
-<script src="js/ajustes.js?v=20261206s"></script>
-<script src="js/sitio.js?v=20261206s"></script>
+<script src="data/textos.js?v=20261206z"></script>
+<script src="js/ajustes.js?v=20261206z"></script>
+<script src="js/sitio.js?v=20261206z"></script>
 </body>
 </html>

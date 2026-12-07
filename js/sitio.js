@@ -555,7 +555,8 @@
   for (const marco of marcos) {
     const mini = marco.closest("a");
     if (!mini) continue;
-    const fuentes = charlas ? charlas.fuentes : desdeAtributo(marco);
+    const deCharlas = marco.classList.contains("cifra-charlas__marco");
+    const fuentes = charlas && deCharlas ? charlas.fuentes : desdeAtributo(marco);
     const N = fuentes.length;
     if (!N) continue;
     const capas = [];
@@ -599,6 +600,7 @@
     mini.addEventListener("focus", () => { miniFoco = true; programarMini(); });
     mini.addEventListener("blur", () => { miniFoco = false; programarMini(); });
     mini.addEventListener("click", (e) => {
+      if (!deCharlas) return;
       if (charlas) { charlas.ir(k); return; }
       if (k > 0 && !e.metaKey && !e.ctrlKey) { const u = new URL(mini.href); u.searchParams.set("charla", String(k)); mini.href = u.href; }
     });
@@ -1084,4 +1086,34 @@
       vigilar(pedir);
     }
   }
+})();
+
+/* Kicker del héroe: rota los roles cada 2,5 s; quieto con movimiento reducido o pestaña oculta. */
+(function () {
+  var giro = document.querySelector(".roles__giro");
+  if (!giro) return;
+  var items = giro.querySelectorAll(".roles__item"), i = 0, reloj = null;
+  var quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function paso() {
+    var viejo = items[i];
+    viejo.classList.remove("activo"); viejo.classList.add("saliendo");
+    setTimeout(function () { viejo.classList.remove("saliendo"); }, 460);
+    i = (i + 1) % items.length;
+    items[i].classList.add("activo");
+  }
+  function ajustar() {
+    clearInterval(reloj); reloj = null;
+    if (!quieto.matches && !document.hidden) reloj = setInterval(paso, 2500);
+  }
+  document.addEventListener("visibilitychange", ajustar);
+  if (quieto.addEventListener) quieto.addEventListener("change", ajustar);
+  ajustar();
+})();
+
+/* Enlaces viejos a la sección «Lo que comparto» (ya no existe): van a Sobre mí, donde están las cifras que llevan a cada subpágina. */
+(function () {
+  if (!/^#(explora|comunidad)$/.test(location.hash)) return;
+  history.replaceState(null, "", "#sobre-mi");
+  function ir() { var d = document.getElementById("sobre-mi"); if (d) d.scrollIntoView({ behavior: "instant" }); }
+  ir(); window.addEventListener("load", function () { setTimeout(ir, 0); });
 })();

@@ -518,7 +518,7 @@ html:not(.js) .leyenda__pausa { display: none; }
   .retrato { position: static; }
   .retrato__marco { aspect-ratio: 4 / 5; max-width: 420px; margin-inline: auto; }
   .retrato__marca { width: 26%; }
-  .cifras { grid-template-columns: repeat(4, 1fr); }
+  .cifras { grid-template-columns: 1fr 1fr; max-width: 560px; margin-inline: auto; width: 100%; }
 }
 @media (max-width: 560px) {
   .cifras { grid-template-columns: 1fr 1fr; }
@@ -1100,3 +1100,32 @@ html:not(.js) .muro__barra { display: none; }
 
 /* Pie: solo redes (en el inicio) y el copyright, centrados. */
 .pie__fila { flex-direction: column; justify-content: center; gap: 12px; text-align: center; }
+
+/* Kicker del héroe: el rol rota en una línea; el hueco lo reserva el rol más largo. */
+.roles__giro { display: inline-grid; overflow: hidden; }
+.roles__item { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transform: translateY(70%); transition: opacity .45s ease, transform .45s ease; }
+.roles__item.activo { opacity: 1; transform: none; }
+.roles__item.saliendo { opacity: 0; transform: translateY(-70%); }
+.roles__todos { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .roles__giro { display: none; }
+  .roles__todos { display: inline; }
+  .roles { flex-wrap: wrap; align-items: flex-start; }
+  .roles .lambda { margin-top: 0; }
+}
+
+/* Voltear: sin texto visible; un ↻ discreto en la esquina (también para el dedo) y foco visible. */
+.producto__voltear {
+  position: absolute; top: 10px; right: 10px; margin: 0; padding: 0; justify-content: center;
+  width: 44px; height: 44px; min-height: 44px; border-radius: 50%; font-size: 1.15rem; color: var(--suave); opacity: .75;
+}
+.producto__voltear:hover, .producto__voltear:focus-visible { opacity: 1; }
+.producto__voltear:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.producto__cara { position: relative; }
+.cifras .cifra-articulos__marco { --desenfoque: 9px; }
+html:not(.js) .cifra-articulos__marco { background: var(--fondo-2); }
+/* Años agrupados (2019–2020) en una sola línea. */
+.recorrido li { grid-template-columns: 80px 1fr; }
+.recorrido__anio { white-space: nowrap; }
+@media (max-width: 560px) { .recorrido li { grid-template-columns: 1fr; } }
+.heroe__bajada { font-size: clamp(1rem, 1.25vw, 1.06rem); }
