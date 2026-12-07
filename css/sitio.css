@@ -489,6 +489,18 @@ html:not(.js) .leyenda__pausa { display: none; }
   transition: background-color .35s, border-color .35s, box-shadow .35s;
 }
 .recorrido li.pasado::before { background: var(--lima); border-color: var(--lima); box-shadow: 0 0 0 4px rgba(200, 241, 80, .14); }
+/* «Hoy» resalta: más grande (escalado, así conserva el centro en todos los tamaños), borde lima
+   desde el principio, y al llegar la línea se llena y late con un halo suave. */
+.recorrido li.recorrido__hoy::before { transform: scale(1.55); border-color: var(--lima); box-shadow: 0 0 0 3px rgba(200, 241, 80, .12); }
+.recorrido li.recorrido__hoy.pasado::before { background: var(--lima); animation: hoyLate 2.2s ease-out infinite; }
+@keyframes hoyLate {
+  0% { box-shadow: 0 0 0 0 rgba(200, 241, 80, .55), 0 0 10px rgba(200, 241, 80, .45); }
+  70% { box-shadow: 0 0 0 7px rgba(200, 241, 80, 0), 0 0 10px rgba(200, 241, 80, .45); }
+  100% { box-shadow: 0 0 0 0 rgba(200, 241, 80, 0), 0 0 10px rgba(200, 241, 80, .45); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recorrido li.recorrido__hoy.pasado::before { animation: none; box-shadow: 0 0 0 4px rgba(200, 241, 80, .22), 0 0 10px rgba(200, 241, 80, .45); }
+}
 .recorrido__anio { font: 600 .92rem/1.55 var(--fuente-titulo); color: var(--violeta-claro); }
 .recorrido h4 { margin: 0; font: 600 1.03rem/1.35 var(--fuente-titulo); }
 .recorrido p { margin: 3px 0 0; color: var(--suave); font-size: .93rem; line-height: 1.5; }

@@ -1129,19 +1129,27 @@
     addEventListener("resize", pintar);
     if ("ResizeObserver" in window) { const ro = new ResizeObserver(pintar); ro.observe(recorrido); hitos.forEach((h) => ro.observe(h)); }
     if (!quieto) {
-      const arrancar = () => {
-        let inicio = 0;
-        const paso = (t) => {
-          if (!inicio) inicio = t;
-          const x = Math.min(1, (t - inicio) / DURA);
-          lleno = x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;   // suave al salir y al llegar
-          pintar();
-          if (x < 1) requestAnimationFrame(paso);
-        };
-        requestAnimationFrame(paso);
+      // Un ciclo de unos 12 s mientras la sección esté a la vista: crece (3,5 s), se queda llena,
+      // se vacía suave (1,2 s), una pausa corta y vuelve a crecer. Al salir de pantalla se reinicia.
+      const VACIA = 1200, PAUSA = 800, CICLO = 12000;
+      const suave = (x) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
+      let cuadro = 0, inicio = 0;
+      const paso = (t) => {
+        if (!inicio) inicio = t;
+        const c = (t - inicio) % CICLO;
+        if (c < DURA) lleno = suave(c / DURA);
+        else if (c < CICLO - VACIA - PAUSA) lleno = 1;
+        else if (c < CICLO - PAUSA) lleno = 1 - suave((c - (CICLO - VACIA - PAUSA)) / VACIA);
+        else lleno = 0;
+        pintar();
+        cuadro = requestAnimationFrame(paso);
       };
+      const parar = () => { cancelAnimationFrame(cuadro); cuadro = 0; inicio = 0; lleno = 0; pintar(); };
       if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); arrancar(); } }, { threshold: 0.3 });
+        const io = new IntersectionObserver(([e]) => {
+          if (e.isIntersecting) { if (!cuadro) cuadro = requestAnimationFrame(paso); }
+          else if (cuadro) parar();
+        }, { threshold: 0.3 });
         io.observe(recorrido);
       } else { lleno = 1; pintar(); }
     }
