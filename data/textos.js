@@ -196,7 +196,8 @@ window.TEXTOS = {
     "Todos los años": "All years",
     "{n} publicados": "{n} published",
     "{n} de {N} publicados": "{n} of {N} published",
-    "Leer en AWS Builder Center": "Read on AWS Builder Center",
+    "Leer artículo": "Read article",
+    "Cerrar": "Close",
     "Leer el artículo": "Read the article",
     "(se abre en otra pestaña)": "(opens in a new tab)",
 

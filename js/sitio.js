@@ -728,6 +728,7 @@
       b.tabIndex = i === 0 ? 0 : -1;
       b.setAttribute("aria-expanded", "false");
       b.setAttribute("aria-controls", "ficha");
+      b.setAttribute("aria-haspopup", "dialog");
       const titulo = el("span", "libro__titulo", d.tituloCorto || d.titulo);
       if (d.idioma && d.idioma !== "es") titulo.lang = d.idioma;
       titulo.setAttribute("aria-hidden", "true");
@@ -742,67 +743,140 @@
     const rotularLibros = () => libros.forEach(({ d, b }) => b.setAttribute("aria-label", `${d.titulo} — ${tipoDe(d).largo}, ${d.medio}, ${fechaDe(d)}`));
     rotularLibros();
 
-    // La ficha flotante.
+    // La ficha: un recuadro al lado del libro con una flecha que lo señala (en el celular, o si no
+    // cabe al lado, sube desde abajo como una hoja). Lleva la miniatura del artículo —un enlace de
+    // verdad—, el tipo y la fecha, el título completo y «Leer artículo».
+    const rutaImagenes = raiz.dataset.imagenes || "";
     const ficha = el("div", "ficha oculta");
     ficha.id = "ficha";
-    ficha.setAttribute("role", "group");
+    ficha.setAttribute("role", "dialog");
     ficha.setAttribute("aria-labelledby", "ficha-titulo");
+    const fMini = el("a", "ficha__miniatura");
+    fMini.target = "_blank";
+    fMini.rel = "noopener";
+    fMini.tabIndex = -1;                       // mismo destino que «Leer artículo»: un solo enlace para teclado y lector
+    fMini.setAttribute("aria-hidden", "true");
+    const fPic = el("picture");
+    const fWebp = el("source");
+    fWebp.type = "image/webp";
+    const fImg = el("img");
+    fImg.alt = "";
+    fImg.width = 480;
+    fImg.height = 270;
+    fImg.decoding = "async";
+    fImg.addEventListener("error", () => { fMini.hidden = true; ficha.classList.add("sin-miniatura"); });
+    fPic.append(fWebp, fImg);
+    fMini.append(fPic);
+    const fCab = el("div", "ficha__cab");
     const fTipo = el("span", "etiqueta ficha__tipo");
     const fMeta = el("p", "ficha__meta");
+    fCab.append(fTipo, fMeta);
     const fTitulo = el("p", "ficha__titulo");
     fTitulo.id = "ficha-titulo";
     const fTemas = el("p", "ficha__temas");
-    const fEnlace = el("a", "ficha__enlace");
-    fEnlace.target = "_blank";
-    fEnlace.rel = "noopener";
-    ficha.append(fTipo, fMeta, fTitulo, fTemas, fEnlace);
+    const fAcc = el("div", "ficha__acciones");
+    const fLeer = el("a", "boton boton--lima boton--chico ficha__leer");
+    fLeer.target = "_blank";
+    fLeer.rel = "noopener";
+    const fDoi = el("span", "ficha__doi");
+    fAcc.append(fLeer, fDoi);
+    const fCerrar = el("button", "ficha__cerrar");
+    fCerrar.type = "button";
+    fCerrar.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    ficha.append(fMini, fCab, fTitulo, fTemas, fAcc, fCerrar);
 
     const fallback = raiz.querySelector(".publicaciones");
     if (fallback) fallback.remove();
     raiz.append(barra, ol, ficha);
     raiz.classList.add("listo");
 
-    // Abrir y cerrar la ficha: las mismas razones que la tarjeta del gráfico.
+    // Abrir y cerrar la ficha. Se asoma con el mouse encima o con el foco del teclado (y se va sola
+    // al salir); un clic, un toque, Enter o Espacio la abren de verdad: queda puesta y el foco entra
+    // a ella. Se cierra con Escape, con su ✕ o tocando fuera, y el foco vuelve al libro.
     let actual = -1;
-    const razones = new Set();  // puntero · foco · toque
+    const razones = new Set();  // puntero · foco · toque · fija
     let reloj = 0;
     let callado = false;
     const visibles = () => libros.filter((l) => l.visible);
+    const angosta = matchMedia("(max-width: 640px)");
 
     const acomodar = () => {
       if (actual < 0) return;
-      const caja = raiz.getBoundingClientRect();
       const r = libros[actual].b.getBoundingClientRect();
-      const w = ficha.offsetWidth, h = ficha.offsetHeight;
       const cab = (document.getElementById("cabecera") || { offsetHeight: 0 }).offsetHeight;
-      const arriba = cab + 8, abajo = innerHeight - 8;
-      const izq = 8, der = innerWidth - 8;
-      const opciones = [
-        { x: r.right + 14, y: r.top + 4 },                 // a la derecha
-        { x: r.left - 14 - w, y: r.top + 4 },              // a la izquierda
-        { x: r.left + r.width / 2 - w / 2, y: r.top - h - 12 },  // encima
-        { x: r.left + r.width / 2 - w / 2, y: r.bottom + 12 },   // debajo
-      ];
-      const cabe = (o) => o.x >= izq && o.x + w <= der && o.y >= arriba && o.y + h <= abajo;
-      let o = opciones.find(cabe);
-      if (!o) {
-        // Ninguna cabe entera: la de encima, recortada a la pantalla.
-        o = { x: opciones[2].x, y: opciones[2].y };
-        o.x = Math.min(Math.max(o.x, izq), der - w);
-        o.y = Math.min(Math.max(o.y, arriba), abajo - h);
+      const arriba = cab + 8, abajo = innerHeight - 8, izq = 8, der = innerWidth - 8;
+      if (!angosta.matches) {
+        ficha.classList.remove("ficha--hoja");
+        const caja = raiz.getBoundingClientRect();
+        const w = ficha.offsetWidth, h = ficha.offsetHeight;
+        const ancla = r.top + r.height * 0.4;                  // la flecha apunta a la parte alta del lomo
+        const yLado = Math.min(Math.max(ancla - h / 2, arriba), abajo - h);
+        const xVert = Math.min(Math.max(r.left + r.width / 2 - w / 2, izq), der - w);
+        const opciones = [
+          { x: r.right + 16, y: yLado, flecha: "izquierda" },  // a la derecha del libro
+          { x: r.left - 16 - w, y: yLado, flecha: "derecha" }, // a la izquierda
+          { x: xVert, y: r.top - 16 - h, flecha: "abajo" },    // encima
+          { x: xVert, y: r.bottom + 16, flecha: "arriba" },    // debajo
+        ];
+        const o = opciones.find((q) => q.x >= izq && q.x + w <= der && q.y >= arriba && q.y + h <= abajo);
+        if (o) {
+          const lateral = o.flecha === "izquierda" || o.flecha === "derecha";
+          const pos = lateral ? ancla - o.y : r.left + r.width / 2 - o.x;
+          ficha.dataset.flecha = o.flecha;
+          ficha.style.setProperty("--flecha", `${Math.round(Math.min(Math.max(pos, 20), (lateral ? h : w) - 20))}px`);
+          ficha.style.left = `${Math.round(o.x - caja.left)}px`;
+          ficha.style.top = `${Math.round(o.y - caja.top)}px`;
+          return;
+        }
       }
-      ficha.style.left = `${Math.round(o.x - caja.left)}px`;
-      ficha.style.top = `${Math.round(o.y - caja.top)}px`;
+      ficha.classList.add("ficha--hoja");
+      delete ficha.dataset.flecha;
+      ficha.style.left = ficha.style.top = "";
     };
 
-    const cerrar = () => {
+    const llenar = ({ d, b }) => {
+      const t = tipoDe(d);
+      b.classList.add("abierto");
+      b.setAttribute("aria-expanded", "true");
+      fMini.hidden = !rutaImagenes;
+      ficha.classList.toggle("sin-miniatura", !rutaImagenes);
+      if (rutaImagenes) { fWebp.srcset = `${rutaImagenes}${d.id}.webp`; fImg.src = `${rutaImagenes}${d.id}.jpg`; fMini.href = d.url; }
+      fTipo.textContent = t.chip;
+      fTipo.classList.toggle("etiqueta--aws", d.tipo === "aws");
+      const medio = d.medio && d.medio !== tipoBase(d).chip ? d.medio : "";
+      fMeta.textContent = [medio, mayus(fechaDe(d))].filter(Boolean).join(" · ");
+      fTitulo.textContent = d.titulo;
+      if (d.idioma && d.idioma !== "es") fTitulo.lang = d.idioma; else fTitulo.removeAttribute("lang");
+      fTemas.textContent = (d.temas || []).join(" · ");
+      fTemas.hidden = !(d.temas || []).length;
+      fLeer.href = d.url;
+      fLeer.textContent = `${T("Leer artículo")} `;
+      const flecha = el("span", "", "→");
+      flecha.setAttribute("aria-hidden", "true");
+      fLeer.append(flecha);
+      fLeer.setAttribute("aria-label", `${T("Leer artículo")} ${T("(se abre en otra pestaña)")}`);
+      fDoi.textContent = d.doi ? `DOI ${d.doi}` : "";
+      fDoi.hidden = !d.doi;
+      fCerrar.setAttribute("aria-label", T("Cerrar"));
+    };
+
+    const volverAl = (b) => { callado = true; b.focus({ preventScroll: true }); callado = false; };
+    // modo: "" (se fue sola), "cerrar" (la ✕: el foco vuelve siempre), "fuera" (un toque fuera).
+    const cerrar = (modo = "") => {
       clearTimeout(reloj);
       razones.clear();
       if (actual < 0) return;
-      libros[actual].b.classList.remove("abierto");
-      libros[actual].b.setAttribute("aria-expanded", "false");
+      const { b } = libros[actual];
+      const enFicha = ficha.contains(document.activeElement);
+      b.classList.remove("abierto");
+      b.setAttribute("aria-expanded", "false");
       actual = -1;
       ficha.classList.add("oculta");
+      ficha.classList.remove("entra");
+      if (modo === "fuera") {
+        // Primero el navegador pone el foco donde se tocó; si quedó perdido, vuelve al libro.
+        if (enFicha) setTimeout(() => { const a = document.activeElement; if (actual < 0 && (!a || a === document.body)) volverAl(b); }, 300);
+      } else if (enFicha || modo === "cerrar") volverAl(b);
     };
     const abrir = (k, razon) => {
       clearTimeout(reloj);
@@ -810,25 +884,7 @@
         razones.clear();
         if (actual >= 0) { libros[actual].b.classList.remove("abierto"); libros[actual].b.setAttribute("aria-expanded", "false"); }
         actual = k;
-        const { d, b } = libros[k];
-        const t = tipoDe(d);
-        b.classList.add("abierto");
-        b.setAttribute("aria-expanded", "true");
-        fTipo.textContent = t.chip;
-        fTipo.classList.toggle("etiqueta--aws", d.tipo === "aws");
-        fMeta.textContent = `${d.medio} · ${mayus(fechaDe(d))}`;
-        fTitulo.textContent = d.titulo;
-        if (d.idioma && d.idioma !== "es") fTitulo.lang = d.idioma; else fTitulo.removeAttribute("lang");
-        fTemas.textContent = (d.temas || []).join(" · ");
-        fTemas.hidden = !(d.temas || []).length;
-        fEnlace.href = d.url;
-        fEnlace.innerHTML = "";
-        const leer = d.doi ? `DOI ${d.doi}` : T(d.tipo === "aws" ? "Leer en AWS Builder Center" : "Leer el artículo");
-        fEnlace.append(`${leer} `);
-        const flecha = el("span", "", "↗");
-        flecha.setAttribute("aria-hidden", "true");
-        fEnlace.append(flecha);
-        fEnlace.setAttribute("aria-label", `${leer} ${T("(se abre en otra pestaña)")}`);
+        llenar(libros[k]);
         ficha.classList.remove("oculta");
         if (!quieto) { ficha.classList.remove("entra"); void ficha.offsetWidth; ficha.classList.add("entra"); }
         acomodar();
@@ -842,9 +898,19 @@
     };
     const dentro = (n) => n && (ficha.contains(n) || libros.some((l) => l.b === n));
 
+    // Las miniaturas se piden la primera vez que alguien se acerca al estante.
+    let precargadas = false;
+    const precargar = () => {
+      if (precargadas || !rutaImagenes) return;
+      precargadas = true;
+      libros.forEach(({ d }) => { const i = new Image(); i.decoding = "async"; i.src = `${rutaImagenes}${d.id}.webp`; });
+    };
+    ol.addEventListener("pointerover", precargar, { once: true });
+    ol.addEventListener("focusin", precargar, { once: true });
+
     libros.forEach((l, k) => {
       const b = l.b;
-      b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") abrir(k, "puntero"); });
+      b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && !razones.has("fija")) abrir(k, "puntero"); });
       b.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && k === actual) soltar("puntero", 250); });
       b.addEventListener("focus", () => {
         libros.forEach((o) => { o.b.tabIndex = o === l ? 0 : -1; });
@@ -852,22 +918,22 @@
       });
       let tipo = "";
       b.addEventListener("pointerdown", (e) => { tipo = e.pointerType; });
-      b.addEventListener("click", (e) => {
-        if (e.detail === 0) {           // Enter o Espacio: la ficha ya está abierta; el foco va al enlace
-          abrir(k, "foco");
-          fEnlace.focus();
-        } else if (tipo === "touch" || tipo === "pen") {
-          abrir(k, "toque");
-        } else {
-          abrir(k, "puntero");
-        }
+      b.addEventListener("click", () => {
+        const razon = tipo === "touch" || tipo === "pen" ? "toque" : tipo === "mouse" ? "puntero" : "foco";
         tipo = "";
+        // Otra vez sobre el mismo libro con la ficha puesta: se cierra (como cualquier desplegable).
+        if (k === actual && razones.has("fija")) { cerrar("cerrar"); return; }
+        abrir(k, razon);
+        razones.add("fija");
+        precargar();
+        fLeer.focus({ preventScroll: true });
       });
     });
+    fCerrar.addEventListener("click", () => cerrar("cerrar"));
     ficha.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && actual >= 0) { clearTimeout(reloj); razones.add("puntero"); } });
     ficha.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") soltar("puntero", 250); });
     ficha.addEventListener("focusin", () => { if (actual >= 0) { clearTimeout(reloj); razones.add("foco"); } });
-    raiz.addEventListener("focusout", (e) => { if (!dentro(e.relatedTarget)) soltar("foco"); });
+    raiz.addEventListener("focusout", (e) => { if (!dentro(e.relatedTarget)) { razones.delete("fija"); soltar("foco"); } });
 
     // Flechas del teclado para moverse por el estante.
     ol.addEventListener("keydown", (e) => {
@@ -884,18 +950,12 @@
     let toqueFuera = null;
     document.addEventListener("pointerdown", (e) => {
       const fueraDe = !e.target.closest(".libro, .ficha");
-      if (e.pointerType === "mouse") { if (fueraDe && actual >= 0) cerrar(); }
+      if (e.pointerType === "mouse") { if (fueraDe && actual >= 0) cerrar("fuera"); }
       else toqueFuera = fueraDe ? e.pointerId : null;
     }, true);
-    document.addEventListener("pointerup", (e) => { if (toqueFuera === e.pointerId) { toqueFuera = null; cerrar(); } }, true);
+    document.addEventListener("pointerup", (e) => { if (toqueFuera === e.pointerId) { toqueFuera = null; cerrar("fuera"); } }, true);
     document.addEventListener("pointercancel", () => { toqueFuera = null; }, true);
-    addEventListener("keydown", (e) => {
-      if (e.key !== "Escape" || actual < 0) return;
-      const volver = libros[actual].b;
-      const desdeFicha = ficha.contains(document.activeElement);
-      cerrar();
-      if (desdeFicha || document.activeElement === volver) { callado = true; volver.focus({ preventScroll: true }); callado = false; }
-    });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && actual >= 0) cerrar(); });
     let pendiente = false;
     const reacomodar = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; acomodar(); }); } };
     ol.addEventListener("scroll", () => {
@@ -1051,44 +1111,39 @@
     programar();
   }
 
-  // El recorrido se llena a medida que se baja.
+  // El recorrido: cuando entra en pantalla, la línea crece sola (unos 3,5 s) y enciende cada hito
+  // al pasar; al llegar a «Hoy» se queda llena. No depende del scroll. Con movimiento reducido, llena.
   const recorrido = document.getElementById("recorrido");
   if (recorrido) {
     const hitos = [...recorrido.children];
-    let pendiente = false;
-    // El centro de cada punto queda a 23 px del borde de arriba de su hito (ver el CSS).
-    const CENTRO = 23;
-    const medir = () => {
-      pendiente = false;
-      const largo = hitos[hitos.length - 1].offsetTop;
-      recorrido.style.setProperty("--alto-linea", `${largo}px`);
-      const caja = recorrido.getBoundingClientRect();
-      const meta = innerHeight * 0.62;
-      const lleno = Math.min(1, Math.max(0, (meta - caja.top - CENTRO) / Math.max(1, largo)));
-      recorrido.style.setProperty("--lleno", lleno.toFixed(3));
-      for (const h of hitos) h.classList.toggle("pasado", h.getBoundingClientRect().top + CENTRO <= meta);
+    const DURA = 3500;
+    let lleno = quieto ? 1 : 0;
+    const largo = () => hitos[hitos.length - 1].offsetTop;
+    const pintar = () => {
+      const L = largo();
+      recorrido.style.setProperty("--alto-linea", `${L}px`);
+      recorrido.style.setProperty("--lleno", lleno.toFixed(4));
+      for (const h of hitos) h.classList.toggle("pasado", h.offsetTop <= lleno * L + 0.5);
     };
-    const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } };
-    // Los hitos también cambian de alto o de lugar sin que cambie la ventana: el inglés, la fuente
-    // que termina de cargar, la columna que se estira al alto de las tarjetas. Sin volver a medir,
-    // la línea se quedaba corta antes del último punto.
-    const vigilar = (f) => {
-      if (!("ResizeObserver" in window)) return;
-      const ro = new ResizeObserver(f);
-      ro.observe(recorrido); hitos.forEach((h) => ro.observe(h));
-    };
-    if (quieto) {
-      const fijar = () => recorrido.style.setProperty("--alto-linea", `${hitos[hitos.length - 1].offsetTop}px`);
-      recorrido.style.setProperty("--lleno", "1");
-      hitos.forEach((h) => h.classList.add("pasado"));
-      fijar();
-      addEventListener("resize", fijar);
-      vigilar(fijar);
-    } else {
-      addEventListener("scroll", pedir, { passive: true });
-      addEventListener("resize", pedir);
-      medir();
-      vigilar(pedir);
+    pintar();
+    addEventListener("resize", pintar);
+    if ("ResizeObserver" in window) { const ro = new ResizeObserver(pintar); ro.observe(recorrido); hitos.forEach((h) => ro.observe(h)); }
+    if (!quieto) {
+      const arrancar = () => {
+        let inicio = 0;
+        const paso = (t) => {
+          if (!inicio) inicio = t;
+          const x = Math.min(1, (t - inicio) / DURA);
+          lleno = x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;   // suave al salir y al llegar
+          pintar();
+          if (x < 1) requestAnimationFrame(paso);
+        };
+        requestAnimationFrame(paso);
+      };
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); arrancar(); } }, { threshold: 0.3 });
+        io.observe(recorrido);
+      } else { lleno = 1; pintar(); }
     }
   }
 })();
