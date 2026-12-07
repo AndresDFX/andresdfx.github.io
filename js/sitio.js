@@ -631,7 +631,11 @@
       io.unobserve(e.target);
       setTimeout(() => contar(e.target), 120 + Number(getComputedStyle(e.target.closest(".cifra") || e.target).getPropertyValue("--i") || 0) * 90);
     }), { threshold: 0.6 });
-    nums.forEach((el) => { el.textContent = (el.dataset.antes || "") + "0"; io.observe(el); });
+    // El ancho final se fija antes de contar: el título no salta mientras sube el número.
+    nums.forEach((el) => {
+      if (!el.classList.contains("cifra__num")) { el.style.display = "inline-block"; el.style.minWidth = `${el.getBoundingClientRect().width}px`; }
+      el.textContent = (el.dataset.antes || "") + "0"; io.observe(el);
+    });
   }
 
   // El número de artículos de la portada sale de los mismos datos que el estante.
