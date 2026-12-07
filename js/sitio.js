@@ -1154,9 +1154,19 @@
   const secciones = [...document.querySelectorAll("main > section")];
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
   if (!secciones.length) return;
-  let reloj = 0, tocando = false, ultimo = -1;
+  let reloj = 0, tocando = false, ultimo = -1, gesto = 0, yProgramada = 0;
+  // Solo después de un gesto de la persona (rueda, dedo, teclas de desplazamiento). Un enlace del
+  // menú o un cambio de ancla ya llegan exactos, y tocarlos a medio camino los cortaba.
+  const marcarGesto = () => { gesto = performance.now(); };
+  addEventListener("wheel", marcarGesto, { passive: true });
+  addEventListener("touchmove", marcarGesto, { passive: true });
+  addEventListener("keydown", (e) => { if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].includes(e.key)) marcarGesto(); });
+  document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest('a[href*="#"]')) gesto = 0; }, true);
+  addEventListener("hashchange", () => { gesto = 0; });
   const alinear = () => {
     if (quieto.matches || tocando || document.hidden) return;
+    if (!gesto || performance.now() - gesto > 2000) return;
+    if (Math.abs(scrollY - yProgramada) > 1) return;     // todavía se está moviendo: espera el próximo final
     const cab = document.getElementById("cabecera")?.getBoundingClientRect().bottom || 0;
     const ventana = Math.min(64, innerHeight * 0.06);
     let mejor = null;
@@ -1168,9 +1178,10 @@
     if (mejor === null || scrollY + mejor > fin + 1 || scrollY + mejor < 0) return;
     if (Math.abs(scrollY - ultimo) < 1) return;            // ya alineado por esta misma vía
     ultimo = scrollY + mejor;
+    gesto = 0;
     scrollBy({ top: mejor, behavior: "smooth" });
   };
-  const programar = () => { clearTimeout(reloj); reloj = setTimeout(alinear, 160); };
+  const programar = () => { clearTimeout(reloj); yProgramada = scrollY; reloj = setTimeout(alinear, 160); };
   if ("onscrollend" in window) addEventListener("scrollend", programar, { passive: true });
   else addEventListener("scroll", programar, { passive: true });
   addEventListener("touchstart", () => { tocando = true; clearTimeout(reloj); }, { passive: true });
