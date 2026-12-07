@@ -180,9 +180,11 @@ h2 {
   font: 700 clamp(2.6rem, 6.2vw, 4.6rem)/1.02 var(--fuente-titulo);
   letter-spacing: -.035em;
 }
+/* El nombre en el héroe: blanco parejo (contraste alto sobre el fondo oscuro) con un subrayado lima. */
 .nombre {
-  background: linear-gradient(100deg, #ebe7ff 0%, #a99cff 52%, #c8f150 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: #fff;
+  text-decoration: underline; text-decoration-color: var(--lima); text-decoration-thickness: 2px; text-underline-offset: 4px;
+  text-decoration-skip-ink: auto;
 }
 .heroe__bajada { margin: 0; max-width: 52ch; color: var(--suave); font-size: clamp(1.02rem, 1.4vw, 1.14rem); }
 .heroe__acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
