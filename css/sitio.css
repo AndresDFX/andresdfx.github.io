@@ -903,13 +903,18 @@ html:not(.js) .leyenda__pausa { display: none; }
 .idioma button:hover { color: var(--tinta); }
 .idioma button[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); }
 html:not(.js) .ajustes { display: none; }
-@media (max-width: 860px) { .cabecera__fila { gap: 12px; } }
+@media (max-width: 860px) {
+  .cabecera__fila { gap: 12px; }
+  /* ES/EN de 40 px (el menú ya mide 44): se tocan con el dedo sin errar. */
+  .idioma { padding: 2px; }
+  .idioma button { min-width: 40px; min-height: 40px; }
+}
 @media (max-width: 480px) {
   .cabecera__fila { gap: 8px; }
   .marca span { font-size: .98rem; }
-  .ajustes { gap: 4px; margin-left: auto; }
-  .idioma button { min-width: 34px; padding: 0 6px; }
-  .cabecera__menu { width: 40px; height: 40px; margin-left: 0; }
+  .ajustes { gap: 6px; margin-left: auto; }
+  .idioma button { padding: 0 6px; }
+  .cabecera__menu { margin-left: 0; }
 }
 @media (max-width: 370px) { .marca span { display: none; } }
 
@@ -1170,11 +1175,13 @@ html:not(.js) .cifra-articulos__marco { background: var(--fondo-2); }
 .red-correo.copiado .red-correo__aviso { opacity: 1; }
 @media (max-width: 480px) { .red-correo > a { flex: 1; } .red-correo__copiar { flex: none !important; } }
 
-/* ══ Inicio: cada sección ocupa exactamente una pantalla ═══════════════════
+/* ══ Inicio en escritorio: cada sección ocupa exactamente una pantalla ══════════
    Pantalla = alto de la ventana (svh: estable aunque la barra del navegador aparezca o se
    esconda) menos el encabezado, que es sticky y ocupa su lugar arriba. El pie va dentro de la
    pantalla de «Hablemos». Encajan al detenerse (proximity: nunca secuestra la rueda). Si la
-   ventana es muy baja, la sección crece (min-height) en vez de cortar contenido. */
+   ventana es muy baja, la sección crece (min-height) en vez de cortar contenido.
+   Solo desde 861 px: en el celular y la tableta vertical cada sección mide lo que su
+   contenido (ver «Inicio en el celular y la tableta vertical», al final). */
 :root {
   --cab-alto: calc(var(--cabecera) + 1px + env(safe-area-inset-top, 0px));
   --pie-alto: calc(46px + env(safe-area-inset-bottom, 0px));
@@ -1183,34 +1190,36 @@ html:not(.js) .cifra-articulos__marco { background: var(--fondo-2); }
 }
 @supports (height: 100svh) { :root { --pantalla: calc(100svh - var(--cab-alto)); --sec-pad: clamp(12px, 3.2svh, 44px); } }
 html.portada { scroll-padding-top: var(--cab-alto); }
-.portada main > section {
-  min-height: var(--pantalla); padding-block: var(--sec-pad);
-  display: flex; flex-direction: column; justify-content: center;
+@media (min-width: 861px) {
+  .portada main > section {
+    min-height: var(--pantalla); padding-block: var(--sec-pad);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .portada main > section > .contenedor { flex: 0 0 auto; }
+  .portada .contacto { min-height: calc(var(--pantalla) - var(--pie-alto)); }
+  .portada .pie { height: var(--pie-alto); padding: 0 0 env(safe-area-inset-bottom, 0px); display: flex; align-items: center; border-top: 1px solid var(--linea); }
+  .portada .pie p { font-size: .82rem; }
+
+  /* Héroe: el título nunca más alto de lo que la pantalla deja; el grafo toma el alto que sobra. */
+  .portada .heroe h1 { font-size: clamp(1.9rem, min(4.9vw, 6.6svh), 3.75rem); margin: clamp(8px, 1.6svh, 18px) 0; }
+  .portada .heroe .bocadito { margin-top: clamp(12px, 2.2svh, 22px); }
+  .portada .heroe__acciones { margin-top: clamp(14px, 2.8svh, 28px); }
+  .portada .constelacion { --alto-libre: calc(var(--pantalla) - 2 * var(--sec-pad) - 100px); }
+
+  /* Lo que construyo: encabezado corto y tarjetas a la medida del alto. */
+  .portada #productos .seccion__cabeza { margin-bottom: clamp(12px, 2.4svh, 32px); }
+  .portada #productos h2 { margin: 6px 0 4px; }
+  .portada .producto__cara { padding: clamp(14px, 2svh, 20px); }
+  .portada .producto--grande .producto__cara { padding: clamp(16px, 2.4svh, 26px); }
+  .portada .producto__logo { margin-bottom: clamp(8px, 1.4svh, 14px); }
+  .portada .producto__promesa { margin-top: clamp(6px, 1.2svh, 12px); }
+  .portada .producto__dorso p { font-size: .86rem; line-height: 1.45; margin-bottom: 8px; }
+  .portada .producto--grande .producto__dorso p { font-size: .95rem; }
+  .portada .producto__stack { gap: 6px 10px; padding-top: 10px; }
+  .portada .producto__stack li { font-size: .76rem; gap: 5px; }
+  .portada .producto__stack img { width: 18px; height: 18px; }
+  .portada .destacados { margin-bottom: 14px; gap: 14px; }
 }
-.portada main > section > .contenedor { flex: 0 0 auto; }
-.portada .contacto { min-height: calc(var(--pantalla) - var(--pie-alto)); }
-.portada .pie { height: var(--pie-alto); padding: 0 0 env(safe-area-inset-bottom, 0px); display: flex; align-items: center; border-top: 1px solid var(--linea); }
-.portada .pie p { font-size: .82rem; }
-
-/* Héroe: el título nunca más alto de lo que la pantalla deja; el grafo toma el alto que sobra. */
-.portada .heroe h1 { font-size: clamp(1.9rem, min(4.9vw, 6.6svh), 3.75rem); margin: clamp(8px, 1.6svh, 18px) 0; }
-.portada .heroe .bocadito { margin-top: clamp(12px, 2.2svh, 22px); }
-.portada .heroe__acciones { margin-top: clamp(14px, 2.8svh, 28px); }
-.portada .constelacion { --alto-libre: calc(var(--pantalla) - 2 * var(--sec-pad) - 100px); }
-
-/* Lo que construyo: encabezado corto y tarjetas a la medida del alto. */
-.portada #productos .seccion__cabeza { margin-bottom: clamp(12px, 2.4svh, 32px); }
-.portada #productos h2 { margin: 6px 0 4px; }
-.portada .producto__cara { padding: clamp(14px, 2svh, 20px); }
-.portada .producto--grande .producto__cara { padding: clamp(16px, 2.4svh, 26px); }
-.portada .producto__logo { margin-bottom: clamp(8px, 1.4svh, 14px); }
-.portada .producto__promesa { margin-top: clamp(6px, 1.2svh, 12px); }
-.portada .producto__dorso p { font-size: .86rem; line-height: 1.45; margin-bottom: 8px; }
-.portada .producto--grande .producto__dorso p { font-size: .95rem; }
-.portada .producto__stack { gap: 6px 10px; padding-top: 10px; }
-.portada .producto__stack li { font-size: .76rem; gap: 5px; }
-.portada .producto__stack img { width: 18px; height: 18px; }
-.portada .destacados { margin-bottom: 14px; gap: 14px; }
 
 /* Sobre mí: la foto se acomoda al alto (object-fit) y el recorrido termina al ras de las tarjetas. */
 @media (min-width: 861px) {
@@ -1222,18 +1231,20 @@ html.portada { scroll-padding-top: var(--cab-alto); }
 }
 
 /* Hablemos: la caja centrada en la pantalla. */
-.portada .contacto__caja { padding: clamp(22px, 4.5svh, 60px) clamp(20px, 5vw, 60px); }
-.portada .redes__titulo { margin-top: clamp(16px, 3svh, 28px); }
+@media (min-width: 861px) {
+  .portada .contacto__caja { padding: clamp(22px, 4.5svh, 60px) clamp(20px, 5vw, 60px); }
+  .portada .redes__titulo { margin-top: clamp(16px, 3svh, 28px); }
+}
 @media (min-width: 861px) {
   .portada .sobre-mi { height: calc(var(--pantalla) - 2 * var(--sec-pad) - 2px); }
   .portada .recorrido li { padding-block: clamp(4px, 1.1svh, 11px); }
   .portada .productos { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .portada main > section.heroe, .portada main > section.seccion, .portada main > section.contacto { padding-block: var(--sec-pad); }
 }
-.portada main > section.heroe, .portada main > section.seccion, .portada main > section.contacto { padding-block: var(--sec-pad); }
 .producto__nombre-dorso { display: none; }
 
-/* ── Celular y tableta vertical ───────────────────────────── */
-@media (max-width: 900px) {
+/* ── Ventana de 861 a 900 px: el héroe en una columna, dentro de su pantalla ── */
+@media (min-width: 861px) and (max-width: 900px) {
   /* Héroe: el texto arriba y el grafo en el alto que sobra (contenedor de tamaño). */
   .portada .heroe { justify-content: flex-start; }
   .portada .heroe > .heroe__rejilla { flex: 1 1 auto; display: flex; flex-direction: column; gap: clamp(10px, 2.2svh, 26px); }
@@ -1242,185 +1253,9 @@ html.portada { scroll-padding-top: var(--cab-alto); }
   .portada .invitacion { margin-bottom: 8px; }
   .portada .leyenda { margin-top: 6px; width: min(100%, 440px); }
 }
-@media (max-width: 860px) {
-  :root { --sec-pad: clamp(10px, 2svh, 26px); }
-
-  /* Lo que construyo: los siete en dos columnas; el reverso se abre como un panel encima. */
-  .portada #productos > .contenedor {
-    flex: 1 1 auto; position: relative;
-    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto repeat(4, 1fr); gap: 8px;
-  }
-  .portada #productos .seccion__cabeza { grid-column: 1 / -1; margin-bottom: 2px; }
-  .portada #productos h2 { font-size: clamp(1.6rem, 7vw, 2.2rem); }
-  .portada #productos .bajada { font-size: .95rem; }
-  .portada .destacados, .portada .productos { display: contents; }
-  .portada #p-arrienda { grid-column: 1 / -1; }
-  .portada .producto { position: static; perspective: none; }
-  .portada .producto.revela.visible { translate: none; }
-  .portada .producto__giro { transform: none !important; transform-style: flat; transition: none; }
-  .portada .producto__cara, .portada .producto--grande .producto__cara { padding: 10px 12px; }
-  .portada .producto--grande .producto__frente { background: var(--tarjeta); }
-  .portada .producto__frente { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto 1fr; column-gap: 10px; align-content: start; }
-  .portada .producto__frente .producto__logo, .portada .producto--grande .producto__frente .producto__logo { grid-row: 1 / 3; width: 34px; height: 34px; border-radius: 10px; margin: 0; align-self: center; }
-  .portada .producto__frente h3, .portada .producto--grande .producto__frente h3 { font-size: 1rem; align-self: end; padding-right: 26px; }
-  .portada .producto__frente .producto__tipo { margin: 0; font-size: .74rem; line-height: 1.25; }
-  .portada .producto__frente .producto__promesa, .portada .producto--grande .producto__frente .producto__promesa { grid-column: 1 / -1; max-width: none; margin-top: 8px; font-size: .84rem; line-height: 1.35; }
-  .portada .producto__voltear { top: 2px; right: 2px; width: 36px; height: 36px; min-height: 36px; font-size: 1rem; }
-  .portada .producto__dorso {
-    position: absolute; z-index: 4; top: 0; bottom: 0;
-    left: max(20px, env(safe-area-inset-left, 0px)); right: max(20px, env(safe-area-inset-right, 0px));
-    transform: none; backface-visibility: visible; -webkit-backface-visibility: visible;
-    justify-content: center; padding: 22px 20px; border-color: #3d3a78;
-    background: linear-gradient(200deg, rgba(200, 241, 80, .08), transparent 60%), #12142a;
-    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .9);
-    visibility: hidden; opacity: 0; transition: opacity .25s, visibility 0s .25s;
-  }
-  .portada .producto.volteado .producto__dorso { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity .25s; }
-  .portada .producto.volteado .producto__frente { opacity: 1; }
-  .portada .producto__dorso::after { content: "↻"; position: absolute; top: 12px; right: 16px; color: var(--suave); font-size: 1.1rem; }
-  .portada .producto__nombre-dorso { display: block; margin: 0 0 10px !important; color: var(--tinta) !important; font: 600 1.3rem/1.2 var(--fuente-titulo) !important; }
-  .portada .producto__dorso p, .portada .producto--grande .producto__dorso p { font-size: .98rem; line-height: 1.55; margin-bottom: 10px; }
-  .portada .producto__dorso .producto__stack { margin-top: 6px; }
-  .portada .producto__dorso .producto__stack li { font-size: .86rem; }
-
-  /* Sobre mí: retrato chico junto al título, las dos cifras lado a lado y el recorrido compacto. */
-  .portada .sobre-mi {
-    flex: 1 1 auto; display: grid; grid-template-columns: clamp(84px, 24vw, 150px) 1fr;
-    grid-template-areas: "foto kick" "foto tit" "txt txt" "cif cif" "rti rti" "rec rec";
-    grid-template-rows: 1fr auto; column-gap: 14px; row-gap: 0; align-content: center;
-  }
-  .portada .retrato, .portada .sobre-mi__texto, .portada .sobre-mi__texto > div { display: contents; }
-  .portada .retrato__marco { grid-area: foto; width: 100%; max-width: none; margin: 0; aspect-ratio: 4 / 5; border-radius: 16px; align-self: center; }
-  .portada .retrato__lugar { left: 6px; bottom: 6px; padding: 4px 6px; font-size: .52rem; letter-spacing: .06em; }
-  .portada .sobre-mi__texto > div > .sobre { grid-area: kick; align-self: end; }
-  .portada .sobre-mi__texto > div > h2 { grid-area: tit; align-self: start; margin: 6px 0 0; font-size: clamp(1.4rem, 6.2vw, 2.2rem); }
-  .portada .sobre-mi__texto > div > p:not(.sobre) { grid-area: txt; margin: 12px 0 0; font-size: .9rem; line-height: 1.5; max-width: none; }
-  .portada .cifras { grid-area: cif; margin: 12px 0 0; max-width: none; gap: 8px; }
-  .portada .cifra__caja { display: grid; grid-template-columns: 44% 1fr; grid-template-rows: 1fr 1fr; column-gap: 10px; padding: 8px; }
-  .portada .cifra__vista { grid-row: 1 / 3; align-self: center; }
-  .portada .cifra__num { margin: 0; align-self: end; font-size: 1.35rem; }
-  .portada .cifra__texto { margin: 0; padding-top: 3px; align-self: start; font-size: .74rem; line-height: 1.3; }
-  .portada .recorrido__titulo { grid-area: rti; margin: 14px 0 2px; }
-  .portada .recorrido { grid-area: rec; padding-left: 24px; }
-  .portada .recorrido::before, .portada .recorrido::after { left: 5px; top: 15px; }
-  .portada .recorrido li, .portada .recorrido li:last-child { grid-template-columns: 74px 1fr; gap: 8px; padding: 5px 0; }
-  .portada .recorrido li::before { left: -23px; top: 10px; width: 10px; height: 10px; }
-  .portada .recorrido__anio { font-size: .8rem; line-height: 1.45; }
-  .portada .recorrido h4 { font-size: .9rem; line-height: 1.3; }
-  .portada .recorrido p { margin-top: 1px; font-size: .8rem; line-height: 1.4; }
-
-  /* Hablemos: la caja más compacta. */
-  .portada .contacto__caja { padding: 22px 18px; border-radius: 22px; }
-  .portada .contacto__caja h2 { font-size: clamp(1.5rem, 6.4vw, 2.2rem); }
-  .portada .contacto__caja > p:not(.sobre):not(.contacto__numero) { font-size: .95rem; }
-  .portada .contacto__acciones { margin-top: 16px; }
-  .portada .redes { gap: 8px; }
-  .portada .red { min-height: 44px; padding: 0 12px 0 10px; font-size: .88rem; }
-}
-@media (max-width: 600px) {
-  .portada .heroe h1 { font-size: clamp(1.7rem, 8vw, 2.3rem); }
-  .portada .heroe__bajada { line-height: 1.5; }
-  .portada .heroe .bocadito { padding: 10px 13px; font-size: .9rem; line-height: 1.45; }
-  .portada .heroe__acciones { gap: 10px; }
-  .portada .heroe__acciones .boton { min-height: 44px; padding: 0 16px; }
-}
-@media (max-width: 860px) {
-  .portada #productos .seccion__cabeza .bajada { margin-top: 2px; line-height: 1.4; }
-  .portada .producto__frente .producto__promesa { margin-top: 6px; }
-}
-@media (max-width: 860px) and (max-height: 860px) {
-  :root { --sec-pad: clamp(8px, 1.4svh, 14px); }
-  .portada #productos > .contenedor { gap: 6px; }
-  .portada #productos h2 { font-size: 1.45rem; margin: 2px 0; }
-  .portada #productos .bajada { font-size: .84rem; }
-  .portada .producto__cara, .portada .producto--grande .producto__cara { padding: 8px 10px; }
-  .portada .producto__frente .producto__logo, .portada .producto--grande .producto__frente .producto__logo { width: 28px; height: 28px; }
-  .portada .producto__frente h3, .portada .producto--grande .producto__frente h3 { font-size: .92rem; }
-  .portada .producto__frente .producto__tipo { font-size: .7rem; }
-  .portada .producto__frente .producto__promesa, .portada .producto--grande .producto__frente .producto__promesa { font-size: .78rem; line-height: 1.3; margin-top: 4px; }
-  .portada .sobre-mi { grid-template-columns: clamp(70px, 20vw, 110px) 1fr; }
-  .portada .sobre-mi__texto > div > h2 { font-size: 1.3rem; }
-  .portada .sobre-mi__texto > div > p:not(.sobre) { font-size: .82rem; line-height: 1.42; margin-top: 8px; }
-  .portada .cifras { margin-top: 8px; }
-  .portada .cifra__caja { padding: 6px; }
-  .portada .cifra__num { font-size: 1.15rem; }
-  .portada .cifra__texto { font-size: .68rem; }
-  .portada .recorrido__titulo { margin: 8px 0 0; }
-  .portada .recorrido li, .portada .recorrido li:last-child { padding: 3px 0; grid-template-columns: 66px 1fr; }
-  .portada .recorrido h4 { font-size: .82rem; }
-  .portada .recorrido p { font-size: .74rem; line-height: 1.32; }
-  .portada .recorrido__anio { font-size: .74rem; }
-  .portada .heroe h1 { font-size: clamp(1.55rem, 7.4vw, 2.1rem); margin: 6px 0; }
-  .portada .heroe .bocadito { margin-top: 8px; padding: 8px 11px; font-size: .84rem; }
-  .portada .heroe__acciones { margin-top: 10px; }
-  .portada .constelacion { min-height: 130px; }
-}
-@media (max-width: 860px) {
-  /* El reverso se posiciona contra la rejilla: ninguna tarjeta puede crear su propio bloque contenedor. */
-  .portada .producto, .portada .producto.revela, .portada .producto.revela.visible { translate: none; transform: none; filter: none; will-change: auto; }
-}
-@media (max-width: 400px) {
-  .portada main > section > .contenedor { padding-inline: 14px; }
-  .portada .producto__dorso { left: max(14px, env(safe-area-inset-left, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); }
-}
-@media (max-width: 860px) and (max-height: 860px) {
-  .portada #productos > .contenedor { gap: 5px; }
-  .portada .producto__cara, .portada .producto--grande .producto__cara { padding: 7px 9px; }
-  .portada .producto__frente .producto__promesa, .portada .producto--grande .producto__frente .producto__promesa { line-height: 1.26; }
-  .portada .producto__dorso { padding: 16px 16px; }
-  .portada .producto__nombre-dorso { font-size: 1.15rem !important; margin-bottom: 6px !important; }
-  .portada .producto__dorso p, .portada .producto--grande .producto__dorso p { font-size: .9rem; line-height: 1.48; margin-bottom: 8px; }
-  .portada .producto__dorso .producto__stack li { font-size: .8rem; }
-}
 @media (min-width: 861px) and (max-height: 780px) {
   :root { --sec-pad: clamp(10px, 1.8svh, 20px); }
   .portada .destacados { margin-bottom: 10px; }
-}
-@media (max-width: 860px) {
-  .portada .producto__frente { align-content: center; }
-}
-@media (max-width: 860px) {
-  /* El reverso: una tarjeta centrada sobre la rejilla, alineada con sus bordes y del alto de
-     su contenido, con la rejilla atenuada detrás (tocar fuera la cierra). */
-  .portada #productos > .contenedor { --pad-x: max(20px, env(safe-area-inset-left, 0px)); }
-  .portada .producto__dorso {
-    left: var(--pad-x); right: var(--pad-x); top: 50%; bottom: auto;
-    max-height: 100%; translate: 0 calc(-50% + 10px); padding: 26px 22px 22px;
-    transition: opacity .25s, translate .25s, visibility 0s .25s;
-  }
-  .portada .producto.volteado .producto__dorso { translate: 0 -50%; transition: opacity .25s, translate .25s; }
-  .portada #productos > .contenedor::after {
-    content: ""; position: absolute; z-index: 3; inset: -8px 0; border-radius: 18px;
-    background: rgba(6, 7, 16, .78); opacity: 0; visibility: hidden; pointer-events: none;
-    transition: opacity .25s, visibility 0s .25s;
-  }
-  .portada #productos > .contenedor:has(.producto.volteado)::after { opacity: 1; visibility: visible; transition: opacity .25s; }
-}
-@media (max-width: 860px) and (min-width: 600px) {
-  .portada .producto__dorso { left: 12%; right: 12%; padding: 30px 30px 26px; }
-  .portada .producto__dorso p, .portada .producto--grande .producto__dorso p { font-size: 1.05rem; }
-  .portada .producto__nombre-dorso { font-size: 1.5rem !important; }
-}
-@media (max-width: 400px) {
-  .portada main > section > .contenedor { padding-inline: max(14px, env(safe-area-inset-left, 0px)) max(14px, env(safe-area-inset-right, 0px)); }
-  .portada #productos > .contenedor { --pad-x: max(14px, env(safe-area-inset-left, 0px)); }
-  .portada .producto__dorso { left: var(--pad-x); right: var(--pad-x); }
-}
-@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
-  .portada .producto__dorso, .portada .producto.volteado .producto__dorso, .portada #productos > .contenedor::after { transition: none; }
-  .portada .producto__dorso { translate: 0 -50%; }
-}
-@media (max-width: 860px) {
-  .portada .producto__frente { grid-template-rows: auto auto auto; }
-}
-@media (max-width: 860px) and (min-width: 600px) {
-  .portada .producto__cara, .portada .producto--grande .producto__cara { padding: 14px 18px; }
-  .portada .producto__frente { column-gap: 14px; }
-  .portada .producto__frente .producto__logo, .portada .producto--grande .producto__frente .producto__logo { width: 46px; height: 46px; border-radius: 13px; }
-  .portada .producto__frente h3, .portada .producto--grande .producto__frente h3 { font-size: 1.25rem; }
-  .portada .producto__frente .producto__tipo { font-size: .85rem; }
-  .portada .producto__frente .producto__promesa, .portada .producto--grande .producto__frente .producto__promesa { font-size: 1rem; line-height: 1.45; margin-top: 12px; }
-  .portada .producto__voltear { top: 6px; right: 6px; width: 40px; height: 40px; }
 }
 @media (min-width: 861px) {
   /* Si la ventana es muy baja para el contenido, Sobre mí crece en vez de cortar el recorrido. */
@@ -1450,4 +1285,143 @@ html.portada { scroll-padding-top: var(--cab-alto); }
   .portada .recorrido__titulo { margin-top: 10px; }
   .portada .recorrido li { padding-block: 3px; }
   .portada .recorrido p { font-size: .86rem; }
+}
+
+/* ══ Inicio en el celular y la tableta vertical (hasta 860 px) ═══════════════════
+   Aquí no se fuerza una pantalla por sección: cada una mide lo que su contenido, con el aire de
+   siempre arriba y abajo. Forzarla obligaba a bajar la letra a 9–12 px y los botones a 27–36 px
+   para que cupiera lo largo (Sobre mí, los siete productos) y dejaba bandas vacías alrededor de
+   lo corto (Hablemos). */
+@media (max-width: 860px) {
+  /* Héroe: sin un alto que cumplir, la constelación toma el ancho de la columna (hasta 440 px) y
+     cada nodo mide más de 40 px. La invitación y la tarjeta de cada nodo, legibles; su ✕, de 40 px. */
+  .portada .invitacion { font-size: .82rem; }
+  .tarjeta__cerrar { top: 0; right: 0; width: 40px; height: 40px; }
+  .tarjeta__tipo { font-size: .82rem; }
+
+  /* Lo que construyo: una tarjeta por fila, del alto de su frente (logo, nombre y tipo en una
+     línea; la promesa debajo). El reverso se abre como un panel en el centro de la pantalla, con
+     todo lo demás atenuado detrás: tocar fuera lo cierra. */
+  .portada .destacados, .portada .productos { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 12px; }
+  .portada .destacados { margin-bottom: 12px; }
+  /* Ninguna tarjeta puede crear su propio bloque contenedor: el panel se ubica contra la pantalla. */
+  .portada .producto, .portada .producto.revela, .portada .producto.revela.visible { perspective: none; translate: none; transform: none; filter: none; will-change: auto; }
+  .portada .producto__giro { transform: none !important; transform-style: flat; transition: none; }
+  .portada .producto__cara, .portada .producto--grande .producto__cara { padding: 18px; }
+  .portada .producto__frente { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-content: start; }
+  .portada .producto__frente .producto__logo { grid-row: 1 / 3; align-self: center; width: 48px; height: 48px; margin: 0; border-radius: 13px; }
+  .portada .producto--grande .producto__frente .producto__logo { width: 56px; height: 56px; border-radius: 15px; }
+  .portada .producto__frente h3 { align-self: end; padding-right: 36px; font-size: 1.15rem; }
+  .portada .producto--grande .producto__frente h3 { font-size: 1.3rem; }
+  .portada .producto__frente .producto__tipo { align-self: start; margin: 3px 0 0; padding-right: 36px; font-size: .875rem; line-height: 1.3; }
+  .portada .producto__frente .producto__promesa { grid-column: 1 / -1; max-width: none; margin-top: 12px; font-size: 1rem; line-height: 1.45; }
+  .portada .producto--grande .producto__frente .producto__promesa { font-size: 1.08rem; }
+  .portada .producto__voltear { top: 8px; right: 8px; }
+  /* El nombre de Maqueta (un enlace) se toca en 40 px de alto sin mover el texto. */
+  .portada .producto__externo { padding-block: 7px; }
+  .portada .producto.volteado .producto__frente { opacity: 1; }
+  .portada .producto__dorso {
+    position: fixed; z-index: 41; top: 50%; bottom: auto;
+    left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
+    width: auto; max-width: 520px; max-height: calc(100vh - 48px); margin-inline: auto;
+    overflow-y: auto; overscroll-behavior: contain;
+    transform: none; translate: 0 calc(-50% + 10px); backface-visibility: visible; -webkit-backface-visibility: visible;
+    justify-content: center; padding: 26px 22px 22px; border-color: #3d3a78;
+    background: linear-gradient(200deg, rgba(200, 241, 80, .08), transparent 60%), #12142a;
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .9);
+    visibility: hidden; opacity: 0; pointer-events: none;
+    transition: opacity .25s, translate .25s, visibility 0s .25s;
+  }
+  .portada .producto.volteado .producto__dorso { visibility: visible; opacity: 1; pointer-events: auto; translate: 0 -50%; transition: opacity .25s, translate .25s; }
+  .portada .producto__dorso::after { content: "↻"; position: absolute; top: 14px; right: 18px; color: var(--suave); font-size: 1.1rem; }
+  .portada .producto__dorso .producto__nombre-dorso { display: block; margin: 0 0 10px; padding-right: 30px; color: var(--tinta); font: 600 1.3rem/1.2 var(--fuente-titulo); }
+  .portada .producto__dorso p { margin-bottom: 10px; font-size: 1rem; line-height: 1.55; }
+  .portada .producto__dorso .producto__stack { margin-top: 6px; }
+  .portada .producto__dorso .producto__stack li { font-size: .88rem; }
+  .portada #productos > .contenedor::after {
+    content: ""; position: fixed; z-index: 40; inset: 0;
+    background: rgba(6, 7, 16, .78); opacity: 0; visibility: hidden;
+    transition: opacity .25s, visibility 0s .25s;
+  }
+  .portada #productos > .contenedor:has(.producto.volteado)::after { opacity: 1; visibility: visible; transition: opacity .25s; }
+
+  /* Sobre mí: el retrato junto al título; después el párrafo, las dos cifras y el recorrido, con
+     el año a la izquierda de cada hito. */
+  .portada .sobre-mi {
+    grid-template-columns: clamp(124px, 36vw, 200px) minmax(0, 1fr);
+    grid-template-areas: "foto ." "foto kick" "foto tit" "foto ." "txt txt" "cif cif" "rti rti" "rec rec";
+    grid-template-rows: 1fr auto auto 1fr; column-gap: 16px; row-gap: 0;
+  }
+  .portada .retrato, .portada .sobre-mi__texto, .portada .sobre-mi__texto > div { display: contents; }
+  .portada .retrato__marco { grid-area: foto; width: 100%; max-width: none; margin: 0; border-radius: 18px; }
+  .portada .retrato__lugar { left: 8px; bottom: 8px; padding: 5px 8px; font-size: .66rem; letter-spacing: .07em; white-space: nowrap; }
+  .portada .sobre-mi__texto > div > .sobre { grid-area: kick; }
+  .portada .sobre-mi__texto > div > h2 { grid-area: tit; margin: 8px 0 0; font-size: clamp(1.45rem, 6.2vw, 2.2rem); }
+  .portada .sobre-mi__texto > div > p:not(.sobre) { grid-area: txt; max-width: none; margin: 22px 0 0; font-size: 1rem; line-height: 1.6; }
+  .portada .cifras { grid-area: cif; width: 100%; max-width: none; margin: 20px 0 0; }
+  .portada .recorrido__titulo { grid-area: rti; margin: 32px 0 4px; }
+  .portada .recorrido { grid-area: rec; }
+  .portada .recorrido li { grid-template-columns: 80px minmax(0, 1fr); gap: 10px; }
+
+  /* Hablemos: el título en dos líneas. */
+  .portada .contacto__caja h2 { font-size: clamp(1.65rem, 7vw, 2.4rem); }
+}
+@supports (height: 100dvh) {
+  @media (max-width: 860px) { .portada .producto__dorso { max-height: calc(100dvh - 48px); } }
+}
+@media (max-width: 600px) {
+  .portada .heroe h1 { font-size: clamp(2rem, 8.6vw, 2.2rem); }
+  .portada .heroe__acciones { gap: 10px; }
+  .portada .heroe__acciones .boton { padding: 0 16px; }
+}
+@media (min-width: 600px) and (max-width: 860px) {
+  /* En la tableta vertical, el texto del héroe en una columna centrada (como el grafo de abajo)
+     y los productos y las cifras de a dos. */
+  .portada .heroe__texto { justify-self: center; }
+  .portada .destacados, .portada .productos { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .portada .destacados { margin-bottom: 14px; }
+  .portada .productos > .producto:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .portada .producto__cara, .portada .producto--grande .producto__cara { padding: 20px; }
+  .portada .producto__dorso { padding: 30px 30px 26px; }
+  .portada .producto__dorso p { font-size: 1.05rem; }
+  .portada .producto__dorso .producto__nombre-dorso { font-size: 1.5rem; }
+  .portada .cifra__caja { display: grid; grid-template-columns: 44% minmax(0, 1fr); grid-template-rows: 1fr 1fr; column-gap: 14px; padding: 10px; }
+  .portada .cifra__vista { grid-row: 1 / 3; align-self: center; }
+  .portada .cifra__num { margin: 0; align-self: end; }
+  .portada .cifra__texto { margin: 0; padding-top: 4px; align-self: start; font-size: .9rem; }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .portada .producto__dorso, .portada .producto.volteado .producto__dorso, .portada #productos > .contenedor::after { transition: none; }
+  .portada .producto__dorso { translate: 0 -50%; }
+}
+
+/* ── Subpáginas en el celular y la tableta vertical ─────────── */
+@media (max-width: 860px) {
+  /* «Inicio» en las migas se toca en 40 px de alto (y 4 px más por lado) sin mover la línea. */
+  .subpagina .migas a { min-height: 40px; margin-block: -4px; padding-inline: 4px; margin-inline: -4px; }
+  .carrusel__punto { height: 40px; }
+  .ficha__cerrar { width: 40px; height: 40px; }
+  .libro__sello { font-size: .66rem; }
+  /* En la ficha de un artículo, el tipo y el DOI se leen sin acercar el teléfono. */
+  .ficha__tipo { font-size: .76rem; }
+  .ficha__doi { font-size: .8rem; }
+}
+@media (min-width: 641px) and (max-width: 860px) {
+  .muro__logos span { font-size: .8rem; }
+}
+@media (max-width: 640px) {
+  .ficha--hoja .ficha__cab { padding-right: 44px; }
+  .ficha--hoja .ficha__cerrar { top: 10px; right: 10px; }
+  /* El muro de a cuatro, con el nombre de cada tecnología legible. */
+  .muro__logos { --logo: clamp(24px, 3.6dvh, 34px); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .muro__logos li { gap: 6px; padding: clamp(7px, 1.2dvh, 12px) 4px; }
+  .muro__logos span { font-size: .75rem; line-height: 1.2; }
+  /* Los filtros, de 40 px y en una sola fila desde 390 px. */
+  .muro__grupos .filtro { min-height: 40px; min-width: 40px; padding: 0 8px; }
+}
+@media (max-width: 480px) {
+  /* Todos los puntos del carrusel en una sola fila: se reparten el ancho que queda. */
+  .carrusel__puntos { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; }
+  .carrusel__punto { flex: 1 1 0; min-width: 0; width: auto; max-width: 26px; }
+  .carrusel__punto[aria-current="true"]::before { width: 16px; }
 }

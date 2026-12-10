@@ -1211,11 +1211,13 @@
 // con secciones de pantalla completa, el "proximity" de Chrome devolvía al principio cada giro
 // corto de la rueda (medido: doce muescas espaciadas y la página seguía arriba). Esto nunca se
 // pelea con la rueda: solo actúa cuando ya paró, solo dentro de esa ventana chica, y con
-// movimiento reducido no actúa.
+// movimiento reducido no actúa. Solo desde 861 px: en el celular y la tableta vertical cada
+// sección mide lo que su contenido y no hay pantallas que alinear.
 (() => {
   if (!document.documentElement.classList.contains("portada")) return;
   const secciones = [...document.querySelectorAll("main > section")];
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  const pantallas = matchMedia("(min-width: 861px)");
   if (!secciones.length) return;
   let reloj = 0, tocando = false, ultimo = -1, gesto = 0, yProgramada = 0;
   // Solo después de un gesto de la persona (rueda, dedo, teclas de desplazamiento). Un enlace del
@@ -1227,7 +1229,7 @@
   document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest('a[href*="#"]')) gesto = 0; }, true);
   addEventListener("hashchange", () => { gesto = 0; });
   const alinear = () => {
-    if (quieto.matches || tocando || document.hidden) return;
+    if (!pantallas.matches || quieto.matches || tocando || document.hidden) return;
     if (!gesto || performance.now() - gesto > 2000) return;
     if (Math.abs(scrollY - yProgramada) > 1) return;     // todavía se está moviendo: espera el próximo final
     const cab = document.getElementById("cabecera")?.getBoundingClientRect().bottom || 0;
