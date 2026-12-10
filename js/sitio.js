@@ -368,6 +368,14 @@
       cajaPuntos.append(b);
       return b;
     });
+    // En el celular 17 puntos no caben en una fila: el CSS los cambia por este «3 / 17». Es solo
+    // para la vista; el lector de pantalla ya oye «3 de 17» en la diapositiva que entra.
+    const contador = document.createElement("p");
+    contador.className = "carrusel__contador";
+    contador.setAttribute("aria-hidden", "true");
+    const numero = document.createElement("b");
+    contador.append(numero, ` / ${N}`);
+    cajaPuntos.after(contador);
     const rotular = () => {
       puntos.forEach((b, k) => b.setAttribute("aria-label", T("Charla {n} de {N}", { n: k + 1, N })));
       diapos.forEach((d, k) => d.setAttribute("aria-label", T("{n} de {N}", { n: k + 1, N })));
@@ -391,6 +399,7 @@
         if (es) d.removeAttribute("aria-hidden"); else d.setAttribute("aria-hidden", "true");
       });
       puntos.forEach((b, k) => (k === actual ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
+      numero.textContent = String(actual + 1);
     };
     // Las dos diapositivas ya están donde arrancan: la que entra va al centro y la otra se va.
     const desplazar = (entra, sale, s) => {

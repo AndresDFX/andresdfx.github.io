@@ -756,6 +756,9 @@ html:not(.js) .leyenda__pausa { display: none; }
 .carrusel__punto:hover::before { background: var(--suave); }
 .carrusel__punto[aria-current="true"]::before { width: 20px; background: var(--lima); }
 .carrusel__punto:focus-visible { outline-offset: -2px; }
+/* En el celular los puntos se cambian por un contador «3 / 17» (lo arma el JS). */
+.carrusel__contador { display: none; margin: 0; color: var(--suave); font-size: 1rem; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: .02em; white-space: nowrap; }
+.carrusel__contador b { color: var(--tinta); font-weight: 600; }
 
 @media (max-width: 560px) {
   .carrusel__flechas { padding: 0 8px; }
@@ -1419,9 +1422,9 @@ html.portada { scroll-padding-top: var(--cab-alto); }
   /* Los filtros, de 40 px y en una sola fila desde 390 px. */
   .muro__grupos .filtro { min-height: 40px; min-width: 40px; padding: 0 8px; }
 }
-@media (max-width: 480px) {
-  /* Todos los puntos del carrusel en una sola fila: se reparten el ancho que queda. */
-  .carrusel__puntos { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; }
-  .carrusel__punto { flex: 1 1 0; min-width: 0; width: auto; max-width: 26px; }
-  .carrusel__punto[aria-current="true"]::before { width: 16px; }
+@media (max-width: 640px) {
+  /* 17 puntos en una fila quedaban angostos y difíciles de tocar: en el celular va «3 / 17».
+     Se cambia de charla con las flechas o deslizando. */
+  .carrusel__puntos { display: none; }
+  .carrusel__contador { display: block; }
 }
