@@ -237,7 +237,7 @@ window.TEXTOS = {
 
     // Héroe del inicio
     "productos con IA funcionando.":"AI products up and running.",
-    "¡Los hice yo!": "I built them!",
+    "Todos construidos por mí.": "All built by me.",
     "Soy": "I'm",
     ", arquitecto de soluciones en AWS, docente y magíster en IA, con": ", an AWS solutions architect, lecturer and AI master's graduate, with",
     "años de experiencia y": "years of experience and",

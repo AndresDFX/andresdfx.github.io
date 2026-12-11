@@ -1373,7 +1373,7 @@ html.portada { scroll-padding-top: var(--cab-alto); }
   @media (max-width: 860px) { .portada .producto__dorso { max-height: calc(100dvh - 48px); } }
 }
 @media (max-width: 600px) {
-  .portada .heroe h1 { font-size: clamp(2rem, 8.6vw, 2.2rem); }
+  .portada .heroe h1 { font-size: clamp(2rem, 10vw, 3rem); line-height: 1.1; }
   .portada .heroe__acciones { gap: 10px; }
   .portada .heroe__acciones .boton { padding: 0 16px; }
 }
