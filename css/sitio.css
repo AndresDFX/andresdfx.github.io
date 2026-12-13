@@ -131,8 +131,9 @@ p { text-wrap: pretty; }
   .cabecera__menu { margin-left: 0; }
 }
 @media (max-width: 480px) {
-  .cabecera__hablemos { display: none; }
-  .cabecera__menu { margin-left: auto; }
+  /* «Hablemos» se queda visible en el celular, compacto, junto a ES/EN y el menú. */
+  .cabecera__hablemos { min-height: 36px; padding: 0 12px; font-size: .85rem; white-space: nowrap; }
+  .cabecera__menu { margin-left: 0; }
 }
 
 /* ── Etiquetas comunes ───────────────────────────────────── */
@@ -915,7 +916,7 @@ html:not(.js) .ajustes { display: none; }
 @media (max-width: 480px) {
   .cabecera__fila { gap: 8px; }
   .marca span { font-size: .98rem; }
-  .ajustes { gap: 6px; margin-left: auto; }
+  .ajustes { gap: 6px; margin-left: 0; }
   .idioma button { padding: 0 6px; }
   .cabecera__menu { margin-left: 0; }
 }
