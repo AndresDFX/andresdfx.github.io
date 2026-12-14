@@ -1262,3 +1262,19 @@
   addEventListener("touchend", () => { tocando = false; }, { passive: true });
   addEventListener("touchcancel", () => { tocando = false; }, { passive: true });
 })();
+
+// Guía para bajar: una flecha al pie de cada sección (menos la última) que lleva a la siguiente.
+(function () {
+  var secciones = Array.prototype.slice.call(document.querySelectorAll("body > section[id], main > section[id]"));
+  secciones.forEach(function (s, i) {
+    var sig = secciones[i + 1];
+    if (!sig) return;
+    if (getComputedStyle(s).position === "static") s.style.position = "relative";
+    var a = document.createElement("a");
+    a.className = "bajar";
+    a.href = "#" + sig.id;
+    a.setAttribute("aria-label", "Bajar a la siguiente sección");
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    s.appendChild(a);
+  });
+})();

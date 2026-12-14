@@ -1429,3 +1429,16 @@ html.portada { scroll-padding-top: var(--cab-alto); }
   .carrusel__puntos { display: none; }
   .carrusel__contador { display: block; }
 }
+
+/* Guía para bajar (2026-12-14): una flecha discreta al pie de cada sección que lleva a la siguiente. */
+.bajar {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  color: var(--tenue); opacity: .55; text-decoration: none;
+  transition: opacity .2s, color .2s;
+  animation: bajar-rebote 2.4s ease-in-out infinite;
+}
+.bajar:hover, .bajar:focus-visible { opacity: 1; color: var(--violeta-claro); }
+.bajar svg { width: 22px; height: 22px; }
+@keyframes bajar-rebote { 0%, 100% { translate: 0 0; } 50% { translate: 0 6px; } }
+@media (prefers-reduced-motion: reduce) { .bajar { animation: none; } }
